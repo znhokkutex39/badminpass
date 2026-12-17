@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Check-in</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --pri:#15803d;
+  --pri-hover:#166534;
+  --pri-soft:#dcfce7;
+  --bg:#f3f7f4;
+  --card:#ffffff;
+  --tx:#14231a;
+  --mut:#52665a;
+  --bd:#d4e2d9;
+  --warn-bg:#fef3c7;
+  --warn-tx:#92400e;
+  --warn-bd:#f59e0b;
+  --err-bg:#fee2e2;
+  --err-tx:#b91c1c;
+  --err-bd:#f87171;
+  --slot-bg:#f8fbf9;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --pri:#22c55e;
+    --pri-hover:#16a34a;
+    --pri-soft:#143522;
+    --bg:#0f1712;
+    --card:#17241c;
+    --tx:#ebf5ee;
+    --mut:#9ab0a2;
+    --bd:#2a3e32;
+    --warn-bg:#3b2a0a;
+    --warn-tx:#fcd34d;
+    --warn-bd:#d97706;
+    --err-bg:#3b1515;
+    --err-tx:#fca5a5;
+    --err-bd:#ef4444;
+    --slot-bg:#121d16;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{min-height:100vh;padding:env(safe-area-inset-top,0px) 14px calc(28px + env(safe-area-inset-bottom,0px))}
+.shell{max-width:430px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}
+.brand{font-size:18px;font-weight:800;color:var(--pri);letter-spacing:-0.2px}
+.lang-bar{display:flex;gap:4px}
+.lang-btn{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.lang-btn.on{background:var(--pri);border-color:var(--pri);color:#ffffff}
+@media (prefers-color-scheme:dark){
+  .lang-btn.on{color:#052e16}
+}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 16px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+h1{font-size:21px;line-height:1.3;margin:0 0 8px}
+h2{font-size:17px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 10px;font-size:16px}
+.mut{color:var(--mut);font-size:15px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--pri-soft);color:var(--pri);font-size:15px;font-weight:700;margin-bottom:10px}
+.label{display:block;font-size:15px;font-weight:700;margin:14px 0 6px}
+input[type="text"]{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--slot-bg);color:var(--tx);font:inherit;font-size:16px}
+input[type="text"]:focus{outline:2px solid var(--pri);outline-offset:-1px}
+.btn{width:100%;min-height:48px;padding:11px 16px;border:0;border-radius:12px;background:var(--pri);color:#ffffff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn:active{background:var(--pri-hover)}
+.btn:disabled{opacity:0.48;cursor:not-allowed}
+@media (prefers-color-scheme:dark){
+  .btn{color:#052e16}
+}
+.btn-sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn-sec:active{background:var(--pri-soft)}
+.preview-box{background:var(--slot-bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:12px 0}
+.preview-title{font-size:15px;font-weight:700;margin:0 0 8px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv-k{color:var(--mut)}
+.kv-v{font-weight:700;text-align:right}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.opt-btn{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--slot-bg);color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
+.opt-btn.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri);font-weight:700}
+.team-stack{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.team-stack .opt-btn{text-align:left;padding:11px 14px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:14px 0 16px;font-size:15px;cursor:pointer}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex-shrink:0;accent-color:var(--pri)}
+.okbox{padding:12px;border-radius:12px;font-size:16px;margin:10px 0;border:1px solid var(--pri);background:var(--pri-soft);color:var(--pri-hover);font-weight:700}
+.notice{padding:11px 12px;border-radius:12px;font-size:15px;margin:10px 0;border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn-tx);font-weight:600}
+.err-box{padding:11px 12px;border-radius:12px;font-size:15px;margin:10px 0;border:1px solid var(--err-bd);background:var(--err-bg);color:var(--err-tx);font-weight:600}
+.sides-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.side-col{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px 10px;border-radius:14px;border:2px solid var(--bd);background:var(--slot-bg);color:var(--tx);font:inherit;text-align:left;cursor:pointer;min-height:110px}
+.side-col.on{border-color:var(--pri);background:var(--pri-soft)}
+.side-col:disabled{opacity:0.6;cursor:not-allowed}
+.side-head{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;margin-bottom:2px}
+.slot{padding:7px 9px;border-radius:9px;background:var(--card);border:1px solid var(--bd);font-size:15px;font-weight:600;word-break:break-word}
+.slot.empty{border-style:dashed;color:var(--mut);font-weight:500}
+.countdown{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--slot-bg);border:1px solid var(--bd);font-size:15px;font-weight:700;margin:6px 0 10px}
+.spinner{width:34px;height:34px;border:3.5px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:spin 0.8s linear infinite;margin:8px auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.mt-12{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">BadminPass</div>
+    <nav class="lang-bar" id="lang-bar" aria-label="Language"></nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API_URL = 'https://api.badminpass.com/api/public/checkin';
+  var TOKEN_RE = /^[A-Za-z0-9_-]{24}$/;
+  var LANG_KEY = 'cl_ui_lang';
+
+  var T = {
+    vi: {
+      loading: 'Đang tải thông tin…',
+      invalid_title: 'Mã không hợp lệ',
+      invalid_desc: 'Mã QR này không đúng hoặc không tồn tại. Hãy nhờ người tạo mã mở mã mới rồi quét lại.',
+      expired_title: 'Mã đã hết hạn',
+      expired_desc: 'Mã QR này đã hết thời gian sử dụng. Hãy nhờ người tạo mã mở mã mới.',
+      mode_visit: 'Khách vào buổi',
+      mode_exchange: 'Giao lưu 2 CLB',
+      mode_extra: 'Trận đánh thêm',
+      day_label: 'Ngày: {day}',
+      exchange_pair: 'Buổi giao lưu {host} – {guest}',
+      extra_heading: 'Trận đánh thêm ở {club}, do {creator} tạo',
+      extra_summary: 'Trận đánh thêm do {creator} tạo ({type})',
+      singles: 'Đánh đơn',
+      doubles: 'Đánh đôi',
+      sign_in_btn: 'Đăng nhập để tiếp tục',
+      sign_in_hint: 'Chưa có tài khoản? Đăng nhập bằng Google là có ngay.',
+      signing_in: 'Đang đăng nhập…',
+      name_label: 'Tên hiện cho CLB',
+      name_placeholder: 'Nhập tên hiển thị (1–30 ký tự)',
+      club_will_see: 'CLB sẽ thấy',
+      field_name: 'Tên',
+      field_tier: 'Trình độ',
+      field_elo: 'Elo',
+      field_peak6m: 'Elo cao nhất 6 tháng',
+      field_reliability: 'Độ tin cậy',
+      self_rated_tag: 'tự đánh giá',
+      estimate_label: 'Chọn trình độ ước lượng của bạn',
+      estimate_note: 'CLB sẽ thấy đây là tự đánh giá.',
+      team_label: 'Bạn thuộc đội nào?',
+      team_host: 'Tôi thuộc {host}',
+      team_guest: 'Tôi thuộc {guest}',
+      team_other: 'CLB khác hoặc chơi tự do',
+      consent_text: 'Tôi đồng ý chia sẻ những thông tin trên với CLB này trong hôm nay',
+      join_session_btn: 'Vào buổi',
+      join_match_btn: 'Vào trận',
+      joining: 'Đang xử lý…',
+      side_a: 'Bên A',
+      side_b: 'Bên B',
+      slot_empty: 'Còn trống',
+      side_full_tag: 'Đủ',
+      non_member_note: 'Bạn chưa là thành viên CLB này, trận chỉ lưu làm lịch sử, không tính điểm.',
+      expires_in: 'Mã hết hạn sau {time}',
+      success_session: 'Đã vào buổi ở {club}',
+      success_match: 'Đã vào trận',
+      already_joined_title: 'Bạn đã vào rồi',
+      view_card_btn: 'Xem thẻ trình độ của tôi',
+      net_err_title: 'Lỗi kết nối mạng',
+      net_err_desc: 'Không thể kết nối máy chủ. Hãy kiểm tra mạng và thử lại.',
+      retry_btn: 'Thử lại',
+      err_side_full: 'Bên bạn chọn đã đủ người. Hãy chọn bên còn trống.',
+      err_name_taken: 'Tên này trùng với một người đã có trong CLB. Hãy thêm ký tự hoặc biệt danh để phân biệt, ví dụ "Sơn 2" hoặc "Sơn (Q7)".',
+      err_account_required: 'Bạn cần có tài khoản BadminPass (đăng nhập và đồng ý chính sách, khoảng 1 phút). Bấm nút bên dưới để tiếp tục.',
+      gender_label: 'Giới tính (để xếp cặp)',
+      gender_m: '♂ Nam',
+      gender_f: '♀ Nữ',
+      member_title: 'Bạn là thành viên CLB này',
+      member_desc: 'Bấm nút dưới để điểm danh có mặt buổi hôm nay. Máy CLB sẽ tự tích tên bạn.', member_btn: '✅ Tôi có mặt', member_done: 'Đã điểm danh: {name} có mặt hôm nay.', member_already: 'Bạn đã được điểm danh hôm nay rồi.',
+      your_name: 'Tên của bạn ở buổi này: {name}',
+      err_too_many: 'Bạn thao tác quá nhiều lần. Vui lòng đợi một chút rồi thử lại.',
+      err_generic: 'Không thể thực hiện yêu cầu. Vui lòng thử lại.',
+      tier_weak: 'Yếu',
+      tier_avg: 'Trung bình',
+      tier_good: 'Khá',
+      tier_pro: 'Giỏi',
+      rel_low: 'thấp',
+      rel_medium: 'trung bình',
+      rel_high: 'cao',
+      dash: '—'
+    },
+    en: {
+      loading: 'Loading…',
+      invalid_title: 'Invalid code',
+      invalid_desc: 'This QR code is invalid or no longer exists. Ask the creator to open a new code and scan again.',
+      expired_title: 'Code expired',
+      expired_desc: 'This QR code has expired. Ask the creator to open a new code.',
+      mode_visit: 'Guest visit',
+      mode_exchange: 'Club exchange',
+      mode_extra: 'Extra match',
+      day_label: 'Date: {day}',
+      exchange_pair: 'Exchange session: {host} – {guest}',
+      extra_heading: 'Extra match at {club}, created by {creator}',
+      extra_summary: 'Extra match created by {creator} ({type})',
+      singles: 'Singles',
+      doubles: 'Doubles',
+      sign_in_btn: 'Sign in to continue',
+      sign_in_hint: 'No account yet? Sign in with Google to get started right away.',
+      signing_in: 'Signing in…',
+      name_label: 'Name shown to the club',
+      name_placeholder: 'Display name (1–30 characters)',
+      club_will_see: 'The club will see',
+      field_name: 'Level name',
+      field_tier: 'Level',
+      field_elo: 'Elo',
+      field_peak6m: '6-month peak Elo',
+      field_reliability: 'Reliability',
+      self_rated_tag: 'self-rated',
+      estimate_label: 'Choose your estimated level',
+      estimate_note: 'The club will see this as self-rated.',
+      team_label: 'Which club are you with?',
+      team_host: 'I am with {host}',
+      team_guest: 'I am with {guest}',
+      team_other: 'Another club or independent player',
+      consent_text: 'I agree to share the above information with this club today',
+      join_session_btn: 'Join session',
+      join_match_btn: 'Join match',
+      joining: 'Joining…',
+      side_a: 'Side A',
+      side_b: 'Side B',
+      slot_empty: 'Open slot',
+      side_full_tag: 'Full',
+      non_member_note: 'You are not a member of this club yet. This match will be saved as history only, not rated.',
+      expires_in: 'Code expires in {time}',
+      success_session: 'Joined the session at {club}',
+      success_match: 'Joined the match',
+      already_joined_title: 'You have already joined',
+      view_card_btn: 'View my player card',
+      net_err_title: 'Network error',
+      net_err_desc: 'Could not reach the server. Please check your connection and try again.',
+      retry_btn: 'Try again',
+      err_side_full: 'The selected side is already full. Please pick the other side.',
+      err_name_taken: 'Someone in the club already has this name. Add a character or nickname to tell you apart, e.g. "Sam 2" or "Sam (North)".',
+      err_account_required: 'You need a BadminPass account (sign in and accept the privacy policy, about a minute). Tap the button below to continue.',
+      gender_label: 'Gender (for pairing)',
+      gender_m: '♂ Male',
+      gender_f: '♀ Female',
+      member_title: 'You are a member of this club',
+      member_desc: 'Tap the button to check in for today. The club device will tick your name.', member_btn: '✅ I am here', member_done: 'Checked in: {name} is present today.', member_already: 'You are already checked in today.',
+      your_name: 'Your name in this session: {name}',
+      err_too_many: 'Too many attempts. Please wait a moment and try again.',
+      err_generic: 'Could not complete your request. Please try again.',
+      tier_weak: 'Beginner',
+      tier_avg: 'Average',
+      tier_good: 'Good',
+      tier_pro: 'Pro',
+      rel_low: 'low',
+      rel_medium: 'medium',
+      rel_high: 'high',
+      dash: '—'
+    },
+    ja: {
+      loading: '読み込み中です…',
+      invalid_title: 'コードが無効です',
+      invalid_desc: 'このQRコードは無効か存在しません。作成者に新しいコードを表示してもらい、もう一度読み取ってください。',
+      expired_title: 'コードの有効期限が切れました',
+      expired_desc: 'このQRコードは期限切れです。作成者に新しいコードを表示してもらってください。',
+      mode_visit: 'ビジター参加',
+      mode_exchange: 'サークル交流戦',
+      mode_extra: '自主試合',
+      day_label: '日付：{day}',
+      exchange_pair: '交流戦：{host} – {guest}',
+      extra_heading: '{club}の自主試合（作成者：{creator}）',
+      extra_summary: '{creator}さんが作成した自主試合（{type}）',
+      singles: 'シングルス',
+      doubles: 'ダブルス',
+      sign_in_btn: 'ログインして続ける',
+      sign_in_hint: 'アカウントをお持ちでない方も、Googleログインですぐに始められます。',
+      signing_in: 'ログイン中です…',
+      name_label: 'サークルに表示する名前',
+      name_placeholder: '表示名（1〜30文字）',
+      club_will_see: 'サークルに表示される内容',
+      field_name: '名前',
+      field_tier: 'レベル',
+      field_elo: 'Elo',
+      field_peak6m: '過去6か月の最高Elo',
+      field_reliability: '信頼度',
+      self_rated_tag: '自己申告',
+      estimate_label: 'おおよそのレベルを選んでください',
+      estimate_note: 'サークルには自己申告として表示されます。',
+      team_label: '所属を選んでください',
+      team_host: '{host}に所属しています',
+      team_guest: '{guest}に所属しています',
+      team_other: '他のサークル・フリー参加',
+      consent_text: '本日、上記の情報をこのサークルに共有することに同意します',
+      join_session_btn: '練習に参加',
+      join_match_btn: '試合に参加',
+      joining: '参加処理中です…',
+      side_a: 'A側',
+      side_b: 'B側',
+      slot_empty: '空き',
+      side_full_tag: '満員',
+      non_member_note: 'このサークルのメンバーではないため、試合は履歴のみ保存され、レートは計算されません。',
+      expires_in: '残り時間：{time}',
+      success_session: '{club}の練習に参加しました',
+      success_match: '試合に参加しました',
+      already_joined_title: 'すでに参加済みです',
+      view_card_btn: '自分のレベルカードを見る',
+      net_err_title: '通信エラーが発生しました',
+      net_err_desc: 'サーバーに接続できませんでした。通信環境をご確認のうえ再試行してください。',
+      retry_btn: '再試行',
+      err_side_full: '選んだ側はすでに満員です。別の側を選んでください。',
+      err_name_taken: 'この名前はすでにサークル内で使われています。見分けられるよう文字やニックネームを足してください（例：「ゆう 2」「ゆう（東）」）。',
+      err_account_required: 'BadminPass のアカウントが必要です（ログインしてプライバシーポリシーに同意、約1分）。下のボタンから進んでください。',
+      gender_label: '性別（組み合わせ用）',
+      gender_m: '♂ 男性',
+      gender_f: '♀ 女性',
+      member_title: 'このサークルのメンバーです',
+      member_desc: 'ボタンを押すと今日の出席が登録され、クラブの端末で名前にチェックが付きます。', member_btn: '✅ 出席します', member_done: '{name}さんの出席を登録しました。', member_already: '今日はすでに出席登録済みです。',
+      your_name: '本日の表示名：{name}',
+      err_too_many: '操作回数が多すぎます。しばらくしてからもう一度お試しください。',
+      err_generic: '処理できませんでした。もう一度お試しください。',
+      tier_weak: '初級',
+      tier_avg: '中級',
+      tier_good: '中上級',
+      tier_pro: '上級',
+      rel_low: '低',
+      rel_medium: '中',
+      rel_high: '高',
+      dash: '—'
+    }
+  };
+  T.en.field_name = 'Name';
+
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved && T[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('en') === 0) return 'en';
+    return 'vi';
+  }
+
+  var lang = detectLang();
+
+  function setLang(next) {
+    if (!T[next]) return;
+    lang = next;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    renderLangBar();
+    renderCurrent();
+  }
+
+  function t(key, vars) {
+    var dict = T[lang] || T.vi;
+    var str = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (T.vi[key] || key);
+    if (vars) {
+      var keys = Object.keys(vars);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        str = str.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return str;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function tierLabel(code) {
+    if (!code) return t('dash');
+    return t('tier_' + code);
+  }
+
+  function reliabilityLabel(code) {
+    if (!code) return t('dash');
+    return t('rel_' + code);
+  }
+
+  /* Trạng thái ứng dụng */
+  var state = {
+    screen: 'loading', // loading | invalid | auth | confirmSession | confirmExtra | success | alreadyJoined | netError
+    token: '',
+    idToken: null,
+    info: null,
+    me: null,
+    invalidReason: 'INVALID', // INVALID | EXPIRED
+    displayName: '',
+    estimate: null,
+    gender: null,
+    joinedName: '',
+    team: null,
+    side: null,
+    consent: false,
+    submitting: false,
+    signingIn: false,
+    inlineError: '',
+    retryFn: null
+  };
+
+  var countdownTimer = null;
+
+  function stopCountdown() {
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+    }
+  }
+
+  /* Hàm tạo phần tử DOM an toàn (chỉ gán textContent, không ghép innerHTML) */
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    if (props) {
+      var keys = Object.keys(props);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var v = props[k];
+        if (v === undefined || v === null) continue;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'disabled') node.disabled = !!v;
+        else if (k === 'checked') node.checked = !!v;
+        else if (k === 'value') node.value = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    if (children) {
+      for (var j = 0; j < children.length; j++) {
+        var c = children[j];
+        if (c === null || c === undefined || c === false) continue;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function renderLangBar() {
+    var bar = document.getElementById('lang-bar');
+    clearNode(bar);
+    var opts = [
+      { code: 'vi', label: 'VI' },
+      { code: 'en', label: 'EN' },
+      { code: 'ja', label: '日本語' }
+    ];
+    for (var i = 0; i < opts.length; i++) {
+      (function (opt) {
+        var b = el('button', {
+          type: 'button',
+          className: 'lang-btn' + (lang === opt.code ? ' on' : ''),
+          text: opt.label,
+          'aria-pressed': lang === opt.code ? 'true' : 'false',
+          onClick: function () { setLang(opt.code); }
+        });
+        bar.appendChild(b);
+      })(opts[i]);
+    }
+  }
+
+  /* Một hàm api(body) duy nhất — hỗ trợ ?mock=visit|exchange|extra */
+  var mockState = { extraExpiresAt: null };
+
+  function getMockMode() {
+    try {
+      // Dữ liệu giả chỉ dùng khi thử trên máy (localhost / mở tệp), không chạy trên trang thật
+      if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) return null;
+      var params = new URLSearchParams(location.search || '');
+      var m = params.get('mock');
+      if (m === 'visit' || m === 'exchange' || m === 'extra') return m;
+    } catch (e) {}
+    return null;
+  }
+
+  function api(body) {
+    var mockMode = getMockMode();
+    if (mockMode) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          if (!body.action) {
+            if (mockMode === 'visit') {
+              resolve({ ok: true, mode: 'visit', club: { name: 'CLB Phú Thọ' }, day: '2026-12-05' });
+            } else if (mockMode === 'exchange') {
+              resolve({
+                ok: true,
+                mode: 'exchange',
+                club: { name: 'CLB Phú Thọ' },
+                day: '2026-12-05',
+                exchange: { host: 'CLB Phú Thọ', guest: 'CLB Tân Bình' }
+              });
+            } else {
+              if (!mockState.extraExpiresAt) {
+                mockState.extraExpiresAt = Date.now() + 25 * 60 * 1000;
+              }
+              resolve({
+                ok: true,
+                mode: 'extra',
+                club: { name: 'CLB Phú Thọ' },
+                match: {
+                  creator: 'An',
+                  size: 4,
+                  sides: { a: ['An'], b: ['Bình'] },
+                  expiresAt: mockState.extraExpiresAt
+                }
+              });
+            }
+            return;
+          }
+          if (body.action === 'preview') {
+            resolve({
+              ok: true,
+              me: {
+                cardName: 'An Smash',
+                tier: 'good',
+                elo: 1080,
+                peak6m: { elo: 1120, tier: 'good' },
+                reliability: 'high',
+                selfRated: false,
+                alreadyJoined: false,
+                member: true
+              }
+            });
+            return;
+          }
+          if (body.action === 'join') {
+            resolve({ ok: true, status: 'joined' });
+            return;
+          }
+          resolve({ ok: false, code: 'UNKNOWN' });
+        }, 120);
+      });
+    }
+
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data || data.ok === false) {
+          var err = new Error((data && data.code) || ('HTTP_' + res.status));
+          err.status = res.status;
+          err.code = (data && data.code) || '';
+          err.isNetwork = false;
+          throw err;
+        }
+        return data;
+      });
+    }, function (netErr) {
+      var err = new Error('NETWORK');
+      err.isNetwork = true;
+      err.cause = netErr;
+      throw err;
+    });
+  }
+
+  /* Các hàm render cho từng màn hình (a–h) */
+
+  // a) Đang tải
+  function renderLoading() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    root.appendChild(el('div', { className: 'card center' }, [
+      el('div', { className: 'spinner', 'aria-hidden': 'true' }),
+      el('p', { className: 'mut', text: t('loading') })
+    ]));
+  }
+
+  // b) Mã không hợp lệ hoặc hết hạn
+  function renderInvalid() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    var isExpired = state.invalidReason === 'EXPIRED';
+    root.appendChild(el('div', { className: 'card' }, [
+      el('h1', { text: t(isExpired ? 'expired_title' : 'invalid_title') }),
+      el('p', { className: 'mut', text: t(isExpired ? 'expired_desc' : 'invalid_desc') })
+    ]));
+  }
+
+  // c) Chưa đăng nhập
+  function renderAuth() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    var info = state.info || {};
+    var clubName = (info.club && info.club.name) ? info.club.name : '';
+    var children = [
+      el('span', { className: 'badge', text: t('mode_' + (info.mode || 'visit')) }),
+      el('h1', { text: clubName })
+    ];
+
+    if (info.mode === 'exchange' && info.exchange) {
+      children.push(el('p', {
+        text: t('exchange_pair', { host: info.exchange.host || '', guest: info.exchange.guest || '' })
+      }));
+    }
+    if (info.day) {
+      children.push(el('p', { className: 'mut', text: t('day_label', { day: info.day }) }));
+    }
+    if (info.mode === 'extra' && info.match) {
+      var typeTxt = info.match.size === 2 ? t('singles') : t('doubles');
+      children.push(el('p', {
+        className: 'mut',
+        text: t('extra_summary', { creator: info.match.creator || '', type: typeTxt })
+      }));
+    }
+
+    if (state.inlineError) {
+      children.push(el('div', { className: 'err-box', role: 'alert', text: state.inlineError }));
+    }
+
+    children.push(el('button', {
+      type: 'button',
+      className: 'btn mt-12',
+      disabled: state.signingIn,
+      text: state.signingIn ? t('signing_in') : t('sign_in_btn'),
+      onClick: handleSignIn
+    }));
+    children.push(el('p', { className: 'mut center mt-12', text: t('sign_in_hint') }));
+
+    root.appendChild(el('div', { className: 'card' }, children));
+  }
+
+  function isSessionJoinReady() {
+    var trimmed = state.displayName.trim();
+    if (trimmed.length < 1 || trimmed.length > 30) return false;
+    if (!state.consent) return false;
+    if (state.me && state.me.tier === null && !state.estimate) return false;
+    if (state.gender !== 'm' && state.gender !== 'f') return false;
+    if (state.info && state.info.mode === 'exchange' && !state.team) return false;
+    return !state.submitting;
+  }
+
+  function updateSessionLiveNodes() {
+    var namePreview = document.getElementById('pv-name');
+    if (namePreview) {
+      var tr = state.displayName.trim();
+      namePreview.textContent = tr || t('dash');
+    }
+    var btn = document.getElementById('btn-join-session');
+    if (btn) btn.disabled = !isSessionJoinReady();
+  }
+
+  // d) Xác nhận (visit, exchange)
+  function renderConfirmSession() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    var info = state.info || {};
+    var me = state.me || {};
+    var clubName = (info.club && info.club.name) ? info.club.name : '';
+    var children = [
+      el('span', { className: 'badge', text: t('mode_' + info.mode) }),
+      el('h1', { text: clubName })
+    ];
+
+    if (info.mode === 'exchange' && info.exchange) {
+      children.push(el('p', {
+        text: t('exchange_pair', { host: info.exchange.host || '', guest: info.exchange.guest || '' })
+      }));
+    }
+    if (info.day) {
+      children.push(el('p', { className: 'mut', text: t('day_label', { day: info.day }) }));
+    }
+
+    // Ô "Tên hiện cho CLB"
+    children.push(el('label', { className: 'label', 'for': 'inp-name', text: t('name_label') }));
+    children.push(el('input', {
+      type: 'text',
+      id: 'inp-name',
+      maxlength: '30',
+      placeholder: t('name_placeholder'),
+      value: state.displayName,
+      onInput: function (e) {
+        state.displayName = e.target.value;
+        updateSessionLiveNodes();
+      }
+    }));
+
+    // Giới tính (bắt buộc, để xếp cặp); điền sẵn nếu tài khoản đã có ở CLB khác
+    children.push(el('div', { className: 'label', text: t('gender_label') }));
+    children.push(el('div', { className: 'tier-grid' }, ['m', 'f'].map(function (gv) {
+      return el('button', {
+        type: 'button',
+        className: 'opt-btn' + (state.gender === gv ? ' on' : ''),
+        'aria-pressed': state.gender === gv ? 'true' : 'false',
+        text: t('gender_' + gv),
+        onClick: function () { state.gender = gv; renderConfirmSession(); }
+      });
+    })));
+
+    // Nếu tier null: chọn trình độ ước lượng
+    if (me.tier === null) {
+      children.push(el('div', { className: 'label', text: t('estimate_label') }));
+      var tiers = ['weak', 'avg', 'good', 'pro'];
+      var gridChildren = [];
+      for (var i = 0; i < tiers.length; i++) {
+        (function (code) {
+          gridChildren.push(el('button', {
+            type: 'button',
+            className: 'opt-btn' + (state.estimate === code ? ' on' : ''),
+            'aria-pressed': state.estimate === code ? 'true' : 'false',
+            text: tierLabel(code),
+            onClick: function () {
+              state.estimate = code;
+              renderConfirmSession();
+            }
+          }));
+        })(tiers[i]);
+      }
+      children.push(el('div', { className: 'tier-grid' }, gridChildren));
+      children.push(el('p', { className: 'mut', text: t('estimate_note') }));
+    }
+
+    // Mode exchange: 3 nút chọn đội
+    if (info.mode === 'exchange' && info.exchange) {
+      children.push(el('div', { className: 'label', text: t('team_label') }));
+      var hostName = info.exchange.host || '';
+      var guestName = info.exchange.guest || '';
+      var teamOpts = [
+        { code: 'host', label: t('team_host', { host: hostName }) },
+        { code: 'guest', label: t('team_guest', { guest: guestName }) },
+        { code: 'other', label: t('team_other') }
+      ];
+      var teamNodes = [];
+      for (var ti = 0; ti < teamOpts.length; ti++) {
+        (function (opt) {
+          teamNodes.push(el('button', {
+            type: 'button',
+            className: 'opt-btn' + (state.team === opt.code ? ' on' : ''),
+            'aria-pressed': state.team === opt.code ? 'true' : 'false',
+            text: opt.label,
+            onClick: function () {
+              state.team = opt.code;
+              renderConfirmSession();
+            }
+          }));
+        })(teamOpts[ti]);
+      }
+      children.push(el('div', { className: 'team-stack' }, teamNodes));
+    }
+
+    // Khung "CLB sẽ thấy"
+    var shownTierCode = me.tier !== null ? me.tier : state.estimate;
+    var shownTierText = shownTierCode ? tierLabel(shownTierCode) : t('dash');
+    if (shownTierCode && (me.tier === null || me.selfRated)) {
+      shownTierText += ' (' + t('self_rated_tag') + ')';
+    }
+    var eloText = (me.elo !== null && me.elo !== undefined) ? String(me.elo) : t('dash');
+    var peakText = t('dash');
+    if (me.peak6m && me.peak6m.elo !== null && me.peak6m.elo !== undefined) {
+      peakText = String(me.peak6m.elo) + (me.peak6m.tier ? (' (' + tierLabel(me.peak6m.tier) + ')') : '');
+    }
+    var relText = reliabilityLabel(me.reliability);
+
+    children.push(el('div', { className: 'preview-box' }, [
+      el('div', { className: 'preview-title', text: t('club_will_see') }),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('field_name') }),
+        el('span', { className: 'kv-v', id: 'pv-name', text: state.displayName.trim() || t('dash') })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('field_tier') }),
+        el('span', { className: 'kv-v', text: shownTierText })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('field_elo') }),
+        el('span', { className: 'kv-v', text: eloText })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('field_peak6m') }),
+        el('span', { className: 'kv-v', text: peakText })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('field_reliability') }),
+        el('span', { className: 'kv-v', text: relText })
+      ])
+    ]));
+
+    // Ô tích bắt buộc
+    children.push(el('label', { className: 'consent' }, [
+      el('input', {
+        type: 'checkbox',
+        checked: state.consent,
+        onChange: function (e) {
+          state.consent = !!e.target.checked;
+          updateSessionLiveNodes();
+        }
+      }),
+      el('span', { text: t('consent_text') })
+    ]));
+
+    if (state.inlineError) {
+      children.push(el('div', { className: 'err-box', role: 'alert', text: state.inlineError }));
+    }
+
+    children.push(el('button', {
+      type: 'button',
+      id: 'btn-join-session',
+      className: 'btn',
+      disabled: !isSessionJoinReady(),
+      text: state.submitting ? t('joining') : t('join_session_btn'),
+      onClick: handleJoinSession
+    }));
+
+    root.appendChild(el('div', { className: 'card' }, children));
+  }
+
+  function formatRemaining(ms) {
+    var totalSec = Math.max(0, Math.ceil(ms / 1000));
+    var min = Math.floor(totalSec / 60);
+    var sec = totalSec % 60;
+    return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+
+  function startExtraCountdown() {
+    stopCountdown();
+    var match = state.info && state.info.match;
+    if (!match || !match.expiresAt) return;
+    function tick() {
+      var rem = Number(match.expiresAt) - Date.now();
+      if (rem <= 0) {
+        stopCountdown();
+        state.invalidReason = 'EXPIRED';
+        goScreen('invalid');
+        return;
+      }
+      var cd = document.getElementById('extra-cd');
+      if (cd) cd.textContent = t('expires_in', { time: formatRemaining(rem) });
+    }
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  // e) Xác nhận (extra)
+  function renderConfirmExtra() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    var info = state.info || {};
+    var match = info.match || {};
+    var me = state.me || {};
+    var clubName = (info.club && info.club.name) ? info.club.name : '';
+    var perSide = Math.max(1, Math.floor((Number(match.size) || 4) / 2));
+    var listA = (match.sides && Array.isArray(match.sides.a)) ? match.sides.a : [];
+    var listB = (match.sides && Array.isArray(match.sides.b)) ? match.sides.b : [];
+    var fullA = listA.length >= perSide;
+    var fullB = listB.length >= perSide;
+    if (state.side === 'a' && fullA) state.side = null;
+    if (state.side === 'b' && fullB) state.side = null;
+
+    var rem = match.expiresAt ? (Number(match.expiresAt) - Date.now()) : 1;
+    if (match.expiresAt && rem <= 0) {
+      state.invalidReason = 'EXPIRED';
+      goScreen('invalid');
+      return;
+    }
+
+    function buildSideCol(sideKey, titleKey, names, isFull) {
+      var colChildren = [
+        el('div', { className: 'side-head' }, [
+          el('span', { text: t(titleKey) }),
+          isFull ? el('span', { className: 'mut', text: t('side_full_tag') }) : null
+        ])
+      ];
+      for (var i = 0; i < perSide; i++) {
+        if (i < names.length) {
+          colChildren.push(el('div', { className: 'slot', text: String(names[i]) }));
+        } else {
+          colChildren.push(el('div', { className: 'slot empty', text: t('slot_empty') }));
+        }
+      }
+      return el('button', {
+        type: 'button',
+        className: 'side-col' + (state.side === sideKey ? ' on' : ''),
+        disabled: isFull,
+        'aria-pressed': state.side === sideKey ? 'true' : 'false',
+        onClick: function () {
+          if (isFull) return;
+          state.side = sideKey;
+          state.inlineError = '';
+          renderConfirmExtra();
+        }
+      }, colChildren);
+    }
+
+    var children = [
+      el('span', { className: 'badge', text: t('mode_extra') }),
+      el('h1', { text: t('extra_heading', { club: clubName, creator: match.creator || '' }) })
+    ];
+
+    if (match.expiresAt) {
+      children.push(el('div', {
+        className: 'countdown',
+        id: 'extra-cd',
+        text: t('expires_in', { time: formatRemaining(rem) })
+      }));
+    }
+
+    if (me.member === false) {
+      children.push(el('div', { className: 'notice', text: t('non_member_note') }));
+    }
+
+    children.push(el('div', { className: 'sides-grid' }, [
+      buildSideCol('a', 'side_a', listA, fullA),
+      buildSideCol('b', 'side_b', listB, fullB)
+    ]));
+
+    if (state.inlineError) {
+      children.push(el('div', { className: 'err-box', role: 'alert', text: state.inlineError }));
+    }
+
+    children.push(el('button', {
+      type: 'button',
+      className: 'btn mt-12',
+      disabled: !state.side || state.submitting,
+      text: state.submitting ? t('joining') : t('join_match_btn'),
+      onClick: handleJoinExtra
+    }));
+
+    root.appendChild(el('div', { className: 'card' }, children));
+    startExtraCountdown();
+  }
+
+  function buildJoinedSummary(isAlready) {
+    var info = state.info || {};
+    var clubName = (info.club && info.club.name) ? info.club.name : '';
+    var msg = info.mode === 'extra'
+      ? t('success_match')
+      : t('success_session', { club: clubName });
+    var children = [];
+    if (isAlready) {
+      children.push(el('h1', { text: t('already_joined_title') }));
+      children.push(el('p', { className: 'mut', text: msg }));
+    } else {
+      children.push(el('h1', { text: msg }));
+      if (state.joinedName) {
+        children.push(el('p', { text: t('your_name', { name: state.joinedName }) }));
+      }
+      if (info.day) {
+        children.push(el('p', { className: 'mut', text: t('day_label', { day: info.day }) }));
+      }
+    }
+    children.push(el('a', {
+      href: '/account.html',
+      className: 'btn mt-12',
+      text: t('view_card_btn')
+    }));
+    return el('div', { className: 'card center' }, children);
+  }
+
+  // f) Thành công
+  function renderSuccess() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    root.appendChild(buildJoinedSummary(false));
+  }
+
+  // g) Đã vào rồi
+  function renderAlreadyJoined() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    root.appendChild(buildJoinedSummary(true));
+  }
+
+  // i) Thành viên CLB quét mã khách
+  function renderMember() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    var done = state.memberDone;
+    var kids = [el('h1', { text: t('member_title') })];
+    if (done) kids.push(el('p', { className: 'okbox', id: 'member-done', text: done.already ? t('member_already') : t('member_done').split('{name}').join(done.name || '') }));
+    else {
+      kids.push(el('p', { className: 'mut', text: t('member_desc') }));
+      if (state.inlineError) kids.push(el('p', { className: 'notice', text: state.inlineError }));
+      var btn = el('button', { className: 'btn big', id: 'member-here', type: 'button', text: t('member_btn') });
+      if (state.submitting) btn.disabled = true;
+      btn.addEventListener('click', function () {
+        if (state.submitting) return;
+        state.submitting = true; state.inlineError = ''; renderMember();
+        api({ token: state.token, idToken: state.idToken, action: 'join' }).then(function (res) {
+          state.submitting = false; state.memberDone = { name: res && res.name, already: !!(res && res.already) }; renderMember();
+        }, function (err) {
+          state.submitting = false; state.inlineError = (err && err.message) || 'Error'; renderMember();
+        });
+      });
+      kids.push(btn);
+    }
+    root.appendChild(el('div', { className: 'card center' }, kids));
+  }
+
+  // h) Lỗi mạng
+  function renderNetError() {
+    var root = document.getElementById('app');
+    clearNode(root);
+    root.appendChild(el('div', { className: 'card center' }, [
+      el('h1', { text: t('net_err_title') }),
+      el('p', { className: 'mut', text: t('net_err_desc') }),
+      el('button', {
+        type: 'button',
+        className: 'btn mt-12',
+        text: t('retry_btn'),
+        onClick: function () {
+          if (typeof state.retryFn === 'function') state.retryFn();
+          else startFlow();
+        }
+      })
+    ]));
+  }
+
+  function renderCurrent() {
+    if (state.screen !== 'confirmExtra') stopCountdown();
+    if (state.screen === 'loading') renderLoading();
+    else if (state.screen === 'invalid') renderInvalid();
+    else if (state.screen === 'auth') renderAuth();
+    else if (state.screen === 'confirmSession') renderConfirmSession();
+    else if (state.screen === 'confirmExtra') renderConfirmExtra();
+    else if (state.screen === 'success') renderSuccess();
+    else if (state.screen === 'alreadyJoined') renderAlreadyJoined();
+    else if (state.screen === 'netError') renderNetError();
+    else if (state.screen === 'member') renderMember();
+  }
+
+  function goScreen(name) {
+    state.screen = name;
+    renderCurrent();
+  }
+
+  /* Luồng nghiệp vụ */
+  function handleApiError(err, retryFn, isJoinAction) {
+    if (err && err.isNetwork) {
+      state.retryFn = retryFn;
+      goScreen('netError');
+      return;
+    }
+    var code = (err && err.code) || '';
+    var status = (err && err.status) || 0;
+
+    if (code === 'EXPIRED' || status === 410) {
+      state.invalidReason = 'EXPIRED';
+      goScreen('invalid');
+      return;
+    }
+    if (code === 'NOT_FOUND' || status === 404) {
+      state.invalidReason = 'INVALID';
+      goScreen('invalid');
+      return;
+    }
+    if (code === 'ALREADY_JOINED') {
+      goScreen('alreadyJoined');
+      return;
+    }
+    if (code === 'IS_MEMBER') {
+      goScreen('member');
+      return;
+    }
+    if (code === 'ACCOUNT_REQUIRED' || status === 403) {
+      state.idToken = null;
+      state.inlineError = t('err_account_required');
+      goScreen('auth');
+      return;
+    }
+    if (isJoinAction) {
+      if (code === 'SIDE_FULL') {
+        state.inlineError = t('err_side_full');
+        state.side = null;
+        // Tải lại thông tin các bên mới nhất
+        api({ token: state.token }).then(function (fresh) {
+          state.info = fresh;
+          renderCurrent();
+        }, function () {
+          renderCurrent();
+        });
+        return;
+      }
+      if (code === 'NAME_TAKEN') {
+        state.inlineError = t('err_name_taken');
+        renderCurrent();
+        return;
+      }
+      if (code === 'TOO_MANY' || status === 429) {
+        state.inlineError = t('err_too_many');
+        renderCurrent();
+        return;
+      }
+      state.inlineError = t('err_generic');
+      renderCurrent();
+      return;
+    }
+    state.retryFn = retryFn;
+    goScreen('netError');
+  }
+
+  function loadPreview() {
+    goScreen('loading');
+    api({ token: state.token, idToken: state.idToken, action: 'preview' }).then(function (res) {
+      state.me = res.me || {};
+      state.inlineError = '';
+      if (state.me.alreadyJoined) {
+        goScreen('alreadyJoined');
+        return;
+      }
+      state.displayName = state.me.cardName ? String(state.me.cardName) : '';
+      state.gender = (state.me.gender === 'm' || state.me.gender === 'f') ? state.me.gender : null;
+      if (state.me.tier === null && ['weak', 'avg', 'good', 'pro'].indexOf(state.me.selfTier) >= 0) state.estimate = state.me.selfTier;
+      if (state.info.mode !== 'extra' && state.me.member) {
+        goScreen('member');
+        return;
+      }
+      if (state.info.mode === 'extra') {
+        goScreen('confirmExtra');
+      } else {
+        goScreen('confirmSession');
+      }
+    }, function (err) {
+      handleApiError(err, loadPreview, false);
+    });
+  }
+
+  function checkAuthAndContinue() {
+    if (!window.BP || typeof window.BP.getIdToken !== 'function') {
+      state.retryFn = checkAuthAndContinue;
+      goScreen('netError');
+      return;
+    }
+    window.BP.getIdToken().then(function (idToken) {
+      if (!idToken) {
+        state.idToken = null;
+        goScreen('auth');
+        return;
+      }
+      state.idToken = idToken;
+      loadPreview();
+    }, function () {
+      state.idToken = null;
+      goScreen('auth');
+    });
+  }
+
+  function handleSignIn() {
+    if (state.signingIn || !window.BP || typeof window.BP.signIn !== 'function') return;
+    state.signingIn = true;
+    state.inlineError = '';
+    renderAuth();
+    window.BP.signIn().then(function () {
+      state.signingIn = false;
+      checkAuthAndContinue();
+    }, function (err) {
+      state.signingIn = false;
+      if (err && err.isNetwork) {
+        state.retryFn = checkAuthAndContinue;
+        goScreen('netError');
+      } else {
+        state.inlineError = t('err_generic');
+        renderAuth();
+      }
+    });
+  }
+
+  function handleJoinSession() {
+    if (!isSessionJoinReady()) return;
+    state.submitting = true;
+    state.inlineError = '';
+    renderConfirmSession();
+
+    var payload = {
+      token: state.token,
+      idToken: state.idToken,
+      action: 'join',
+      displayName: state.displayName.trim()
+    };
+    if (state.me && state.me.tier === null && state.estimate) {
+      payload.estimate = state.estimate;
+    }
+    if (state.info && state.info.mode === 'exchange' && state.team) {
+      payload.team = state.team;
+    }
+    payload.g = state.gender;
+
+    api(payload).then(function (res) {
+      state.submitting = false;
+      state.joinedName = (res && res.name) ? String(res.name) : '';
+      goScreen('success');
+    }, function (err) {
+      state.submitting = false;
+      handleApiError(err, handleJoinSession, true);
+    });
+  }
+
+  function handleJoinExtra() {
+    if (!state.side || state.submitting) return;
+    state.submitting = true;
+    state.inlineError = '';
+    renderConfirmExtra();
+
+    var payload = {
+      token: state.token,
+      idToken: state.idToken,
+      action: 'join',
+      displayName: (state.me && state.me.cardName) ? String(state.me.cardName).trim() : '',
+      side: state.side
+    };
+
+    api(payload).then(function () {
+      state.submitting = false;
+      goScreen('success');
+    }, function (err) {
+      state.submitting = false;
+      handleApiError(err, handleJoinExtra, true);
+    });
+  }
+
+  function startFlow() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!TOKEN_RE.test(raw)) {
+      state.invalidReason = 'INVALID';
+      goScreen('invalid');
+      return;
+    }
+    state.token = raw;
+    goScreen('loading');
+
+    api({ token: state.token }).then(function (data) {
+      state.info = data;
+      if (data.mode === 'extra' && data.match && data.match.expiresAt && Number(data.match.expiresAt) <= Date.now()) {
+        state.invalidReason = 'EXPIRED';
+        goScreen('invalid');
+        return;
+      }
+      checkAuthAndContinue();
+    }, function (err) {
+      handleApiError(err, startFlow, false);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.documentElement.lang = lang;
+    renderLangBar();
+    startFlow();
+  });
+
+  window.addEventListener('hashchange', startFlow);
+})();
+</script>
+
+<!-- Đăng nhập thật: dùng chung phiên Firebase với trang Tài khoản (cùng tên miền).
+     Chưa đăng nhập hoặc chưa có tài khoản BadminPass → sang account.html (đăng nhập + đồng ý chính sách) rồi quay lại đây. -->
+<script id="bp-auth">
+(function () {
+  if (/[?&]mock=/.test(location.search)) return;   // ?mock=… dùng bản giả bên dưới
+  var CFG = {
+    apiKey: 'AIzaSyD6pwjKcMohBIO0_sDUWbW7F-71ssd_Q7c',
+    authDomain: (window.BPFailover ? BPFailover.authDomain('app.badminpass.com') : 'app.badminpass.com'),
+    projectId: 'badminpass',
+    storageBucket: 'badminpass.firebasestorage.app',
+    messagingSenderId: '265176121584',
+    appId: '1:265176121584:web:2db950b7795111e32b8235'
+  };
+  var SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+  var ready = null;
+  function load() {
+    if (!ready) {
+      ready = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]).then(function (m) {
+        var auth = m[1].getAuth(m[0].initializeApp(CFG));
+        return new Promise(function (resolve) {
+          var done = false;
+          m[1].onAuthStateChanged(auth, function () { if (!done) { done = true; resolve(auth); } });
+        });
+      });
+      ready.catch(function () { ready = null; });
+    }
+    return ready;
+  }
+  window.BP = {
+    getIdToken: function () {
+      return load().then(function (auth) { return auth.currentUser ? auth.currentUser.getIdToken() : null; });
+    },
+    signIn: function () {
+      location.href = 'account.html?next=checkin&ck=' + encodeURIComponent((location.hash || '').replace(/^#/, ''));
+      return new Promise(function () {});
+    }
+  };
+})();
+</script>
+<!-- Bản giả xác thực để thử giao diện (chỉ khi URL có ?mock=…) -->
+<script id="bp-stub">
+(function () {
+  if (window.BP) return;
+  var signedIn = false;
+  window.BP = {
+    getIdToken: function () {
+      return Promise.resolve(signedIn ? 'test-token' : null);
+    },
+    signIn: function () {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          signedIn = true;
+          resolve();
+        }, 200);
+      });
+    }
+  };
+})();
+</script>
+</body>
+</html>

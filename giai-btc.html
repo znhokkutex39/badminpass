@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Ban tổ chức giải</title>
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--pri-soft:#e1f5e8;--bd:#d9e5dd;--dg:#c0392b;--dg-bg:#fdecea;--warn:#92400e;--warn-bg:#fef3c7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--pri-soft:#1d3a29;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--warn:#fbbf24;--warn-bg:#38280b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 14px calc(28px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}
+.brand{font-weight:800;color:var(--pri);text-decoration:none;font-size:17px}
+.langs{display:flex;gap:6px}
+button,select,input,textarea{font:inherit}
+.langs button{font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+h1{font-size:21px;margin:4px 0 6px}
+h2{font-size:17px;margin:0 0 8px}
+h3{font-size:15px;margin:12px 0 6px}
+p{margin:6px 0}
+a{color:var(--pri)}
+.mut{color:var(--mut);font-size:13.5px}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=datetime-local],select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);min-height:42px;font-size:16px}
+textarea{min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;padding:9px 14px;min-height:42px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.dg{background:transparent;color:var(--dg);border:1.5px solid var(--dg)}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap;cursor:pointer;min-height:38px}
+.tabs button[aria-selected="true"]{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--pri-soft);color:var(--pri)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.dg{background:var(--dg-bg);color:var(--dg)}
+.chip.plain{background:transparent;border:1px solid var(--bd);color:var(--mut)}
+.msg{border-radius:10px;padding:10px;margin:8px 0;background:var(--dg-bg);color:var(--dg)}
+.msg.ok{background:var(--pri-soft);color:var(--pri)}
+.item{border-top:1px solid var(--bd);padding:10px 0}
+.item:first-child{border-top:0}
+.score{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.score input{width:58px;min-height:38px;text-align:center;padding:4px}
+.qr{display:flex;justify-content:center;background:#fff;border-radius:10px;padding:6px;margin:8px 0}
+code{font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="./">🏸 BadminPass</a><div class="langs" id="langs"></div></div>
+  <main id="main" aria-live="polite"><div class="card mut">…</div></main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.badminpass.com';
+  var CFG = { apiKey: 'AIzaSyD6pwjKcMohBIO0_sDUWbW7F-71ssd_Q7c', authDomain: (window.BPFailover ? BPFailover.authDomain('app.badminpass.com') : 'app.badminpass.com'), projectId: 'badminpass',
+    storageBucket: 'badminpass.firebasestorage.app', messagingSenderId: '265176121584', appId: '1:265176121584:web:2db950b7795111e32b8235' };
+  var SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+  var T = {
+    vi: {
+      doc: 'BadminPass · Ban tổ chức giải', h1: '🏆 Tổ chức giải đấu', intro: 'Tạo giải, mở đăng ký bằng link/QR, xét hạng theo trình độ thật, bốc thăm minh bạch, xếp lịch sân, nhập tỉ số. Mỗi sửa đổi điểm hoặc duyệt đội đều có nhật ký.',
+      signin: 'Đăng nhập BadminPass để tổ chức giải', signin_btn: 'Đăng nhập', my: 'Giải của tôi', none: 'Chưa có giải nào.', create: '＋ Tạo giải mới', back: '← Danh sách giải', load_err: 'Không tải được. Kiểm tra mạng rồi thử lại.',
+      st_draft: 'Bản nháp', st_registration: 'Đang mở đăng ký', st_closed: 'Đã đóng đăng ký', st_draw: 'Đã bốc thăm', st_running: 'Đang thi đấu', st_finished: 'Đã kết thúc',
+      to_registration: '📣 Mở đăng ký', to_draft: 'Về bản nháp', to_closed: '🔒 Đóng đăng ký (công bố mã bốc thăm)', reopen: 'Mở lại đăng ký', do_draw: '🎲 Bốc thăm', to_running: '▶️ Bắt đầu thi đấu', to_finished: '🏁 Kết thúc giải',
+      finish_note: 'Kết thúc giải: giải nội bộ (đã gắn CLB, mọi VĐV là thành viên CLB) thì trận đôi cộng vào Elo của CLB; giải mở thì kết quả vào Điểm BadminPass. Thẻ trình độ hiện thành tích.',
+      t_info: 'Thông tin', t_events: 'Nội dung', t_entries: 'Đăng ký', t_draw: 'Bốc thăm & lịch', t_scores: 'Tỉ số', t_log: 'Khiếu nại & nhật ký',
+      name: 'Tên giải', date: 'Ngày', venue: 'Nơi thi đấu', organizer: 'Ban tổ chức', note: 'Ghi chú (lệ phí, giải thưởng, luật riêng)', regclose: 'Hạn đăng ký', courts: 'Số sân', start: 'Giờ bắt đầu', rest: 'Nghỉ tối thiểu (phút)', save: 'Lưu', saved: 'Đã lưu.',
+      ev_name: 'Tên nội dung', kind: 'Nội dung', MD: 'Đôi nam', WD: 'Đôi nữ', XD: 'Đôi nam nữ', MS: 'Đơn nam', WS: 'Đơn nữ',
+      rule: 'Giới hạn trình độ', rule_none: 'Không giới hạn', rule_pair: 'Tổng điểm cặp ≤', rule_each: 'Mỗi người ≤', gsize: 'Thể thức', g0: 'Loại trực tiếp ngay', g3: 'Bảng 3 đội', g4: 'Bảng 4 đội', g5: 'Bảng 5 đội', adv: 'Vào vòng trong', adv1: 'Nhất bảng', adv2: 'Nhất, nhì bảng',
+      g_group: 'Vòng bảng', g_ko: 'Loại trực tiếp', g_final: 'Chung kết', one_31: '1 set 31', one_21: '1 set 21 (chạm 25)', bo3_15: '3 set 15', bo3_21: '3 set 21 (chạm 30)',
+      add_ev: '＋ Thêm nội dung', del_ev: 'Xoá', locked: 'Đã bốc thăm: không sửa nội dung được.',
+      flag_self: 'tự đánh giá', flag_few: 'ít dữ liệu', flag_uncalibrated: 'chưa đối chiếu', flag_drop: 'vừa tụt điểm', flag_manual: 'nhập tay', verified: 'có tài khoản',
+      e_ok: 'Hợp lệ', e_review: 'Cần xem lại', e_rejected: 'Đã loại', e_waiting: 'Chờ đồng đội', e_withdrawn: 'Bỏ cuộc',
+      approve: '✓ Duyệt', reject: 'Loại', withdraw: 'Bỏ cuộc', edit_rating: 'Sửa điểm', reason: 'Lý do (bắt buộc khi sửa điểm, loại, duyệt đội cần xem lại)', new_rating: 'Điểm mới', player: 'Người',
+      flags_help: 'Điểm xét giải = số cao nhất giữa Elo hiện tại, Elo cao nhất 6 tháng và Điểm BadminPass, nên cố tình thua không làm tụt hạng. Đội có cờ cần xem lại trước khi duyệt.',
+      manual_h: 'Thêm đội không có tài khoản (nhập tay)', p1: 'Người 1', p2: 'Người 2', rating: 'Điểm', club: 'CLB (để tách bảng)', add: 'Thêm',
+      pub_link: 'Link công khai (đăng ký, bảng, nhánh, lịch)', ref_link: 'Link trọng tài (nhập tỉ số, không cần tài khoản)', copy: 'Sao chép', copied: 'Đã sao chép.', show_qr: 'Mã QR', hide_qr: 'Ẩn mã QR', share: '📤 Gửi', dl_qr: '⬇️ Tải mã QR (in, đăng)', copy_fail: 'Máy không cho sao chép tự động: hãy nhấn giữ link để sao chép.', draft_link: 'Link đăng ký và mã QR sẽ hiện ngay khi bấm "Mở đăng ký". Bản nháp chưa ai xem được.', qr_scan: 'Quét để đăng ký / xem giải',
+      hash: 'Mã băm bốc thăm (công bố trước)', seed: 'Hạt bốc thăm (công bố sau)', not_yet: 'chưa có', draw_help: 'Máy chủ sinh hạt ngẫu nhiên khi đóng đăng ký và công bố SHA-256 của nó. Bốc thăm xong công bố hạt: ai cũng kiểm lại được, ban tổ chức không chọn được kết quả.',
+      resched: 'Xếp lại lịch', groups: 'Bảng', bracket: 'Nhánh', open_pub: 'Mở trang công khai',
+      vs: 'gặp', court: 'Sân', save_score: 'Lưu', walkover: 'Xử thắng', wo_a: 'Bên A thắng', wo_b: 'Bên B thắng', playing: 'Đang đánh', not_ready: 'Chưa đủ đội',
+      m_scheduled: 'Chưa đánh', m_playing: 'Đang đánh', m_done: 'Xong', m_walkover: 'Xử thắng', filter_open: 'Chỉ trận chưa xong',
+      complaint_h: 'Ghi khiếu nại', complaint_entry: 'Đội bị khiếu nại', complaint_text: 'Nội dung (trước trận hoặc trong 10 phút sau trận)', complaint_save: 'Ghi lại', log_h: 'Nhật ký',
+      ref_h: 'Nhập tỉ số (trọng tài)', ref_bad: 'Link trọng tài không đúng hoặc giải đã bị xoá.'
+    },
+    en: {
+      doc: 'BadminPass · Tournament organizer', h1: '🏆 Run a tournament', intro: 'Create a tournament, open registration by link/QR, check levels against real ratings, draw transparently, schedule courts and enter scores. Every rating change or approval is logged.',
+      signin: 'Sign in to BadminPass to organize', signin_btn: 'Sign in', my: 'My tournaments', none: 'No tournaments yet.', create: '+ New tournament', back: '← Tournaments', load_err: 'Could not load. Check the connection and try again.',
+      st_draft: 'Draft', st_registration: 'Registration open', st_closed: 'Registration closed', st_draw: 'Drawn', st_running: 'In play', st_finished: 'Finished',
+      to_registration: '📣 Open registration', to_draft: 'Back to draft', to_closed: '🔒 Close registration (publish draw hash)', reopen: 'Reopen registration', do_draw: '🎲 Draw', to_running: '▶️ Start play', to_finished: '🏁 Finish tournament',
+      finish_note: 'Finishing: an internal tournament (attached to a club, every player a member) adds its doubles matches to the club Elo; an open tournament feeds players\' BadminPass ratings. Level cards show achievements.',
+      t_info: 'Info', t_events: 'Events', t_entries: 'Entries', t_draw: 'Draw & schedule', t_scores: 'Scores', t_log: 'Complaints & log',
+      name: 'Tournament name', date: 'Date', venue: 'Venue', organizer: 'Organizer', note: 'Notes (fees, prizes, local rules)', regclose: 'Registration deadline', courts: 'Courts', start: 'Start time', rest: 'Minimum rest (min)', save: 'Save', saved: 'Saved.',
+      ev_name: 'Event name', kind: 'Event', MD: "Men's doubles", WD: "Women's doubles", XD: 'Mixed doubles', MS: "Men's singles", WS: "Women's singles",
+      rule: 'Level limit', rule_none: 'No limit', rule_pair: 'Pair total ≤', rule_each: 'Each player ≤', gsize: 'Format', g0: 'Knockout only', g3: 'Groups of 3', g4: 'Groups of 4', g5: 'Groups of 5', adv: 'Advance', adv1: 'Group winners', adv2: 'Top two',
+      g_group: 'Groups', g_ko: 'Knockout', g_final: 'Final', one_31: '1 game to 31', one_21: '1 game to 21 (cap 25)', bo3_15: 'Best of 3 to 15', bo3_21: 'Best of 3 to 21 (cap 30)',
+      add_ev: '+ Add event', del_ev: 'Delete', locked: 'Drawn: events can no longer be edited.',
+      flag_self: 'self-rated', flag_few: 'little data', flag_uncalibrated: 'not calibrated', flag_drop: 'recent drop', flag_manual: 'entered by hand', verified: 'has account',
+      e_ok: 'OK', e_review: 'Needs review', e_rejected: 'Rejected', e_waiting: 'Waiting for partner', e_withdrawn: 'Withdrawn',
+      approve: '✓ Approve', reject: 'Reject', withdraw: 'Withdraw', edit_rating: 'Edit rating', reason: 'Reason (required to edit a rating, reject, or approve a flagged entry)', new_rating: 'New rating', player: 'Player',
+      flags_help: 'Entry rating = the highest of current Elo, 6-month peak Elo and BadminPass rating, so losing on purpose does not drop a level. Review flagged entries before approving.',
+      manual_h: 'Add an entry without accounts (by hand)', p1: 'Player 1', p2: 'Player 2', rating: 'Rating', club: 'Club (to separate groups)', add: 'Add',
+      pub_link: 'Public link (registration, groups, bracket, schedule)', ref_link: 'Referee link (enter scores, no account needed)', copy: 'Copy', copied: 'Copied.', show_qr: 'QR code', hide_qr: 'Hide QR code', share: '📤 Send', dl_qr: '⬇️ Download QR (print, post)', copy_fail: 'This device blocked copying: press and hold the link to copy it.', draft_link: 'The registration link and QR code appear as soon as you tap "Open registration". Nobody can see a draft.', qr_scan: 'Scan to register / view',
+      hash: 'Draw hash (published first)', seed: 'Draw seed (published after)', not_yet: 'not yet', draw_help: 'The server creates a random seed when registration closes and publishes its SHA-256. After the draw the seed is published so anyone can check it; the organizer cannot pick the result.',
+      resched: 'Reschedule', groups: 'Groups', bracket: 'Bracket', open_pub: 'Open public page',
+      vs: 'vs', court: 'Court', save_score: 'Save', walkover: 'Walkover', wo_a: 'Side A wins', wo_b: 'Side B wins', playing: 'Playing', not_ready: 'Teams not known yet',
+      m_scheduled: 'Not played', m_playing: 'Playing', m_done: 'Done', m_walkover: 'Walkover', filter_open: 'Only unfinished',
+      complaint_h: 'Record a complaint', complaint_entry: 'Entry complained about', complaint_text: 'Details (before the match or within 10 minutes after)', complaint_save: 'Record', log_h: 'Log',
+      ref_h: 'Enter scores (referee)', ref_bad: 'This referee link is wrong or the tournament was deleted.'
+    },
+    ja: {
+      doc: 'BadminPass・大会運営', h1: '🏆 大会を運営する', intro: '大会を作り、リンク/QRで参加受付、実際のレートでクラス分け、公正な抽選、コート割り、スコア入力ができます。レート修正や承認はすべて記録されます。',
+      signin: '大会を運営するには BadminPass にログイン', signin_btn: 'ログイン', my: '自分の大会', none: '大会はまだありません。', create: '＋ 新しい大会', back: '← 大会一覧', load_err: '読み込めませんでした。通信を確認してください。',
+      st_draft: '下書き', st_registration: '受付中', st_closed: '受付終了', st_draw: '抽選済み', st_running: '試合中', st_finished: '終了',
+      to_registration: '📣 受付を開始', to_draft: '下書きに戻す', to_closed: '🔒 受付終了（抽選ハッシュを公開）', reopen: '受付を再開', do_draw: '🎲 抽選', to_running: '▶️ 試合開始', to_finished: '🏁 大会を終了',
+      finish_note: '終了すると、内部大会（クラブに紐づけ、全選手がメンバー）はダブルスの試合がクラブの Elo に入り、オープン大会は BadminPass レートに入ります。レベルカードに成績が表示されます。',
+      t_info: '概要', t_events: '種目', t_entries: 'エントリー', t_draw: '抽選・日程', t_scores: 'スコア', t_log: '抗議・記録',
+      name: '大会名', date: '日付', venue: '会場', organizer: '主催', note: '備考（参加費、賞品、独自ルール）', regclose: '受付締切', courts: 'コート数', start: '開始時刻', rest: '最低休憩（分）', save: '保存', saved: '保存しました。',
+      ev_name: '種目名', kind: '種目', MD: '男子ダブルス', WD: '女子ダブルス', XD: '混合ダブルス', MS: '男子シングルス', WS: '女子シングルス',
+      rule: 'レベル上限', rule_none: '上限なし', rule_pair: 'ペア合計 ≤', rule_each: '各選手 ≤', gsize: '方式', g0: 'トーナメントのみ', g3: '3チームのリーグ', g4: '4チームのリーグ', g5: '5チームのリーグ', adv: '決勝トーナメント', adv1: '各組1位', adv2: '各組1・2位',
+      g_group: 'リーグ', g_ko: 'トーナメント', g_final: '決勝', one_31: '31点1ゲーム', one_21: '21点1ゲーム（25点上限）', bo3_15: '15点3ゲーム', bo3_21: '21点3ゲーム（30点上限）',
+      add_ev: '＋ 種目を追加', del_ev: '削除', locked: '抽選済みのため種目は変更できません。',
+      flag_self: '自己申告', flag_few: 'データ少', flag_uncalibrated: '未照合', flag_drop: '最近下降', flag_manual: '手入力', verified: 'アカウントあり',
+      e_ok: '有効', e_review: '要確認', e_rejected: '不受理', e_waiting: 'パートナー待ち', e_withdrawn: '棄権',
+      approve: '✓ 承認', reject: '不受理', withdraw: '棄権', edit_rating: 'レート修正', reason: '理由（レート修正・不受理・要確認の承認では必須）', new_rating: '新しいレート', player: '選手',
+      flags_help: '参加レート＝現在の Elo、6か月最高 Elo、BadminPass レートの最大値。わざと負けてもクラスは下がりません。フラグ付きは承認前に確認してください。',
+      manual_h: 'アカウントなしのエントリーを追加（手入力）', p1: '選手1', p2: '選手2', rating: 'レート', club: 'サークル（同組回避用）', add: '追加',
+      pub_link: '公開リンク（受付、組、トーナメント、日程）', ref_link: '審判リンク（スコア入力、アカウント不要）', copy: 'コピー', copied: 'コピーしました。', show_qr: 'QRコード', hide_qr: 'QRコードを隠す', share: '📤 送る', dl_qr: '⬇️ QRコードを保存（印刷・投稿）', copy_fail: 'この端末では自動コピーできません。リンクを長押ししてコピーしてください。', draft_link: '「受付開始」を押すと、受付用リンクとQRコードがすぐ表示されます。下書きは誰にも見えません。', qr_scan: '読み取って受付・閲覧',
+      hash: '抽選ハッシュ（先に公開）', seed: '抽選シード（後で公開）', not_yet: '未', draw_help: '受付終了時にサーバーが乱数シードを作り、その SHA-256 を公開します。抽選後にシードを公開するので誰でも検証でき、主催者は結果を選べません。',
+      resched: '日程を組み直す', groups: '組', bracket: 'トーナメント', open_pub: '公開ページを開く',
+      vs: '対', court: 'コート', save_score: '保存', walkover: '不戦勝', wo_a: 'A側の勝ち', wo_b: 'B側の勝ち', playing: '試合中', not_ready: '対戦相手未定',
+      m_scheduled: '未実施', m_playing: '試合中', m_done: '終了', m_walkover: '不戦勝', filter_open: '未終了のみ',
+      complaint_h: '抗議を記録', complaint_entry: '対象のエントリー', complaint_text: '内容（試合前、または試合後10分以内）', complaint_save: '記録', log_h: '記録',
+      ref_h: 'スコア入力（審判）', ref_bad: '審判リンクが正しくないか、大会が削除されています。'
+    }
+  };
+  var lang = 'vi';
+  try { lang = localStorage.getItem('cl_ui_lang') || ''; } catch (e) {}
+  if (!T[lang]) { var nl = (navigator.language || '').toLowerCase(); lang = nl.indexOf('ja') === 0 ? 'ja' : nl.indexOf('en') === 0 ? 'en' : 'vi'; }
+  function t(k, v) { var s = T[lang][k] != null ? T[lang][k] : (T.vi[k] != null ? T.vi[k] : k); if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(String(v[x])); }); return s; }
+  function el(tag, a, kids) {
+    var n = document.createElement(tag);
+    Object.keys(a || {}).forEach(function (k) {
+      var v = a[k]; if (v === null || v === undefined || v === false) return;
+      if (k === 'text') n.textContent = v; else if (k === 'cls') n.className = v; else if (k === 'value') n.value = v; else if (k === 'checked') n.checked = !!v;
+      else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) { if (c !== null && c !== undefined && c !== false) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function opt(v, label, cur) { var o = el('option', { value: v, text: label }); if (String(cur) === String(v)) o.selected = true; return o; }
+  function sel(id, opts, cur, onch) { var s = el('select', { id: id, onchange: onch }); opts.forEach(function (o) { s.appendChild(opt(o[0], o[1], cur)); }); return s; }
+  function field(label, input) { return el('div', {}, [el('label', { cls: 'f', 'for': input.id, text: label }), input]); }
+  var base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://app.badminpass.com/';
+  var root = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + '/' : 'https://app.badminpass.com/';
+  var refToken = (location.search.match(/[?&]ref=([A-Za-z0-9_-]{20,40})/) || [])[1] || '';
+  var st = { view: 'loading', items: null, cur: null, tab: 'info', msg: '', ok: false, busy: false, onlyOpen: true, qr: '' };
+  window.__btc = st;
+  window.__btcRender = function () { render(); };   // để kiểm thử vẽ lại trang
+  var auth = null, ready = null;
+
+  function loadAuth() {
+    if (!ready) {
+      ready = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]).then(function (m) {
+        auth = m[1].getAuth(m[0].initializeApp(CFG));
+        return new Promise(function (res) { var done = false; m[1].onAuthStateChanged(auth, function () { if (!done) { done = true; res(auth); } }); });
+      });
+    }
+    return ready;
+  }
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; }); }, function () { return { ok: false, code: 'NETWORK', __status: 0 }; });
+  }
+  var tinvClubs = null, tinvLoading = null;
+  function loadScript(src) {
+    return new Promise(function (res, rej) { if (document.querySelector('script[data-src="' + src + '"]')) return res(); var s = document.createElement('script'); s.src = src; s.setAttribute('data-src', src); s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  function idTok() { return loadAuth().then(function (a) { return a.currentUser ? a.currentUser.getIdToken() : null; }); }
+  function mountTinvOwner(tid) {
+    if (!document.getElementById('tinv-owner')) return;
+    if (!tinvLoading) tinvLoading = Promise.all([window.BPTourInvite ? null : loadScript('tinvite-ui.js'),
+      idTok().then(function (id) { return id ? post('/api/club/account-login', { idToken: id }) : { clubs: [] }; }).then(function (j) { tinvClubs = (j && j.clubs || []).map(function (c) { return { clubId: c.clubId, clubName: c.clubName }; }); })]);
+    tinvLoading.then(function () {
+      var box = document.getElementById('tinv-owner');
+      if (!box || !window.BPTourInvite) return;
+      window.BPTourInvite.ownerCard(box, { lang: lang, tid: tid, clubs: tinvClubs || [], path: '/api/player/tour-club',
+        api: function (path, body) { return idTok().then(function (id) { return post(path, Object.assign({ idToken: id }, body)); }).then(function (j) { return { ok: !!j.ok, status: j.__status, j: j }; }); } });
+    }, function () { tinvLoading = null; });
+  }
+  function call(body) {
+    return loadAuth().then(function (a) { return a.currentUser ? a.currentUser.getIdToken() : null; }).then(function (id) {
+      if (!id) { st.view = 'signin'; render(); return { ok: false, code: 'SIGNED_OUT' }; }
+      return post('/api/player/tour', Object.assign({ idToken: id }, body));
+    });
+  }
+  function errText(j) { return (j && (j.detail || j.error)) || t('load_err'); }
+  function act(body, okMsg) {
+    st.busy = true; render();
+    return call(body).then(function (j) {
+      st.busy = false;
+      if (j.ok && j.id) { st.cur = j; st.msg = okMsg || ''; st.ok = true; }
+      else if (j.ok) { st.msg = okMsg || ''; st.ok = true; }
+      else if (j.code !== 'SIGNED_OUT') { st.msg = errText(j); st.ok = false; }
+      render(); return j;
+    });
+  }
+  function loadList() { st.view = 'list'; st.cur = null; render(); call({ action: 'list' }).then(function (j) { if (j.ok) { st.items = j.items; render(); } }); }
+  function openT(id) { st.view = 'edit'; st.msg = ''; act({ action: 'get', id: id }); }
+
+  function entryName(T2, id) {
+    for (var i = 0; i < T2.events.length; i++) { var e = T2.events[i].entries.find(function (x) { return x.id === id; }); if (e) return e.players.map(function (p) { return p.name; }).join(' / '); }
+    return id || '—';
+  }
+  /* Link + mã QR. Mã QR công khai hiện sẵn (không cần bấm); vẽ lại theo id nên không mất khi trang vẽ lại. */
+  function copyText(url) {
+    var ok = function () { st.msg = t('copied'); st.ok = true; render(); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var done = document.execCommand('copy'); document.body.removeChild(ta);
+        if (done) return ok();
+      } catch (e) {}
+      st.msg = t('copy_fail'); st.ok = false; render();
+    };
+    try { if (navigator.clipboard && window.isSecureContext !== false) { navigator.clipboard.writeText(url).then(ok, fallback); return; } } catch (e) {}
+    fallback();
+  }
+  function linkBox(label, url, key, title) {
+    var open = key === 'pub' ? st.qr !== 'hide-pub' : st.qr === key;
+    var acts = [
+      el('button', { cls: 'btn sec sm', type: 'button', 'data-act': 'copy-' + key, text: t('copy'), onclick: function () { copyText(url); } })
+    ];
+    if (navigator.share) acts.push(el('button', { cls: 'btn sec sm', type: 'button', 'data-act': 'share-' + key, text: t('share'), onclick: function () { navigator.share({ title: title || 'BadminPass', url: url }).catch(function () {}); } }));
+    acts.push(el('button', { cls: 'btn sec sm', type: 'button', 'data-act': 'qr-' + key, text: open ? t('hide_qr') : t('show_qr'), onclick: function () { st.qr = key === 'pub' ? (open ? 'hide-pub' : '') : (open ? '' : key); render(); } }));
+    if (open) acts.push(el('button', { cls: 'btn sec sm', type: 'button', 'data-act': 'dl-' + key, text: t('dl_qr'), onclick: function () { downloadQr(url, title || label, key); } }));
+    var box = el('div', { cls: 'card', id: 'link-' + key }, [el('b', { text: label }), el('p', {}, [el('code', { text: url, style: 'word-break:break-all;user-select:all' })]), el('div', { cls: 'row' }, acts)]);
+    if (open) { box.appendChild(el('div', { cls: 'qr', id: 'qr-' + key })); drawQr(key, url, label); }
+    return box;
+  }
+  function loadQrLib(cb) {
+    if (window.BPQR) return cb();
+    var s = document.getElementById('qr-js');
+    if (!s) { s = document.createElement('script'); s.id = 'qr-js'; s.src = 'qr.js'; document.head.appendChild(s); }
+    s.addEventListener('load', cb);
+  }
+  function drawQr(key, url, label) {
+    // Chờ khung vừa vẽ được gắn vào trang rồi mới tìm theo id
+    setTimeout(function () { loadQrLib(function () { var node = document.getElementById('qr-' + key); if (node && window.BPQR && !node.firstChild) node.innerHTML = window.BPQR.svg(url, { size: 220, label: label }); }); }, 0);
+  }
+  /** Ảnh PNG mã QR kèm tên giải, để in hoặc đăng nhóm. */
+  function downloadQr(url, title, key) {
+    loadQrLib(function () {
+      var mods = window.BPQR.modules(url), n = mods.length, cell = 12, q = cell * (n + 8), W = q + 80, H = q + 220;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var x = cv.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#000';
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (mods[r][c]) x.fillRect(40 + (c + 4) * cell, 120 + (r + 4) * cell, cell, cell);
+      var F = '-apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans", sans-serif';
+      x.fillStyle = '#118a4a'; x.textAlign = 'center'; x.font = '800 40px ' + F;
+      var tt = String(title || ''), size = 40;
+      while (x.measureText(tt).width > W - 60 && size > 18) { size -= 2; x.font = '800 ' + size + 'px ' + F; }
+      x.fillText(tt, W / 2, 70);
+      x.fillStyle = '#14231a'; x.font = '600 28px ' + F; x.fillText(t('qr_scan'), W / 2, H - 70);
+      x.fillStyle = '#5d7066'; x.font = '600 22px ' + F; x.fillText(url.replace(/^https?:\/\//, ''), W / 2, H - 32);
+      cv.toBlob(function (b) {
+        if (!b) return;
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'badminpass-giai-' + key + '.png';
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      }, 'image/png');
+    });
+  }
+
+  function infoTab(C) {
+    var i = C.info;
+    var regVal = i.regCloseAt ? new Date(i.regCloseAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    var f = [
+      field(t('name'), el('input', { type: 'text', id: 'i-name', maxlength: 80, value: i.name })),
+      el('div', { cls: 'grid2' }, [field(t('date'), el('input', { type: 'date', id: 'i-date', value: i.date || '' })), field(t('regclose'), el('input', { type: 'datetime-local', id: 'i-reg', value: regVal }))]),
+      field(t('venue'), el('input', { type: 'text', id: 'i-venue', maxlength: 80, value: i.venue })),
+      field(t('organizer'), el('input', { type: 'text', id: 'i-org', maxlength: 60, value: i.organizer })),
+      field(t('note'), el('textarea', { id: 'i-note', maxlength: 400, value: i.note })),
+      el('div', { cls: 'grid3' }, [field(t('courts'), el('input', { type: 'number', id: 'i-courts', min: 1, max: 20, value: i.courts })), field(t('start'), el('input', { type: 'time', id: 'i-start', value: i.start })), field(t('rest'), el('input', { type: 'number', id: 'i-rest', min: 0, max: 60, value: i.minRest }))]),
+      el('div', { cls: 'row' }, [el('button', { cls: 'btn', type: 'button', id: 'i-save', text: t('save'), disabled: st.busy, onclick: function () { act({ action: 'save', id: C.id, info: readInfo() }, t('saved')); } })])
+    ];
+    return el('div', { cls: 'card' }, f);
+  }
+  function readInfo() {
+    var v = function (id) { var n = document.getElementById(id); return n ? n.value : ''; };
+    var reg = v('i-reg');
+    return { name: v('i-name'), date: v('i-date'), venue: v('i-venue'), organizer: v('i-org'), note: v('i-note'), regCloseAt: reg ? new Date(reg).getTime() : null, courts: Number(v('i-courts')), start: v('i-start'), minRest: Number(v('i-rest')) };
+  }
+  function eventsTab(C) {
+    var locked = ['draw', 'running', 'finished'].indexOf(C.status) >= 0;
+    var box = el('div', { cls: 'card', id: 'ev-box' });
+    if (locked) box.appendChild(el('p', { cls: 'mut', text: t('locked') }));
+    var evs = st.evDraft || JSON.parse(JSON.stringify(C.events));
+    st.evDraft = evs;
+    var games = ['one_31', 'one_21', 'bo3_15', 'bo3_21'].map(function (g) { return [g, t(g)]; });
+    evs.forEach(function (ev, k) {
+      var upd = function (fn) { return function (e) { fn(e.target.value); }; };
+      var rt = ev.rule ? ev.rule.type : '';
+      box.appendChild(el('div', { cls: 'item ev-item' }, [
+        field(t('ev_name'), el('input', { type: 'text', id: 'ev-name-' + k, maxlength: 60, value: ev.name, oninput: upd(function (v) { ev.name = v; }) })),
+        el('div', { cls: 'grid2' }, [
+          field(t('kind'), sel('ev-kind-' + k, ['MD', 'WD', 'XD', 'MS', 'WS'].map(function (x) { return [x, t(x)]; }), ev.kind, upd(function (v) { ev.kind = v; }))),
+          field(t('rule'), sel('ev-rt-' + k, [['', t('rule_none')], ['pair_sum', t('rule_pair')], ['each_max', t('rule_each')]], rt, upd(function (v) { ev.rule = v ? { type: v, max: (ev.rule && ev.rule.max) || (v === 'pair_sum' ? 2200 : 1100) } : null; render(); })))
+        ]),
+        ev.rule ? field(t('rule') + ' (' + (ev.rule.type === 'pair_sum' ? t('rule_pair') : t('rule_each')) + ')', el('input', { type: 'number', id: 'ev-max-' + k, value: ev.rule.max, oninput: upd(function (v) { ev.rule.max = Number(v); }) })) : null,
+        el('div', { cls: 'grid2' }, [
+          field(t('gsize'), sel('ev-gs-' + k, [[0, t('g0')], [3, t('g3')], [4, t('g4')], [5, t('g5')]], ev.format.groupSize, upd(function (v) { ev.format.groupSize = Number(v); }))),
+          field(t('adv'), sel('ev-adv-' + k, [[1, t('adv1')], [2, t('adv2')]], ev.format.advance, upd(function (v) { ev.format.advance = Number(v); })))
+        ]),
+        el('div', { cls: 'grid3' }, [
+          field(t('g_group'), sel('ev-gg-' + k, games, ev.format.games.group, upd(function (v) { ev.format.games.group = v; }))),
+          field(t('g_ko'), sel('ev-gk-' + k, games, ev.format.games.ko, upd(function (v) { ev.format.games.ko = v; }))),
+          field(t('g_final'), sel('ev-gf-' + k, games, ev.format.games.final, upd(function (v) { ev.format.games.final = v; })))
+        ]),
+        locked ? null : el('div', { cls: 'row' }, [el('button', { cls: 'btn dg sm', type: 'button', text: t('del_ev'), onclick: function () { evs.splice(k, 1); render(); } })])
+      ]));
+    });
+    if (!locked) {
+      box.appendChild(el('div', { cls: 'row' }, [
+        el('button', { cls: 'btn sec', type: 'button', id: 'ev-add', text: t('add_ev'), onclick: function () { evs.push({ name: '', kind: 'MD', rule: { type: 'pair_sum', max: 2200 }, format: { groupSize: 4, advance: 2, games: { group: 'one_31', ko: 'one_31', final: 'bo3_21' } } }); render(); } }),
+        el('button', { cls: 'btn', type: 'button', id: 'ev-save', text: t('save'), disabled: st.busy, onclick: function () { act({ action: 'save', id: C.id, info: C.info, events: evs }, t('saved')).then(function (j) { if (j.ok) st.evDraft = null; }); } })
+      ]));
+    }
+    return box;
+  }
+  function entriesTab(C) {
+    var out = el('div', {});
+    out.appendChild(el('p', { cls: 'mut', text: t('flags_help') }));
+    C.events.forEach(function (ev) {
+      var box = el('div', { cls: 'card' }, [el('h2', { text: ev.name + ' · ' + t(ev.kind) })]);
+      var list = C.entries.filter(function (e) { return e.eventId === ev.id; });
+      list.forEach(function (e) {
+        var chips = e.players.map(function (p) {
+          return el('div', {}, [el('b', { text: p.name }), ' ' + p.rating + ' ', p.verified ? el('span', { cls: 'chip plain', text: t('verified') }) : null, ' '].concat((p.flags || []).map(function (f) { return el('span', { cls: 'chip warn', text: t('flag_' + f) }); })));
+        });
+        var stc = e.status === 'ok' ? 'chip' : (e.status === 'rejected' || e.status === 'withdrawn' ? 'chip dg' : 'chip warn');
+        var row = el('div', { cls: 'item entry', 'data-entry': e.id }, [el('div', {}, [el('span', { cls: stc, text: t('e_' + e.status) }), ' Σ ' + e.ratingSum + (e.club ? ' · ' + e.club : '') + (e.partnerCode ? ' · ' + e.partnerCode : '')])].concat(chips));
+        if (e.note) row.appendChild(el('p', { cls: 'mut', text: e.note }));
+        var reason = el('input', { type: 'text', id: 'rs-' + e.id, maxlength: 200, placeholder: t('reason') });
+        var newR = el('input', { type: 'number', id: 'nr-' + e.id, placeholder: t('new_rating') });
+        var who = sel('pw-' + e.id, e.players.map(function (p, i) { return [i, p.name]; }), 0);
+        var doit = function (op) { return function () { act({ action: 'entry', id: C.id, entryId: e.id, op: op, note: reason.value, rating: Number(newR.value), player: Number(who.value) }); }; };
+        if (['draw', 'running', 'finished'].indexOf(C.status) < 0) {
+          row.appendChild(reason);
+          row.appendChild(el('div', { cls: 'row' }, [
+            e.status !== 'ok' && e.status !== 'waiting' ? el('button', { cls: 'btn sm', type: 'button', text: t('approve'), onclick: doit('approve') }) : null,
+            e.status !== 'rejected' ? el('button', { cls: 'btn dg sm', type: 'button', text: t('reject'), onclick: doit('reject') }) : null
+          ]));
+          row.appendChild(el('div', { cls: 'row' }, [who, newR, el('button', { cls: 'btn sec sm', type: 'button', text: t('edit_rating'), onclick: doit('rating') })]));
+        } else if (e.status === 'ok') {
+          row.appendChild(el('div', { cls: 'row' }, [el('button', { cls: 'btn dg sm', type: 'button', text: t('withdraw'), onclick: doit('withdraw') })]));
+        }
+        box.appendChild(row);
+      });
+      if (['draw', 'running', 'finished'].indexOf(C.status) < 0) {
+        var dbl = ['MD', 'WD', 'XD'].indexOf(ev.kind) >= 0, id = ev.id;
+        var ins = [el('h3', { text: t('manual_h') }), el('div', { cls: 'grid2' }, [el('input', { type: 'text', id: 'm1-' + id, placeholder: t('p1') }), el('input', { type: 'number', id: 'r1-' + id, placeholder: t('rating'), value: 1000 })])];
+        if (dbl) ins.push(el('div', { cls: 'grid2' }, [el('input', { type: 'text', id: 'm2-' + id, placeholder: t('p2') }), el('input', { type: 'number', id: 'r2-' + id, placeholder: t('rating'), value: 1000 })]));
+        ins.push(el('input', { type: 'text', id: 'mc-' + id, placeholder: t('club') }));
+        ins.push(el('div', { cls: 'row' }, [el('button', { cls: 'btn sec sm', type: 'button', text: t('add'), onclick: function () {
+          var v = function (x) { return (document.getElementById(x) || {}).value || ''; };
+          var ps = [{ name: v('m1-' + id), rating: Number(v('r1-' + id)) }];
+          if (dbl) ps.push({ name: v('m2-' + id), rating: Number(v('r2-' + id)) });
+          act({ action: 'manual', id: C.id, eventId: id, players: ps, club: v('mc-' + id) });
+        } })]));
+        box.appendChild(el('div', { cls: 'item' }, ins));
+      }
+      out.appendChild(box);
+    });
+    return out;
+  }
+  function drawTab(C) {
+    var d = C.t.draw;
+    var out = el('div', {}, [el('div', { cls: 'card' }, [
+      el('p', { cls: 'mut', text: t('draw_help') }),
+      el('p', {}, [el('b', { text: t('hash') + ': ' }), el('code', { id: 'd-hash', text: d.hash || t('not_yet') })]),
+      el('p', {}, [el('b', { text: t('seed') + ': ' }), el('code', { id: 'd-seed', text: d.seed || t('not_yet') })]),
+      C.status === 'closed' ? el('button', { cls: 'btn', type: 'button', id: 'do-draw', text: t('do_draw'), disabled: st.busy, onclick: function () { act({ action: 'draw', id: C.id }); } }) : null
+    ])]);
+    if (['draw', 'running'].indexOf(C.status) >= 0) {
+      out.appendChild(el('div', { cls: 'card' }, [
+        el('div', { cls: 'grid3' }, [field(t('courts'), el('input', { type: 'number', id: 's-courts', min: 1, max: 20, value: C.info.courts })), field(t('start'), el('input', { type: 'time', id: 's-start', value: C.info.start })), field(t('rest'), el('input', { type: 'number', id: 's-rest', min: 0, max: 60, value: C.info.minRest }))]),
+        el('div', { cls: 'row' }, [el('button', { cls: 'btn sec', type: 'button', text: t('resched'), onclick: function () {
+          act({ action: 'schedule', id: C.id, info: { courts: Number(document.getElementById('s-courts').value), start: document.getElementById('s-start').value, minRest: Number(document.getElementById('s-rest').value) } });
+        } })])
+      ]));
+    }
+    C.t.events.forEach(function (ev) {
+      var box = el('div', { cls: 'card' }, [el('h2', { text: ev.name })]);
+      ev.groups.forEach(function (g) { box.appendChild(el('p', {}, [el('b', { text: t('groups') + ' ' + g.name + ': ' }), g.table.map(function (r) { return entryName(C.t, r.entry); }).join(' · ')])); });
+      if (ev.bracket.length) box.appendChild(el('p', {}, [el('b', { text: t('bracket') + ': ' }), ev.bracket[0].map(function (m) { return (m.a ? entryName(C.t, m.a) : (m.fromA || 'bye')) + ' ' + t('vs') + ' ' + (m.b ? entryName(C.t, m.b) : (m.fromB || 'bye')); }).join(' | ')]));
+      out.appendChild(box);
+    });
+    out.appendChild(el('p', {}, [el('a', { href: base + 'giai.html#' + C.token, target: '_blank', rel: 'noopener', text: t('open_pub') })]));
+    return out;
+  }
+  function scoreRow(C, m, ev, submit) {
+    var fmt = m.stage === 'g' ? ev.format.games.group : (ev.bracket.length && m.round === ev.bracket.length ? ev.format.games.final : ev.format.games.ko);
+    var n = fmt.indexOf('bo3') === 0 ? 3 : 1;
+    var games = m.games || [];
+    var row = el('div', { cls: 'item match', 'data-match': m.id }, [
+      el('div', {}, [el('b', { text: (m.time || '') + ' · ' + t('court') + ' ' + (m.court || '?') + ' · ' + ev.name }), ' ', el('span', { cls: m.status === 'done' || m.status === 'walkover' ? 'chip' : (m.status === 'playing' ? 'chip warn' : 'chip plain'), text: t('m_' + m.status) })]),
+      el('p', { text: 'A: ' + (m.a ? entryName(C.t || C, m.a) : '?') + '  ' + t('vs') + '  B: ' + (m.b ? entryName(C.t || C, m.b) : '?') })
+    ]);
+    if (!m.a || !m.b) { row.appendChild(el('p', { cls: 'mut', text: t('not_ready') })); return row; }
+    var ins = [];
+    var sc = el('div', { cls: 'score' });
+    for (var g = 0; g < n; g++) {
+      var a = el('input', { type: 'number', min: 0, max: 31, inputmode: 'numeric', id: 'sa-' + m.id + '-' + g, 'aria-label': 'A ' + (g + 1), value: games[g] ? games[g][0] : '' });
+      var b = el('input', { type: 'number', min: 0, max: 31, inputmode: 'numeric', id: 'sb-' + m.id + '-' + g, 'aria-label': 'B ' + (g + 1), value: games[g] ? games[g][1] : '' });
+      ins.push([a, b]); sc.appendChild(a); sc.appendChild(document.createTextNode('–')); sc.appendChild(b); if (g < n - 1) sc.appendChild(document.createTextNode(' · '));
+    }
+    row.appendChild(sc);
+    row.appendChild(el('div', { cls: 'row' }, [
+      el('button', { cls: 'btn sm', type: 'button', text: t('save_score'), onclick: function () {
+        var gs = ins.map(function (p) { return [p[0].value, p[1].value]; }).filter(function (p) { return p[0] !== '' && p[1] !== ''; }).map(function (p) { return [Number(p[0]), Number(p[1])]; });
+        submit({ matchId: m.id, games: gs });
+      } }),
+      el('button', { cls: 'btn sec sm', type: 'button', text: t('playing'), onclick: function () { submit({ matchId: m.id, status: 'playing' }); } }),
+      el('button', { cls: 'btn sec sm', type: 'button', text: t('wo_a'), onclick: function () { submit({ matchId: m.id, status: 'walkover', winner: 'a' }); } }),
+      el('button', { cls: 'btn sec sm', type: 'button', text: t('wo_b'), onclick: function () { submit({ matchId: m.id, status: 'walkover', winner: 'b' }); } })
+    ]));
+    return row;
+  }
+  function matchesList(Tpub, submit) {
+    var all = [];
+    Tpub.events.forEach(function (ev) { ev.matches.forEach(function (m) { all.push({ m: m, ev: ev }); }); });
+    all.sort(function (x, y) { return (x.m.time || '99').localeCompare(y.m.time || '99') || String(x.m.court).localeCompare(String(y.m.court)); });
+    var box = el('div', { cls: 'card' }, [el('label', { style: 'display:flex;gap:8px;align-items:center' }, [el('input', { type: 'checkbox', id: 'only-open', checked: st.onlyOpen, onchange: function (e) { st.onlyOpen = e.target.checked; render(); } }), t('filter_open')])]);
+    all.filter(function (x) { return !st.onlyOpen || (x.m.status !== 'done' && x.m.status !== 'walkover'); }).forEach(function (x) { box.appendChild(scoreRow({ t: Tpub }, x.m, x.ev, submit)); });
+    return box;
+  }
+  function logTab(C) {
+    var opts = C.entries.filter(function (e) { return e.status !== 'rejected'; }).map(function (e) { return [e.id, e.players.map(function (p) { return p.name; }).join(' / ')]; });
+    return el('div', {}, [el('div', { cls: 'card' }, [el('h2', { text: t('complaint_h') }),
+      field(t('complaint_entry'), sel('cp-entry', opts, '')), field(t('complaint_text'), el('textarea', { id: 'cp-text', maxlength: 300 })),
+      el('div', { cls: 'row' }, [el('button', { cls: 'btn', type: 'button', text: t('complaint_save'), onclick: function () { act({ action: 'complaint', id: C.id, entryId: document.getElementById('cp-entry').value, text: document.getElementById('cp-text').value }, t('saved')); } })])]),
+      el('div', { cls: 'card' }, [el('h2', { text: t('log_h') })].concat((C.log || []).map(function (l) { return el('p', { cls: 'mut' }, [new Date(l.at).toLocaleString() + ' · ' + l.action + ' · ' + (l.detail || '')]); })))]);
+  }
+
+  function renderEdit(main) {
+    var C = st.cur;
+    if (!C) { main.appendChild(el('div', { cls: 'card mut', text: '…' })); return; }
+    var head = el('div', { cls: 'card' }, [el('p', {}, [el('a', { href: '#', text: t('back'), onclick: function (e) { e.preventDefault(); loadList(); } })]),
+      el('h1', { text: C.info.name }), el('span', { cls: 'chip', id: 'status', text: t('st_' + C.status) })]);
+    var acts = [];
+    var to = function (s, label, cls) { return el('button', { cls: 'btn ' + (cls || ''), type: 'button', 'data-to': s, text: label, disabled: st.busy, onclick: function () { act({ action: 'status', id: C.id, status: s }); } }); };
+    if (C.status === 'draft') acts.push(to('registration', t('to_registration')));
+    if (C.status === 'registration') { acts.push(to('closed', t('to_closed'))); acts.push(to('draft', t('to_draft'), 'sec')); }
+    if (C.status === 'closed') { acts.push(el('button', { cls: 'btn', type: 'button', text: t('do_draw'), disabled: st.busy, onclick: function () { act({ action: 'draw', id: C.id }); } })); acts.push(to('registration', t('reopen'), 'sec')); }
+    if (C.status === 'draw') acts.push(to('running', t('to_running')));
+    if (C.status === 'running') { acts.push(to('finished', t('to_finished'), 'sec')); head.appendChild(el('p', { cls: 'mut', text: t('finish_note') })); }
+    head.appendChild(el('div', { cls: 'row' }, acts));
+    main.appendChild(head);
+    if (st.msg) main.appendChild(el('div', { cls: 'msg' + (st.ok ? ' ok' : ''), role: 'alert', id: 'msg', text: st.msg }));
+    // Link ngắn /g/…: gửi lên nhóm Facebook/Zalo có ảnh xem trước và tên giải (Worker trang app)
+    if (C.status !== 'draft') main.appendChild(linkBox(t('pub_link'), root + 'g/' + C.token, 'pub', C.info && C.info.name));
+    else main.appendChild(el('div', { cls: 'card', id: 'draft-link' }, [el('p', { cls: 'mut', text: '🔗 ' + t('draft_link') })]));
+    // Giải nội bộ CLB: gắn với CLB mình quản lý, mời thành viên bấm Tham gia / Không (tinvite-ui.js)
+    if (['draft', 'registration', 'closed'].indexOf(C.status) >= 0) { main.appendChild(el('div', { id: 'tinv-owner' })); setTimeout(function () { mountTinvOwner(C.id); }, 0); }
+    var tabs = el('div', { cls: 'tabs', role: 'tablist' });
+    ['info', 'events', 'entries', 'draw', 'scores', 'log'].forEach(function (k) { tabs.appendChild(el('button', { type: 'button', role: 'tab', 'aria-selected': st.tab === k ? 'true' : 'false', 'data-tab': k, text: t('t_' + k), onclick: function () { st.tab = k; st.msg = ''; act({ action: 'get', id: C.id }); } })); });
+    main.appendChild(tabs);
+    if (st.tab === 'info') main.appendChild(infoTab(C));
+    if (st.tab === 'events') main.appendChild(eventsTab(C));
+    if (st.tab === 'entries') main.appendChild(entriesTab(C));
+    if (st.tab === 'draw') main.appendChild(drawTab(C));
+    if (st.tab === 'scores') {
+      if (['draw', 'running', 'finished'].indexOf(C.status) >= 0) main.appendChild(linkBox(t('ref_link'), base + 'giai-btc.html?ref=' + C.refToken, 'ref', (C.info && C.info.name ? C.info.name + ' · ' : '') + t('ref_link')));
+      main.appendChild(matchesList(C.t, function (b) { act(Object.assign({ action: 'score', id: C.id }, b)).then(function (j) { if (j.ok) act({ action: 'get', id: C.id }, t('saved')); }); }));
+    }
+    if (st.tab === 'log') main.appendChild(logTab(C));
+  }
+  function renderRef(main) {
+    main.appendChild(el('div', { cls: 'card' }, [el('h1', { text: t('ref_h') }), st.refT ? el('p', { cls: 'mut', text: st.refT.name }) : null]));
+    if (st.msg) main.appendChild(el('div', { cls: 'msg' + (st.ok ? ' ok' : ''), role: 'alert', id: 'msg', text: st.msg }));
+    if (!st.refT) return;
+    main.appendChild(matchesList(st.refT, function (b) {
+      post('/api/tour/ref', Object.assign({ ref: refToken, action: 'score' }, b)).then(function (j) {
+        st.msg = j.ok ? t('saved') : errText(j); st.ok = !!j.ok; loadRef();
+      });
+    }));
+  }
+  function loadRef() { post('/api/tour/ref', { ref: refToken }).then(function (j) { if (j.ok) { st.refT = j.t; } else { st.msg = t('ref_bad'); st.ok = false; } render(); }); }
+
+  function render() {
+    document.title = t('doc'); document.documentElement.lang = lang;
+    var main = document.getElementById('main');
+    while (main.firstChild) main.removeChild(main.firstChild);
+    if (st.view === 'loading') { main.appendChild(el('div', { cls: 'card mut', text: '…' })); return; }
+    if (st.view === 'ref') { renderRef(main); return; }
+    if (st.view === 'signin') {
+      main.appendChild(el('div', { cls: 'card' }, [el('h1', { text: t('h1') }), el('p', { cls: 'mut', text: t('intro') }), el('p', { text: t('signin') }),
+        el('a', { cls: 'btn', id: 'signin', href: 'account.html?next=btc', text: t('signin_btn') })]));
+      return;
+    }
+    if (st.view === 'list') {
+      var box = el('div', { cls: 'card' }, [el('h1', { text: t('h1') }), el('p', { cls: 'mut', text: t('intro') }),
+        el('button', { cls: 'btn', type: 'button', id: 'create', text: t('create'), disabled: st.busy, onclick: function () {
+          st.busy = true;
+          call({ action: 'create', info: { name: '', date: new Date().toLocaleDateString('en-CA'), courts: 4, start: '08:00', minRest: 20 },
+            events: [{ name: t('MD'), kind: 'MD', rule: { type: 'pair_sum', max: 2200 }, format: { groupSize: 4, advance: 2, games: { group: 'one_31', ko: 'one_31', final: 'bo3_21' } } }] })
+            .then(function (j) { st.busy = false; if (j.ok) { st.tab = 'info'; openT(j.id); } else { st.msg = errText(j); render(); } });
+        } }), el('h2', { text: t('my'), style: 'margin-top:14px' })]);
+      if (st.items && !st.items.length) box.appendChild(el('p', { cls: 'mut', text: t('none') }));
+      (st.items || []).forEach(function (it) {
+        box.appendChild(el('div', { cls: 'item' }, [el('a', { href: '#', 'data-tid': it.id, text: it.info.name || '?', onclick: function (e) { e.preventDefault(); st.tab = 'info'; openT(it.id); } }),
+          ' ', el('span', { cls: 'chip plain', text: t('st_' + it.status) }), it.info.date ? el('span', { cls: 'mut', text: ' · ' + it.info.date }) : null]));
+      });
+      main.appendChild(box);
+      if (st.msg) main.appendChild(el('div', { cls: 'msg', text: st.msg }));
+      return;
+    }
+    renderEdit(main);
+  }
+  function renderLangs() {
+    var box = document.getElementById('langs'); while (box.firstChild) box.removeChild(box.firstChild);
+    [['vi', 'VI'], ['en', 'EN'], ['ja', '日本語']].forEach(function (x) { box.appendChild(el('button', { type: 'button', 'aria-pressed': lang === x[0] ? 'true' : 'false', text: x[1], onclick: function () { lang = x[0]; try { localStorage.setItem('cl_ui_lang', lang); } catch (e) {} renderLangs(); render(); } })); });
+  }
+  renderLangs();
+  if (refToken) { st.view = 'ref'; render(); loadRef(); setInterval(function () { if (!document.hidden) loadRef(); }, 30000); }
+  else loadAuth().then(function (a) { if (!a.currentUser) { st.view = 'signin'; render(); } else loadList(); }, function () { st.view = 'signin'; st.msg = t('load_err'); render(); });
+})();
+</script>
+</body>
+</html>

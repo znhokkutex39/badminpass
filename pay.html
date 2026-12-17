@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Thanh toán tiền sân</title>
+<meta name="description" content="Xem mã VietQR chuyển khoản tiền sân cầu lông và báo đã chuyển nhanh chóng cùng BadminPass.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="BadminPass · Thanh toán tiền sân">
+<meta property="og:description" content="Xem mã VietQR chuyển khoản tiền sân cầu lông và báo đã chuyển nhanh chóng.">
+<meta property="og:image" content="https://app.badminpass.com/og/app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f3f7f4;
+  --card:#fff;
+  --tx:#14231a;
+  --mut:#5d7066;
+  --pri:#118a4a;
+  --pri2:#0b6b38;
+  --bd:#d9e5dd;
+  --win:#e1f5e8;
+  --ok-bg:#e1f5e8;
+  --dg:#c0392b;
+  --warn:#d97706;
+  --warn-bg:#fef3c7;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a14;
+    --card:#182620;
+    --tx:#e8f2ec;
+    --mut:#92a89b;
+    --pri:#2fb26a;
+    --pri2:#23925a;
+    --bd:#2a3d33;
+    --win:#1d3a29;
+    --ok-bg:#1d3a29;
+    --dg:#ef6b5c;
+    --warn:#f59e0b;
+    --warn-bg:#38280b;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;
+  padding:env(safe-area-inset-top,0) 14px calc(32px + env(safe-area-inset-bottom,0));
+}
+.wrap{max-width:460px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}
+.brand{font-weight:800;color:var(--pri);text-decoration:none;font-size:17px;min-height:40px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{
+  font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);
+  background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer
+}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0}
+h1{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.center{text-align:center}
+.hero-amt{font-size:30px;font-weight:900;color:var(--pri);line-height:1.2;margin:8px 0 4px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;margin-top:6px}
+.pill.due{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.pill.reported{background:var(--warn);color:#fff}
+.pill.paid{background:var(--win);color:var(--pri);border:1px solid var(--pri)}
+.pill.waived,.pill.cancelled{background:var(--bg);color:var(--mut);border:1px solid var(--bd)}
+.banner{border-radius:12px;padding:11px 12px;font-size:14.5px;font-weight:600;margin:10px 0}
+.banner.ok{background:var(--win);color:var(--pri);border:1px solid var(--pri)}
+.banner.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.banner.err{background:var(--warn-bg);color:var(--dg);border:1px solid var(--dg)}
+.qr-box{display:flex;justify-content:center;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.qr-box svg{display:block;max-width:100%;height:auto}
+.kv-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:4px 12px;margin:10px 0}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.kv:last-child{border-bottom:0}
+.kv-l{min-width:0;flex:1}
+.kv-k{display:block;font-size:12.5px;color:var(--mut)}
+.kv-v{display:block;font-size:15px;font-weight:800;word-break:break-word}
+.btn{
+  font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:10px 14px;
+  border-radius:12px;border:0;background:var(--pri);color:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none
+}
+.btn:active{background:var(--pri2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.big{width:100%;min-height:48px;font-size:16px;margin-top:10px}
+.btn.sec{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
+.btn.sm{min-height:40px;padding:6px 11px;font-size:13.5px;border-radius:10px;flex-shrink:0}
+.apps-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.app-link{
+  font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:8px 10px;
+  border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);
+  text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center
+}
+.spin{
+  width:30px;height:30px;border:3px solid var(--bd);border-top-color:var(--pri);
+  border-radius:50%;animation:bpspin .8s linear infinite;margin:8px auto 12px
+}
+@keyframes bpspin{to{transform:rotate(360deg)}}
+.foot{text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">🏸 BadminPass</a>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  </div>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script src="qr.js"></script>
+<script src="vietqr.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const API_URL = 'https://api.badminpass.com/api/public/bill';
+  const TOKEN_RE = /^[A-Za-z0-9_-]{24}$/;
+  const LANG_KEY = 'cl_ui_lang';
+
+  const T = {
+    vi: {
+      doc_title: 'BadminPass · Thanh toán tiền sân',
+      loading: 'Đang tải thông tin thanh toán…',
+      bad_link_title: 'Link thanh toán không hợp lệ hoặc đã hết hạn',
+      bad_link_desc: 'Không tìm thấy khoản thanh toán này. Hãy kiểm tra lại link hoặc nhờ chủ CLB gửi lại link mới.',
+      net_err_title: 'Lỗi kết nối mạng',
+      net_err_desc: 'Không thể kết nối tới máy chủ BadminPass. Hãy kiểm tra mạng và thử lại.',
+      retry: 'Thử lại',
+      back_app: '← Về ứng dụng BadminPass',
+      session_day: 'Buổi ngày {day}',
+      for_player: 'Thành viên: {name}',
+      st_due: 'Chưa nộp',
+      st_reported: 'Đã báo chuyển',
+      st_paid: 'Đã nhận',
+      st_waived: 'Được miễn',
+      st_cancelled: 'Đã huỷ',
+      guide: 'Mở app ngân hàng → Quét QR → số tiền và nội dung đã điền sẵn → Xác nhận',
+      no_bank: 'CLB chưa nhập tài khoản nhận tiền, hãy trả trực tiếp cho chủ CLB.',
+      lbl_bank: 'Ngân hàng',
+      lbl_acc_no: 'Số tài khoản',
+      lbl_acc_name: 'Chủ tài khoản',
+      lbl_amount: 'Số tiền',
+      lbl_memo: 'Nội dung CK',
+      copy: 'Sao chép',
+      copied: 'Đã sao chép',
+      open_apps: 'Mở app ngân hàng',
+      open_apps_note: 'Nếu link không tự mở app ngân hàng, bạn hãy quét mã VietQR phía trên.',
+      btn_report: '✅ Tôi đã chuyển',
+      btn_reporting: 'Đang gửi…',
+      reported_banner: 'Bạn đã báo đã chuyển khoản. Chờ CLB kiểm tra và xác nhận đã nhận tiền.',
+      paid_banner: 'CLB đã xác nhận nhận đủ tiền. Cảm ơn bạn!',
+      waived_banner: 'Khoản tiền sân này đã được CLB miễn.',
+      cancelled_banner: 'Khoản thanh toán này đã được CLB huỷ.',
+      refresh_status: '↻ Kiểm tra trạng thái',
+      qr_err: 'Không tạo được mã QR. Bạn có thể sao chép thông tin chuyển khoản bên dưới.',
+      err_TOO_MANY: 'Bạn đã bấm báo chuyển quá nhiều lần hôm nay. Vui lòng đợi hoặc nhắn trực tiếp chủ CLB.',
+      err_BAD_STATE: 'Trạng thái khoản thanh toán đã thay đổi.',
+      err_GENERIC: 'Không gửi được báo chuyển ({code}). Vui lòng thử lại.'
+    },
+    en: {
+      doc_title: 'BadminPass · Court Fee Payment',
+      loading: 'Loading payment details…',
+      bad_link_title: 'Invalid or expired payment link',
+      bad_link_desc: 'This payment item could not be found. Check the link or ask the club organizer to send a new one.',
+      net_err_title: 'Network error',
+      net_err_desc: 'Could not reach the BadminPass server. Please check your connection and try again.',
+      retry: 'Try again',
+      back_app: '← Back to BadminPass',
+      session_day: 'Session {day}',
+      for_player: 'Player: {name}',
+      st_due: 'Unpaid',
+      st_reported: 'Reported paid',
+      st_paid: 'Received',
+      st_waived: 'Waived',
+      st_cancelled: 'Cancelled',
+      guide: 'Open banking app → Scan QR → amount and memo are pre-filled → Confirm',
+      no_bank: 'The club has not added a bank account yet. Please pay the club owner directly.',
+      lbl_bank: 'Bank',
+      lbl_acc_no: 'Account number',
+      lbl_acc_name: 'Account holder',
+      lbl_amount: 'Amount',
+      lbl_memo: 'Transfer memo',
+      copy: 'Copy',
+      copied: 'Copied',
+      open_apps: 'Open banking app',
+      open_apps_note: 'If a button does not open your banking app, scan the VietQR code above.',
+      btn_report: '✅ I have transferred',
+      btn_reporting: 'Submitting…',
+      reported_banner: 'You have reported your transfer. Waiting for the club to confirm receipt.',
+      paid_banner: 'The club has confirmed your payment. Thank you!',
+      waived_banner: 'This fee has been waived by the club.',
+      cancelled_banner: 'This payment item has been cancelled by the club.',
+      refresh_status: '↻ Refresh status',
+      qr_err: 'Could not render QR code. You can copy the transfer details below.',
+      err_TOO_MANY: 'Too many attempts today. Please wait or contact the club organizer.',
+      err_BAD_STATE: 'This payment status has already changed.',
+      err_GENERIC: 'Could not report transfer ({code}). Please try again.'
+    },
+    ja: {
+      doc_title: 'BadminPass · 参加費のお支払い',
+      loading: 'お支払い情報を読み込み中…',
+      bad_link_title: 'リンクが無効、または期限切れです',
+      bad_link_desc: 'お支払い情報が見つかりませんでした。リンクをご確認いただくか、クラブ管理者へお問い合わせください。',
+      net_err_title: '通信エラーが発生しました',
+      net_err_desc: 'サーバーに接続できませんでした。通信環境をご確認のうえ再試行してください。',
+      retry: '再試行',
+      back_app: '← BadminPass アプリへ',
+      session_day: '練習日：{day}',
+      for_player: 'お名前：{name}',
+      st_due: '未払い',
+      st_reported: '振込報告済み',
+      st_paid: '確認済み',
+      st_waived: '免除',
+      st_cancelled: '取消済み',
+      guide: '銀行アプリを開く → QRを読み取る → 金額とメモは入力済み → 確定',
+      no_bank: 'クラブの振込先口座が未登録です。管理者へ直接お支払いください。',
+      lbl_bank: '銀行',
+      lbl_acc_no: '口座番号',
+      lbl_acc_name: '口座名義',
+      lbl_amount: '金額',
+      lbl_memo: '振込メモ',
+      copy: 'コピー',
+      copied: 'コピーしました',
+      open_apps: '銀行アプリを開く',
+      open_apps_note: 'アプリが開かない場合は、上のQRコードを読み取ってください。',
+      btn_report: '✅ 振込しました',
+      btn_reporting: '送信中…',
+      reported_banner: '振込を報告しました。クラブの確認をお待ちください。',
+      paid_banner: 'クラブが受領を確認しました。ありがとうございます！',
+      waived_banner: 'この参加費はクラブにより免除されました。',
+      cancelled_banner: 'この請求はクラブにより取り消されました。',
+      refresh_status: '↻ 状態を更新',
+      qr_err: 'QRコードを作成できませんでした。下の口座情報をコピーしてください。',
+      err_TOO_MANY: '本日の報告上限に達しました。クラブ管理者へ直接ご連絡ください。',
+      err_BAD_STATE: 'お支払い状態が変更されています。',
+      err_GENERIC: '送信できませんでした（{code}）。もう一度お試しください。'
+    }
+  };
+
+  function pickLang() {
+    const q = (location.search.match(/[?&]lang=(vi|en|ja)\b/) || [])[1];
+    if (q && T[q]) return q;
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved && T[saved]) return saved;
+    } catch (e) {}
+    return 'vi';
+  }
+
+  let lang = pickLang();
+
+  function t(key, vars) {
+    let s = (T[lang] && T[lang][key]) || T.vi[key] || String(key);
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        s = s.split('{' + k + '}').join(String(vars[k]));
+      });
+    }
+    return s;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatVnd(amount) {
+    const n = Number.isFinite(Number(amount)) ? Math.trunc(Number(amount)) : 0;
+    const sign = n < 0 ? '-' : '';
+    const sep = lang === 'vi' ? '.' : ',';
+    const digits = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    if (lang === 'en') return sign + digits + ' VND';
+    if (lang === 'ja') return sign + digits + 'ドン';
+    return sign + digits + 'đ';
+  }
+
+  function formatDay(day) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || ''));
+    if (!m) return String(day || '');
+    return lang === 'ja' ? (m[1] + '/' + m[2] + '/' + m[3]) : (m[3] + '/' + m[2] + '/' + m[1]);
+  }
+
+  function copyText(text, onDone) {
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = String(text == null ? '' : text);
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (ok) {
+      if (onDone) onDone();
+      return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(text == null ? '' : text)).then(function () {
+          if (onDone) onDone();
+        }, function () {});
+      }
+    } catch (e) {}
+  }
+
+  const state = {
+    view: 'loading', // loading | notfound | neterr | ready
+    token: '',
+    item: null,
+    bank: null,
+    reporting: false,
+    inlineErr: '',
+    copiedKey: '',
+    copiedTimer: null
+  };
+
+  async function apiPost(body) {
+    let res;
+    try {
+      res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    } catch (e) {
+      return { status: 0, json: { ok: false, code: 'NETWORK' } };
+    }
+    let json = {};
+    try { json = await res.json(); } catch (e) {}
+    return { status: res.status, json: json };
+  }
+
+  function renderLangs() {
+    const box = document.getElementById('langs');
+    if (!box) return;
+    box.innerHTML = [
+      ['vi', 'VI'],
+      ['en', 'EN'],
+      ['ja', '日本語']
+    ].map(function (x) {
+      return '<button type="button" data-lang="' + x[0] + '" aria-pressed="' + (lang === x[0] ? 'true' : 'false') + '">' + x[1] + '</button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        lang = this.getAttribute('data-lang');
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        renderLangs();
+        render();
+      });
+    });
+  }
+
+  function buildPaymentBlock(item, bank) {
+    if (!bank) {
+      return '<div class="banner warn">' + esc(t('no_bank')) + '</div>';
+    }
+    const vq = window.BPVietQR;
+    let bankShort = bank.bin;
+    if (vq && typeof vq.findBank === 'function') {
+      const b = vq.findBank(bank.bin);
+      if (b) bankShort = b.short;
+    }
+
+    let memo = 'BP' + String(item.code || '');
+    let payload = '';
+    let appLinks = [];
+    let qrSvg = '';
+    let qrErr = '';
+
+    try {
+      if (vq && typeof vq.memoFor === 'function') {
+        memo = vq.memoFor({
+          code: item.code,
+          clubShort: item.clubName || '',
+          day: item.day || ''
+        });
+      }
+      if (vq && typeof vq.buildPayload === 'function') {
+        payload = vq.buildPayload({
+          bin: bank.bin,
+          accountNo: bank.accountNo,
+          amount: item.amount,
+          memo: memo
+        });
+      }
+      if (vq && typeof vq.bankAppLinks === 'function') {
+        appLinks = vq.bankAppLinks({
+          bin: bank.bin,
+          accountNo: bank.accountNo,
+          amount: item.amount,
+          memo: memo
+        });
+      }
+      if (payload && window.BPQR && typeof window.BPQR.svg === 'function') {
+        const svg = window.BPQR.svg(payload, { size: 240 });
+        if (typeof svg === 'string' && /^<svg[\s>]/i.test(svg.trim())) {
+          qrSvg = svg;
+        }
+      }
+      if (!qrSvg) qrErr = t('qr_err');
+    } catch (e) {
+      qrErr = t('qr_err');
+    }
+
+    const mkCopy = function (k, val) {
+      const done = state.copiedKey === k;
+      return '<button type="button" class="btn sec sm" data-copy="' + esc(val) + '" data-ckey="' + esc(k) + '">' +
+        esc(done ? t('copied') : t('copy')) +
+      '</button>';
+    };
+
+    const appsHtml = appLinks.length
+      ? '<div style="margin-top:12px">' +
+          '<b style="font-size:14px">' + esc(t('open_apps')) + '</b>' +
+          '<div class="apps-grid">' +
+            appLinks.map(function (lk) {
+              return '<a class="app-link" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.name) + '</a>';
+            }).join('') +
+          '</div>' +
+          '<p class="mut" style="font-size:12.5px;margin-top:6px">' + esc(t('open_apps_note')) + '</p>' +
+        '</div>'
+      : '';
+
+    return '<div class="banner ok">' + esc(t('guide')) + '</div>' +
+      (qrSvg
+        ? '<div class="qr-box">' + qrSvg + '</div>'
+        : '<div class="banner warn">' + esc(qrErr || t('qr_err')) + '</div>'
+      ) +
+      '<div class="kv-box">' +
+        '<div class="kv"><div class="kv-l"><span class="kv-k">' + esc(t('lbl_bank')) + '</span><span class="kv-v">' + esc(bankShort) + '</span></div></div>' +
+        '<div class="kv"><div class="kv-l"><span class="kv-k">' + esc(t('lbl_acc_no')) + '</span><span class="kv-v">' + esc(bank.accountNo) + '</span></div>' + mkCopy('acc', bank.accountNo) + '</div>' +
+        '<div class="kv"><div class="kv-l"><span class="kv-k">' + esc(t('lbl_acc_name')) + '</span><span class="kv-v">' + esc(bank.accountName) + '</span></div></div>' +
+        '<div class="kv"><div class="kv-l"><span class="kv-k">' + esc(t('lbl_amount')) + '</span><span class="kv-v">' + esc(formatVnd(item.amount)) + '</span></div>' + mkCopy('amt', String(item.amount)) + '</div>' +
+        '<div class="kv"><div class="kv-l"><span class="kv-k">' + esc(t('lbl_memo')) + '</span><span class="kv-v">' + esc(memo) + '</span></div>' + mkCopy('memo', memo) + '</div>' +
+      '</div>' +
+      appsHtml;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = t('doc_title');
+    const root = document.getElementById('app');
+    if (!root) return;
+
+    if (state.view === 'loading') {
+      root.innerHTML =
+        '<div class="card center">' +
+          '<div class="spin" aria-hidden="true"></div>' +
+          '<p class="mut">' + esc(t('loading')) + '</p>' +
+        '</div>';
+      return;
+    }
+
+    if (state.view === 'notfound') {
+      root.innerHTML =
+        '<div class="card center">' +
+          '<h1>' + esc(t('bad_link_title')) + '</h1>' +
+          '<p class="mut">' + esc(t('bad_link_desc')) + '</p>' +
+          '<a class="btn big" href="./?lang=' + esc(lang) + '">' + esc(t('back_app')) + '</a>' +
+        '</div>';
+      return;
+    }
+
+    if (state.view === 'neterr') {
+      root.innerHTML =
+        '<div class="card center">' +
+          '<h1>' + esc(t('net_err_title')) + '</h1>' +
+          '<p class="mut">' + esc(t('net_err_desc')) + '</p>' +
+          '<button type="button" class="btn big" id="retry-btn">' + esc(t('retry')) + '</button>' +
+          '<div class="foot"><a class="btn sec big" href="./?lang=' + esc(lang) + '">' + esc(t('back_app')) + '</a></div>' +
+        '</div>';
+      const rb = document.getElementById('retry-btn');
+      if (rb) rb.addEventListener('click', loadBill);
+      return;
+    }
+
+    const item = state.item;
+    const st = item.status || 'due';
+    const stLabel = t('st_' + st);
+
+    let bodyHtml = '';
+    if (st === 'due') {
+      bodyHtml = buildPaymentBlock(item, state.bank) +
+        (state.inlineErr ? '<div class="banner err" role="alert">' + esc(state.inlineErr) + '</div>' : '') +
+        '<button type="button" class="btn big" id="report-btn"' + (state.reporting ? ' disabled' : '') + '>' +
+          esc(state.reporting ? t('btn_reporting') : t('btn_report')) +
+        '</button>';
+    } else if (st === 'reported') {
+      bodyHtml =
+        '<div class="banner warn">' + esc(t('reported_banner')) + '</div>' +
+        '<button type="button" class="btn sec big" id="refresh-btn">' + esc(t('refresh_status')) + '</button>';
+    } else if (st === 'paid') {
+      bodyHtml = '<div class="banner ok">' + esc(t('paid_banner')) + '</div>';
+    } else if (st === 'waived') {
+      bodyHtml = '<div class="banner ok">' + esc(t('waived_banner')) + '</div>';
+    } else if (st === 'cancelled') {
+      bodyHtml = '<div class="banner err">' + esc(t('cancelled_banner')) + '</div>';
+    }
+
+    root.innerHTML =
+      '<div class="card">' +
+        '<div class="center">' +
+          '<h1>' + esc(item.clubName || 'BadminPass') + '</h1>' +
+          '<div class="mut">' + esc(t('session_day', { day: formatDay(item.day) })) + ' · ' + esc(t('for_player', { name: item.name })) + '</div>' +
+          '<div class="hero-amt">' + esc(formatVnd(item.amount)) + '</div>' +
+          '<span class="pill ' + esc(st) + '">' + esc(stLabel) + '</span>' +
+        '</div>' +
+        '<div style="margin-top:12px">' + bodyHtml + '</div>' +
+      '</div>' +
+      '<div class="foot">' +
+        '<a class="btn sec" style="width:100%" href="./?lang=' + esc(lang) + '">' + esc(t('back_app')) + '</a>' +
+      '</div>';
+
+    root.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const val = this.getAttribute('data-copy') || '';
+        const ckey = this.getAttribute('data-ckey') || '';
+        copyText(val, function () {
+          state.copiedKey = ckey;
+          clearTimeout(state.copiedTimer);
+          render();
+          state.copiedTimer = setTimeout(function () {
+            state.copiedKey = '';
+            render();
+          }, 1800);
+        });
+      });
+    });
+
+    const repBtn = document.getElementById('report-btn');
+    if (repBtn) repBtn.addEventListener('click', submitReport);
+
+    const refBtn = document.getElementById('refresh-btn');
+    if (refBtn) refBtn.addEventListener('click', loadBill);
+  }
+
+  async function loadBill() {
+    const raw = (location.hash || '').replace(/^#/, '').trim();
+    if (!TOKEN_RE.test(raw)) {
+      state.view = 'notfound';
+      render();
+      return;
+    }
+    state.token = raw;
+    state.view = 'loading';
+    state.inlineErr = '';
+    render();
+
+    const r = await apiPost({ action: 'get', token: state.token });
+    if (r.status === 200 && r.json && r.json.ok && r.json.item) {
+      state.item = r.json.item;
+      state.bank = r.json.bank || null;
+      state.view = 'ready';
+    } else if (r.status === 404 || (r.json && r.json.code === 'NOT_FOUND')) {
+      state.view = 'notfound';
+    } else {
+      state.view = 'neterr';
+    }
+    render();
+  }
+
+  async function submitReport() {
+    if (state.reporting || !state.token) return;
+    state.reporting = true;
+    state.inlineErr = '';
+    render();
+
+    const r = await apiPost({ action: 'report', token: state.token });
+    state.reporting = false;
+
+    if (r.status === 200 && r.json && r.json.ok) {
+      await loadBill();
+      return;
+    }
+    if (r.status === 404 || (r.json && r.json.code === 'NOT_FOUND')) {
+      state.view = 'notfound';
+      render();
+      return;
+    }
+    if (r.status === 409 || (r.json && r.json.code === 'BAD_STATE')) {
+      state.inlineErr = t('err_BAD_STATE');
+      await loadBill();
+      return;
+    }
+    if (r.status === 429 || (r.json && r.json.code === 'TOO_MANY')) {
+      state.inlineErr = t('err_TOO_MANY');
+      render();
+      return;
+    }
+    if (r.status === 0) {
+      state.inlineErr = t('net_err_desc');
+      render();
+      return;
+    }
+    const code = (r.json && r.json.code) || ('HTTP ' + r.status);
+    state.inlineErr = t('err_GENERIC', { code: code });
+    render();
+  }
+
+  window.addEventListener('hashchange', loadBill);
+  renderLangs();
+  loadBill();
+})();
+</script>
+</body>
+</html>

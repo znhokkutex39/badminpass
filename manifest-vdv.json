@@ -1,0 +1,33 @@
+{
+  "id": "/account.html",
+  "name": "BadminPass VĐV",
+  "short_name": "BadminPass",
+  "description": "Tài khoản VĐV BadminPass: thẻ trình độ, tiền sân, tin nhắn CLB, quét mã vào buổi.",
+  "lang": "vi",
+  "start_url": "/account.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#118a4a",
+  "background_color": "#f3f7f4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

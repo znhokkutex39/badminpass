@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BadminPass · プライバシーポリシー · Privacy</title>
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--bd:#d9e5dd;--hl:#fef3c7;--hltx:#92400e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--hl:#38280b;--hltx:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--hl:#38280b;--hltx:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(32px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 6px;flex-wrap:wrap}
+.back{color:var(--pri);font-weight:700;text-decoration:none;font-size:15px;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0}
+h1{font-size:22px;line-height:1.35;margin:8px 0 4px}
+h2{font-size:17px;margin:0 0 6px;color:var(--pri)}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:1.3em}
+li{margin:3px 0}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--pri)}
+.ph{background:var(--hl);color:var(--hltx);padding:1px 6px;border-radius:6px;font-weight:700}
+[data-l]{display:none}
+html[data-lang="ja"] [data-l="ja"],html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"]{display:block}
+html[data-lang="ja"] span[data-l="ja"],html[data-lang="vi"] span[data-l="vi"],html[data-lang="en"] span[data-l="en"]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./"><span data-l="ja">← アプリに戻る</span><span data-l="vi">← Về ứng dụng</span><span data-l="en">← Back to app</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="ja">日本語</button>
+      <button type="button" data-set="vi">Tiếng Việt</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+  </div>
+
+  <!-- ============================== 日本語 ============================== -->
+  <div data-l="ja">
+    <h1>プライバシーポリシー</h1>
+    <p class="mut">BadminPass（バドミントン運営アプリ、以下「本アプリ」）　制定日: 2026年11月25日　改定日: 2026年12月10日</p>
+    <p class="mut"><a href="terms.html?lang=ja">利用規約</a></p>
+
+    <div class="card">
+      <h2>1. はじめに</h2>
+      <p>本アプリは、バドミントンクラブの幹事・運営者が、参加者の出欠、試合の組み合わせ、結果、参加費を管理するためのアプリです。本アプリの運営者（<span class="op-name"></span>、以下「運営者」）は、個人情報の保護に関する法律（個人情報保護法）その他の法令を守り、以下のとおり個人情報を取り扱います。</p>
+      <p>本アプリを使うのは主にクラブの幹事です。クラブのメンバーは自分でログインしませんが、幹事が入力したメンバーの情報が本アプリに保存されます。</p>
+    </div>
+
+    <div class="card">
+      <h2>2. 取得する情報</h2>
+      <ul>
+        <li><b>クラブ情報</b>：クラブ名、クラブID、クラブパスワード（サーバーには元に戻せない形に変換（ハッシュ化）して保存）</li>
+        <li><b>メンバー情報</b>（幹事が入力）：名前、性別（任意）、初期レベル（任意）、各日の参加の有無</li>
+        <li><b>試合情報</b>：日付、時刻、コート、ペア、得点、勝敗、試合から計算したレーティング（Elo）</li>
+        <li><b>会計情報</b>：コート代・シャトル代などの設定、一人あたりの金額、集金済みかどうか</li>
+        <li><b>通信の記録</b>：サーバー事業者（Cloudflare、Google）が通信の際に IP アドレスやアクセス日時を記録する場合があります</li>
+        <li><b>アクセス統計</b>：アプリのサイトでは Cloudflare Web Analytics でページの閲覧数を数えます（Cookie を使わず、個人を追跡しません）</li>
+        <li><b>フォント</b>：アカウントページの文字（Be Vietnam Pro）は Google Fonts から読み込みます。読み込み時にブラウザの IP アドレスが Google に送られます（Cookie は使いません）</li>
+      </ul>
+      <p>本アプリは広告、アクセス解析、行動追跡のツールを使用しません。マイナンバー、身分証の画像、住所、電話番号、健康情報は取得しません。これらを名前欄などに入力しないでください。</p>
+    </div>
+
+    <div class="card">
+      <h2>3. 利用目的</h2>
+      <ul>
+        <li>出欠の管理、試合の組み合わせ（待ち時間・試合数の公平化、レベルの近い組み合わせ）</li>
+        <li>試合結果の記録、成績表とレーティングの計算</li>
+        <li>参加費の計算と集金の管理</li>
+        <li>複数の端末でのデータ同期とバックアップ</li>
+        <li>不具合の調査と、本アプリの改善（個人を特定しない統計として）</li>
+      </ul>
+      <p>複数のクラブをまたいだレベル判定など、上記と異なる目的で利用する場合は、事前にお知らせし、必要な同意を得ます。</p>
+    </div>
+
+    <div class="card">
+      <h2>4. 保存場所と外部サービス</h2>
+      <ul>
+        <li><b>使用している端末</b>：データはブラウザ内（ローカルストレージ）に保存され、オフラインでも使えます。端末内の試合履歴は約90日分です。</li>
+        <li><b>Cloudflare（Cloudflare, Inc.・米国）</b>：端末間の同期のため、クラブ・メンバー・試合・会計の情報を Cloudflare のデータベースに保存します。</li>
+        <li><b>Google（Google LLC・米国）</b>：バックアップのため、メンバー名簿と試合結果を運営者が管理する Google スプレッドシートに保存します。また障害時の復旧用に、サーバーのデータベース全体の写しを毎晩、運営者の Google ドライブに保存します（14 世代を保持）。</li>
+        <li><b>予備サーバー（メインサーバーが使えないときのみ）</b>：運営者が上記の写しから、別に借りたサーバー（ベトナム国内の場合あり）で一時的にアプリを動かすことがあります。復旧後はデータをメインサーバーに戻します。</li>
+      </ul>
+      <p>これらのデータは日本国外（米国など）のサーバーに保存される場合があります。運営者は、保存先の国の個人情報保護制度を確認したうえで、各社のセキュリティ対策を備えたサービスを選んで利用しています。各社の取り扱いは <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare のプライバシーポリシー</a>、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google のプライバシーポリシー</a>をご覧ください。</p>
+    </div>
+
+    <div class="card">
+      <h2>5. 第三者への提供</h2>
+      <p>運営者は、法令に基づく場合を除き、本人の同意なく個人情報を第三者に提供・販売しません。</p>
+    </div>
+
+    <div class="card">
+      <h2>6. 情報を見られる人</h2>
+      <p>クラブIDとクラブパスワードを知っている人は、そのクラブのすべてのデータを閲覧・編集・削除できます。パスワードは幹事・運営スタッフだけで共有してください。</p>
+    </div>
+
+    <div class="card">
+      <h2>7. 保存期間と削除</h2>
+      <p>データは、クラブが本アプリを利用している間保存します。アプリ内でメンバーを削除しても、記録の整合性のため、サーバーとスプレッドシートのバックアップには一定期間残る場合があります。完全な削除をご希望の場合は、下記のお問い合わせ先にご連絡ください。クラブの利用をやめる場合も、ご連絡いただければクラブのデータをすべて削除します。</p>
+    </div>
+
+    <div class="card">
+      <h2>8. 安全管理</h2>
+      <ul>
+        <li>通信はすべて暗号化（HTTPS）しています。</li>
+        <li>クラブパスワードはサーバー上でハッシュ化して保存し、クラブごとにデータを分けて管理しています。</li>
+        <li>運営者のサーバー・Google アカウントには2段階認証を設定しています。</li>
+        <li>データベースは定期的にバックアップしています。</li>
+      </ul>
+      <p>漏えいなどが起きた場合は、影響を受けるクラブにすみやかにお知らせし、法令に従って必要な報告を行います。</p>
+    </div>
+
+    <div class="card">
+      <h2>9. 幹事の方へのお願い</h2>
+      <ul>
+        <li>メンバーの情報を登録する前に、本ポリシーの内容をメンバーに伝えてください。</li>
+        <li>未成年のメンバーを登録する場合は、保護者の同意を得てください。</li>
+        <li>名前は、クラブ内で本人が分かる範囲（ニックネーム可）で入力してください。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>10. 開示・訂正・削除などのご請求、お問い合わせ</h2>
+      <p>ご本人またはクラブの幹事から、保有する情報の開示、訂正、利用停止、削除のご請求があった場合は、本人確認のうえ、法令に従って対応します。</p>
+      <p>運営者：<span class="op-name"></span><br>連絡先：<span class="op-email"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>11. 改定</h2>
+      <p>本ポリシーを変更する場合は、本ページでお知らせします。重要な変更は、アプリ内でもお知らせします。</p>
+    </div>
+
+    <div class="card" id="account-ja">
+      <h2>12. BadminPass 選手アカウント</h2>
+      <p>アカウントページ（account.html）では、プレーヤー本人が無料でアカウントを作れます（アプリの開始画面の「選手アカウントを作成」、またはクラブ管理者が表示する招待QRコードから）。</p>
+      <ul>
+        <li><b>ログイン</b>：Google アカウント、またはメールアドレスとパスワード。ログインの処理は Google の Firebase Authentication（Google LLC・米国）が行います。メールアドレス、Google でログインした場合の表示名とプロフィール画像、パスワード（元に戻せない形）は Firebase が保管します。</li>
+        <li><b>本アプリのサーバー（Cloudflare）に保存する情報</b>：Firebase のアカウント番号、ログイン方法、本ポリシーに同意した日、16歳以上であることを確認した日、作成日と最終利用日。メールアドレスや名前は保存しません（クラブの管理者・運営者を除く。次の項目を参照）。</li>
+        <li><b>クラブの管理者・運営者</b>：クラブの管理者として登録したとき、または運営者の招待を受けたとき、誰に権限があるかを管理者が確認できるよう、ログインに使うメールアドレスをサーバーに保存します。管理者は運営者のメールアドレスと、クラブに入っているデバイスの一覧（端末の種類、最終利用日）を見られます。</li>
+        <li><b>クラブへの参加リクエスト</b>：入力した名前は、承認のためにクラブの管理者・運営者に送られます。承認されると、アカウントはクラブ内のあなたの名前と紐付き、アカウントページに試合履歴、クラブが計算した Elo、その試合のペア・相手の名前が表示されます。いつでもクラブを抜けられます。</li>
+        <li><b>年齢</b>：アカウントを作れるのは16歳以上の方です。16歳未満の方は、アカウントなしでクラブのゲストとして参加できます。</li>
+        <li><b>ボット対策</b>：アカウント作成時に Cloudflare Turnstile を使う場合があります。Turnstile は、ボットかどうかを判定するためにブラウザの情報を処理します。</li>
+        <li><b>削除</b>：アカウントページの「アカウントを削除」から、いつでも本アプリのサーバーと Firebase の両方からすぐに削除できます。安全のため、削除の直前にもう一度ログインしていただく場合があります。</li>
+      </ul>
+      <p>Firebase の取り扱いは <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase のプライバシーとセキュリティ</a>をご覧ください。</p>
+      <h2>13. レベルカード、公開の結果ページ、自己記録の試合</h2>
+      <ul>
+        <li><b>レベルカード</b>：本人がアカウントページで公開したときだけ作られます。カードにはランダムなリンクとQRコードがあり、リンクを知っている人は誰でも、本人が選んだ表示名、Elo から換算したレベル、試合数、勝ち数、試合をしたサークルの数、最近の試合（日付・勝敗・スコア）を見られます。メールアドレス、サークル名、サークル内での名前、他の人の名前は表示しません。リンクの変更（古いリンクは無効）や非公開はいつでもでき、アカウントを削除するとカードも消えます。</li>
+        <li><b>リンクのプレビューとカード画像</b>：短いリンク（app.badminpass.com/c/… など、/s/ や /clb/ で始まるもの）を LINE・Zalo・Facebook などに送ると、そのアプリが公開ページと同じ内容（カードの表示名、レベル、Elo、試合数／サークル名、日付、試合数）でタイトルとプレビュー画像を作ります。サーバーが新たに保存するものはありません。「カード画像を保存」は画像をお使いの端末上で作り、サーバーには送りません。</li>
+        <li><b>クラブの選手との連携</b>：クラブの端末が選手ごとの連携コードを作ります（1回限り、7日間有効）。「はい、…です」を押すと、サーバーはあなたのアカウントをその選手に結び付けます。クラブに分かるのは連携済みかどうか（✓）だけで、メールアドレスは見えません。クラブ側で解除でき、あなたもいつでもクラブを抜けられます。</li>
+        <li><b>個別メッセージとお知らせ</b>：クラブに送ったメッセージ（内容、日時、既読）は、そのクラブの管理者と運営者だけが読めます。180日保存します。お知らせは管理者・運営者が投稿し、連携済みのメンバーだけが見られます（各クラブ最新30件）。アカウントを削除するとあなたのメッセージはすべて削除されます。</li>
+        <li><b>練習会の結果ページ</b>：サークルの幹事が共有したときだけ作られます。ランダムなリンクとQRコードがあり、リンクを知っている人は誰でも、サークル名、日付、アプリに登録された選手名（サークルが「名前を隠す」を選んだ場合はイニシャルのみ）、勝敗数、Elo、その日の試合のスコアを見られます。幹事はいつでも取り下げられます。1つのサークルにつき最大60ページを保存し、古いものから自動で削除します。</li>
+        <li><b>幹事の方へ</b>：共有する前に、メンバーとゲストに知らせてください。名前を出したくない人がいる場合は「名前を隠す」を選んでください。</li>
+        <li><b>自己記録の試合</b>：アプリを使っていない場所での試合を、本人がアカウントページで記録できます（7日以内、1日10試合まで）。保存するのは日付、場所、本人が入力した自分・ペア・対戦相手の名前、得点です。確認用のリンクとQRコードを知っている人（対戦相手）は、この試合の内容を見て「正しい／正しくない」を1回だけ回答できます（7日以内、アカウント不要）。これらの試合は履歴の記録のみで、Elo やレベルには一切数えません。レベルカードには件数、確認済みの試合の日付・場所・勝敗・得点だけを表示し、ペアや相手の名前は表示しません。確認されないまま30日たった記録と、アカウント削除時の記録はすべて削除します。他の人の名前を入力するときは、その人に知らせてください。</li>
+        <li><b>レベルの対象となるサークル</b>：不正を防ぐため、レベルと試合数は条件を満たすサークル（管理者がいる、選手8人以上、試合のある日が3日以上）の記録だけで計算し、それ以外のサークルの試合は件数だけ別に表示します。</li>
+        <li><b>Elo の履歴と直近6か月の最高 Elo</b>：練習会を終えるたびに、サーバーはサークルごとに各選手のその日の Elo を1件保存し、400日たったら削除します。レベルカードを公開している人のカードには、条件を満たすサークルでの直近6か月の最高 Elo を表示します（わざと負けてレベルを下げることを防ぐため）。</li>
+        <li><b>Elo が急に下がった選手のお知らせ</b>：サークルの管理者の端末だけが、14日間で Elo が大きく下がった選手を表示し、さりげなく声をかける文例を出します。この計算は管理者の端末内で行い、サーバーには何も送りません。「声をかけた」の記録もその端末にだけ残ります。</li>
+        <li><b>ゲスト用QRコード</b>：サークルの幹事が表示したコードをゲストが読み取り、アカウントで参加したときだけ、サーバーはそのサークルに「ゲスト」の選手を作ります。サークルに渡るのは、ゲストが入力した表示名、性別、レベル（またはおおよそのレベルの自己申告）、Elo、直近6か月の最高 Elo、信頼度だけで、メールアドレスや所属サークル名は渡りません。サーバーは「どのアカウントがどのサークルのどの日にゲスト参加したか」を400日保存し、レベルカードに交流の記録（回数、試合数、勝ち数）を表示します。アカウントを削除するとこの記録も削除されます。サークル内のゲスト情報は、ほかのゲストと同じく最後の参加から14日後に名前が「ゲスト」に置き換わります。</li>
+        <li><b>メンバーの出席登録</b>：アカウント連携済みのメンバーが参加用QRコードを読み取り「出席します」を押すと、サーバーはそのクラブでの本人の「本日出席」だけを変更します。それ以外の情報は送りません。</li>
+        <li><b>参加費（VietQR）</b>：代表者が登録した振込先（銀行・口座番号・名義）は、請求を受けたメンバーとゲストに振込のため表示されます。各請求には、クラブでの表示名、金額、振込メモ用コード、状態（未払い・振込報告済み・確認済み・免除）、受領方法、日時、誰がいつ何を変更したかの記録を保存します。メンバーは自分の分だけをアカウントページで、ゲストは専用リンクで見られます（リンクを知っている人は、その1件の名前・クラブ名・日付・金額・振込先を見られます）。アプリは銀行口座に接続・読み取りをしません。精算済みの回は180日、未払いが残る回は365日で削除します。「銀行アプリを開く」ボタンは押したときだけ外部サービス dl.vietqr.io を開きます。</li>
+        <li><b>Google スプレッドシート / Excel 用データリンク</b>：代表者がオンにした場合のみ。リンクを知っている人は、選手一覧（サークル内の名前、性別、レベル、Elo、90日間の試合数・勝数、最終参加日）、90日間の試合と Elo、180日間の参加費（名前、金額、状態）をダウンロードできます。メールアドレス、アカウント ID、銀行口座番号は含まれず、ゲストは「ゲスト」とだけ表示されます。代表者はいつでもリンクを変更（旧リンクは即無効）またはオフにできます。「メモに保存」は端末上で文章を作るだけで、送り先は利用者が選びます。</li>
+        <li><b>月間リーグ</b>：保存済みの試合から集計し、代表者が月を確定したときだけ順位表（サークル内の名前、試合数、勝数、ポイント）を保存します。連携済みメンバーは自分のサークルの表を見られます。</li>
+        <li><b>サークル内大会の招待</b>：運営者が招待すると、招待されたアカウント、回答（参加／不参加）、日時を保存します。運営者に見えるのはサークル内の名前と回答のみで、メールアドレスは見えません。アカウントを削除すると招待も削除されます。</li>
+        <li><b>ページ内のQR読み取り・ホーム画面への追加</b>：カメラ映像は端末内だけで処理し、送信しません。iPhone などでは読み取り用ライブラリ jsQR を cdnjs.cloudflare.com から読み込みます。「あとで」を押した記録は端末内にだけ保存します。</li>
+        <li><b>プッシュ通知</b>：ご自身の端末でオンにした場合のみ。ブラウザが発行する通知先（Google・Apple・Mozilla のプッシュサービス経由）と暗号鍵、言語、選んだ通知の種類を保存します。内容は暗号化され、プッシュサービスは読めません。端末でオフにすると削除され、アカウント削除でも削除されます。</li>
+        <li><b>プロフィール写真</b>：ご自身で設定した場合のみ。スマホ上で 192×192 に縮小（位置情報・カメラ情報を除去）して Cloudflare に保存します。名前がすでに表示されるレベルカード、サークルの名簿・順位表に表示され、画像のリンクを知っている人は見られます。代表者・運営者は自分のサークル内で非表示にできます。いつでも削除でき、アカウント削除でも削除されます。</li>
+        <li><b>振込の自動確認（SePay）</b>：代表者が自分でオンにし、SePay（sepay.vn）をクラブの受取口座に連携した場合のみ。その口座に入金があると、SePay から金額・振込メモ・日時・取引番号が届きます。参加費の照合だけに使い、最長180日保存し、メモ内の口座番号は伏せ字にします。</li>
+        <li><b>会計記録と年間レポート</b>：各回の終了後、クラブのアプリがその回のコート代・シャトル数とシャトル代・飲み物代、一人ずつの金額と集金済みかどうかをサーバーに送ります。クラブの年間レポート（クラブの端末だけが見られる）と、アカウントを連携した選手が自分の金額だけを見るために使います。公開ページには載りません。</li>
+        <li><b>サークルを探す</b>：管理者が自分で公開を選んだサークルだけが載ります。載るのは管理者が入力した内容（地域、会場、日程、レベル、ゲスト料金、連絡先、紹介文、会場の位置＝約100 m単位）と、自動の数字（メンバー数、30日の練習回数、最終練習日）です。メンバーの名前、クラブのログイン名は載りません。管理者はいつでも非公開にできます。</li>
+        <li><b>自主試合</b>：作成者と参加者のアカウント、表示名、スコア、確認・承認の記録を保存し、参加者と管理者が見られます。承認された試合だけがサークルの履歴に入ります。アカウント削除で自分の参加記録は消えます。</li>
+        <li><b>交流戦の取り込み</b>：相手サークルの管理者が取り込むと、その試合と、一緒に打った人の名前（「名前（主催サークル名）」のゲスト）と固定 Elo が相手サークルに入ります。</li>
+        <li><b>BadminPass レート</b>：立会人のいる試合からサーバーが計算し、アカウント（またはクラブの選手ID）ごとに点数・確からしさ・関係するサークルを保存します。アカウント削除でアカウントのレートは消えます。サークルの名簿とアカウントを連携し、レート対象の試合が10試合以上ある場合、そのサークルの運営端末はあなたのレートと確からしさを受け取り、<b>サークル内Eloの出発点</b>として使います（そのサークルでの試合数が少ないときのみ）。サークルはこの数値をクラブのデータに保存します。</li>
+        <li><b>大会</b>：エントリーすると、表示名、参加レート、確からしさ、所属サークル名が大会の公開ページに載ります。主催者はレートの修正や承認ができ、その理由は記録されます。主催者がアカウントを削除すると、その大会も削除されます。</li>
+        <li><b>自己申告のレベル</b>：アカウント画面で選んだ場合だけ保存し、カードには「自己申告」と表示します。</li>
+        <li>これらのページは検索エンジンに載せない設定（noindex）で、リンクを押しても参照元を送りません（no-referrer）。ただし、リンクを受け取った人がさらに他の人に送ることはあり得ます。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== Tiếng Việt ============================== -->
+  <div data-l="vi">
+    <h1>Chính sách quyền riêng tư</h1>
+    <p class="mut">Ứng dụng BadminPass, quản lý CLB cầu lông (sau đây gọi là "ứng dụng"). Ban hành ngày 25/11/2026. Sửa đổi ngày 10/12/2026.</p>
+    <p class="mut"><a href="terms.html?lang=vi">Điều khoản sử dụng</a></p>
+
+    <div class="card">
+      <h2>1. Giới thiệu</h2>
+      <p>Ứng dụng giúp người điều hành CLB cầu lông quản lý điểm danh, bốc thăm ghép trận, kết quả và tiền đóng. Người vận hành ứng dụng (<span class="op-name"></span>, sau đây gọi là "người vận hành") xử lý dữ liệu cá nhân theo pháp luật hiện hành (Luật Bảo vệ dữ liệu cá nhân của Việt Nam, Luật APPI của Nhật Bản) như dưới đây.</p>
+      <p>Người dùng ứng dụng chủ yếu là người điều hành CLB. Thành viên không tự đăng nhập, nhưng thông tin của họ do người điều hành nhập vào và được lưu trong ứng dụng.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Thông tin được thu thập</h2>
+      <ul>
+        <li><b>Thông tin CLB</b>: tên CLB, mã CLB, mật khẩu CLB (trên máy chủ chỉ lưu dạng mã hoá một chiều, không giải ngược được)</li>
+        <li><b>Thông tin thành viên</b> (người điều hành nhập): tên, giới tính (tuỳ chọn), trình độ ban đầu (tuỳ chọn), có mặt hay không từng ngày</li>
+        <li><b>Thông tin trận đấu</b>: ngày, giờ, sân, cặp đấu, tỷ số, thắng thua, điểm Elo tính từ kết quả</li>
+        <li><b>Thông tin tiền</b>: tiền sân, tiền cầu…, số tiền mỗi người, đã đóng hay chưa</li>
+        <li><b>Nhật ký kết nối</b>: nhà cung cấp máy chủ (Cloudflare, Google) có thể ghi địa chỉ IP và thời điểm truy cập</li>
+        <li><b>Thống kê lượt truy cập</b>: trang app dùng Cloudflare Web Analytics để đếm lượt xem trang (không dùng cookie, không theo dõi từng người)</li>
+        <li><b>Phông chữ</b>: trang Tài khoản dùng phông Be Vietnam Pro tải từ Google Fonts; khi tải phông, trình duyệt gửi địa chỉ IP tới Google (không dùng cookie)</li>
+      </ul>
+      <p>Ứng dụng không dùng quảng cáo, công cụ phân tích hay theo dõi người dùng. Ứng dụng không thu số CCCD, ảnh giấy tờ tuỳ thân, địa chỉ, số điện thoại hay thông tin sức khoẻ. Vui lòng không nhập các thông tin này vào ô tên.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Mục đích sử dụng</h2>
+      <ul>
+        <li>Điểm danh, ghép trận (chia đều số trận và thời gian chờ, ghép người cùng trình độ)</li>
+        <li>Ghi kết quả, tính bảng tổng kết và điểm Elo</li>
+        <li>Tính tiền và theo dõi ai đã đóng</li>
+        <li>Đồng bộ giữa nhiều máy và sao lưu</li>
+        <li>Tìm lỗi và cải thiện ứng dụng (dưới dạng thống kê không nhận diện cá nhân)</li>
+      </ul>
+      <p>Nếu dùng dữ liệu cho mục đích khác, ví dụ xếp trình độ liên CLB, người vận hành sẽ thông báo trước và xin đồng ý khi cần.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Nơi lưu trữ và dịch vụ bên ngoài</h2>
+      <ul>
+        <li><b>Máy đang dùng</b>: dữ liệu lưu trong trình duyệt, dùng được cả khi mất mạng. Lịch sử trận trên máy giữ khoảng 90 ngày.</li>
+        <li><b>Cloudflare (Cloudflare, Inc., Hoa Kỳ)</b>: lưu thông tin CLB, thành viên, trận đấu, tiền để đồng bộ giữa các máy.</li>
+        <li><b>Google (Google LLC, Hoa Kỳ)</b>: sao lưu danh sách thành viên và kết quả trận vào Google Sheets do người vận hành quản lý; mỗi đêm lưu một bản sao toàn bộ cơ sở dữ liệu máy chủ (giữ 14 bản) vào Google Drive của người vận hành để khôi phục khi có sự cố.</li>
+        <li><b>Máy chủ dự phòng (chỉ khi máy chủ chính không dùng được)</b>: người vận hành có thể chạy tạm ứng dụng trên một máy chủ thuê riêng (có thể đặt tại Việt Nam) từ bản sao trên; xong sẽ chuyển dữ liệu về máy chủ chính.</li>
+      </ul>
+      <p>Dữ liệu có thể được lưu trên máy chủ ở nước ngoài (như Hoa Kỳ). Xem thêm <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">chính sách của Cloudflare</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách của Google</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Chia sẻ cho bên thứ ba</h2>
+      <p>Người vận hành không cung cấp hay bán dữ liệu cá nhân cho bên thứ ba khi chưa có sự đồng ý, trừ khi pháp luật yêu cầu.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Ai xem được dữ liệu</h2>
+      <p>Ai biết mã CLB và mật khẩu CLB đều xem, sửa và xoá được toàn bộ dữ liệu của CLB đó. Chỉ chia sẻ mật khẩu cho người điều hành.</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Thời gian lưu và xoá</h2>
+      <p>Dữ liệu được lưu trong thời gian CLB còn dùng ứng dụng. Xoá thành viên trong ứng dụng thì bản sao lưu trên máy chủ và Google Sheets có thể còn giữ một thời gian để dữ liệu không bị lệch. Muốn xoá hẳn, hãy liên hệ theo địa chỉ bên dưới. Khi CLB ngừng dùng ứng dụng, liên hệ để được xoá toàn bộ dữ liệu của CLB.</p>
+    </div>
+
+    <div class="card">
+      <h2>8. Biện pháp bảo vệ</h2>
+      <ul>
+        <li>Mọi kết nối đều được mã hoá (HTTPS).</li>
+        <li>Mật khẩu CLB được mã hoá một chiều trên máy chủ; dữ liệu mỗi CLB được tách riêng.</li>
+        <li>Tài khoản máy chủ và Google của người vận hành đã bật xác minh 2 bước.</li>
+        <li>Cơ sở dữ liệu được sao lưu định kỳ.</li>
+      </ul>
+      <p>Nếu xảy ra rò rỉ, người vận hành sẽ báo ngay cho các CLB bị ảnh hưởng và báo cáo cơ quan chức năng theo quy định.</p>
+    </div>
+
+    <div class="card">
+      <h2>9. Đề nghị với người điều hành CLB</h2>
+      <ul>
+        <li>Thông báo nội dung chính sách này cho thành viên trước khi nhập thông tin của họ.</li>
+        <li>Với thành viên chưa đủ 18 tuổi, cần có sự đồng ý của cha mẹ hoặc người giám hộ.</li>
+        <li>Chỉ cần nhập tên đủ để nhận ra trong CLB (dùng biệt danh cũng được).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>10. Yêu cầu xem, sửa, xoá dữ liệu và liên hệ</h2>
+      <p>Khi chính người có dữ liệu hoặc người điều hành CLB yêu cầu xem, sửa, ngừng sử dụng hoặc xoá dữ liệu, người vận hành sẽ xác minh rồi xử lý theo quy định pháp luật.</p>
+      <p>Người vận hành: <span class="op-name"></span><br>Liên hệ: <span class="op-email"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>11. Thay đổi chính sách</h2>
+      <p>Khi chính sách thay đổi, nội dung mới sẽ được đăng trên trang này. Thay đổi quan trọng sẽ được thông báo thêm trong ứng dụng.</p>
+    </div>
+
+    <div class="card" id="account-vi">
+      <h2>12. Tài khoản VĐV BadminPass</h2>
+      <p>Ở trang Tài khoản (account.html), người chơi tự tạo tài khoản miễn phí (nút "Tạo tài khoản VĐV" ở màn hình bắt đầu của app, hoặc mã QR mời do chủ CLB đưa).</p>
+      <ul>
+        <li><b>Đăng nhập</b>: bằng tài khoản Google, hoặc email và mật khẩu. Việc đăng nhập do Firebase Authentication của Google (Google LLC, Hoa Kỳ) xử lý. Email, tên hiển thị và ảnh hồ sơ Google (khi đăng nhập bằng Google), mật khẩu (ở dạng không thể đảo ngược) do Firebase giữ.</li>
+        <li><b>Máy chủ của ứng dụng (Cloudflare) chỉ lưu</b>: mã tài khoản Firebase, cách đăng nhập, ngày bạn đồng ý chính sách này, ngày bạn xác nhận đủ 16 tuổi, ngày tạo và ngày dùng gần nhất. Không lưu email hay tên (trừ chủ CLB và người điều hành, xem mục dưới).</li>
+        <li><b>Chủ CLB và người điều hành</b>: khi bạn nhận làm chủ CLB hoặc nhận lời mời làm người điều hành, máy chủ lưu email đăng nhập của bạn để chủ CLB biết ai đang có quyền. Chủ CLB thấy email của người điều hành và danh sách các máy đang vào CLB (loại máy, lần dùng gần nhất).</li>
+        <li><b>Xin vào CLB</b>: tên bạn nhập được gửi tới chủ CLB và người điều hành để duyệt. Khi được duyệt, tài khoản nối với tên của bạn trong CLB; trang Tài khoản hiện lịch sử trận, Elo do CLB tính, và tên đồng đội, đối thủ trong các trận đó. Bạn có thể rời CLB bất cứ lúc nào.</li>
+        <li><b>Độ tuổi</b>: chỉ người từ 16 tuổi trở lên được tạo tài khoản. Dưới 16 tuổi có thể tham gia dạng khách qua CLB, không cần tài khoản.</li>
+        <li><b>Chống bot</b>: khi tạo tài khoản, ứng dụng có thể dùng Cloudflare Turnstile. Turnstile xử lý thông tin trình duyệt để phân biệt người thật và bot.</li>
+        <li><b>Xoá</b>: bấm "Xoá tài khoản" ở trang Tài khoản để xoá ngay, bất kỳ lúc nào, ở cả máy chủ ứng dụng và Firebase. Vì an toàn, bạn có thể phải đăng nhập lại ngay trước khi xoá.</li>
+      </ul>
+      <p>Xem cách Firebase xử lý dữ liệu tại <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase: quyền riêng tư và bảo mật</a>.</p>
+      <h2>13. Thẻ trình độ, trang kết quả công khai, trận tự ghi</h2>
+      <ul>
+        <li><b>Thẻ trình độ</b>: chỉ có khi bạn tự bật ở trang Tài khoản. Thẻ có một link ngẫu nhiên và mã QR; ai có link đều xem được tên bạn chọn để hiện trên thẻ, trình độ quy từ Elo, số trận, số trận thắng, số CLB đã có trận và các trận gần đây (ngày, thắng hay thua, tỉ số). Thẻ không hiện email, tên CLB, tên của bạn trong CLB hay tên người khác. Bạn có thể đổi link (link cũ hết hiệu lực) hoặc tắt thẻ bất cứ lúc nào; xoá tài khoản cũng xoá thẻ.</li>
+        <li><b>Ảnh xem trước và ảnh thẻ</b>: khi gửi link ngắn (app.badminpass.com/c/…, /s/…, /clb/…) qua Zalo, Facebook, Messenger, ứng dụng đó sẽ đọc tiêu đề và ảnh xem trước gồm đúng những gì trang công khai đã hiện (tên trên thẻ, trình độ, Elo, số trận; hoặc tên CLB, ngày, số trận). Máy chủ không lưu thêm gì. Nút "Lưu ảnh thẻ" vẽ ảnh ngay trên điện thoại của bạn, ảnh không gửi lên máy chủ.</li>
+        <li><b>Nối tài khoản với VĐV trong CLB</b>: máy CLB tạo mã riêng cho một VĐV (dùng 1 lần, hạn 7 ngày). Khi bạn bấm "Đúng, tôi là …", máy chủ ghi tài khoản của bạn vào VĐV đó; CLB chỉ biết VĐV ấy đã có tài khoản (dấu ✓), không thấy email. Máy CLB có thể gỡ nối; bạn có thể rời CLB bất cứ lúc nào.</li>
+        <li><b>Tin nhắn riêng và thông báo CLB</b>: tin bạn gửi CLB (nội dung, thời gian, đã đọc chưa) chỉ chủ CLB và người điều hành của CLB đó đọc được; giữ 180 ngày. Thông báo do chủ CLB, người điều hành đăng, chỉ thành viên đã nối tài khoản thấy; mỗi CLB giữ 30 thông báo mới nhất. Xoá tài khoản xoá hết tin nhắn của bạn.</li>
+        <li><b>Trang kết quả buổi giao lưu</b>: chỉ có khi người điều hành CLB bấm chia sẻ. Trang có link ngẫu nhiên và mã QR; ai có link đều xem được tên CLB, ngày, tên VĐV như đang ghi trong app (hoặc chỉ chữ cái đầu nếu CLB chọn ẩn tên), số trận thắng thua, Elo và tỉ số các trận của buổi đó. Người điều hành có thể thu hồi trang bất cứ lúc nào. Mỗi CLB giữ tối đa 60 trang, trang cũ nhất tự xoá.</li>
+        <li><b>Đề nghị với người điều hành</b>: trước khi chia sẻ, hãy báo cho thành viên và khách biết. Nếu có người không muốn hiện tên, hãy chọn ẩn tên.</li>
+        <li><b>Trận tự ghi</b>: bạn có thể ghi trận đánh ở nơi không dùng app ở trang Tài khoản (trong 7 ngày, tối đa 10 trận mỗi ngày). Máy chủ lưu ngày, nơi đánh, tên bạn, tên đồng đội và đối thủ do bạn nhập, và tỉ số. Ai có link hoặc mã QR xác nhận (đối thủ) xem được trận đó và trả lời "đúng" hoặc "không đúng" một lần, trong 7 ngày, không cần tài khoản. Các trận này chỉ là lịch sử thi đấu, không bao giờ được tính vào Elo hay trình độ. Thẻ trình độ chỉ hiện số trận và ngày, nơi đánh, thắng thua, tỉ số của các trận đã được xác nhận; không hiện tên đồng đội hay đối thủ. Trận chưa được xác nhận sau 30 ngày tự xoá; xoá tài khoản thì xoá hết. Khi nhập tên người khác, hãy báo cho họ biết.</li>
+        <li><b>CLB được tính trình độ</b>: để chống gian lận, trình độ và số trận trên thẻ chỉ tính từ CLB đủ điều kiện (có chủ CLB, ít nhất 8 VĐV, ít nhất 3 ngày có trận). Trận ở CLB khác chỉ hiện số lượng, ở một dòng riêng.</li>
+        <li><b>Lịch sử Elo và Elo cao nhất 6 tháng</b>: mỗi lần kết thúc buổi, máy chủ lưu một dòng Elo trong ngày của từng VĐV theo CLB, và xoá sau 400 ngày. Thẻ trình độ (nếu bạn bật) hiện Elo cao nhất trong 6 tháng ở các CLB đủ điều kiện, để không ai cố tình thua cho tụt bậc.</li>
+        <li><b>Gợi ý hỏi thăm khi Elo tụt nhanh</b>: chỉ máy của chủ CLB hiện danh sách VĐV có Elo giảm mạnh trong 14 ngày, kèm lời hỏi thăm gợi ý. Việc tính toán diễn ra ngay trên máy chủ CLB, không gửi gì lên máy chủ; dấu "đã hỏi thăm" cũng chỉ lưu trên máy đó.</li>
+        <li><b>Mã QR cho khách</b>: chỉ khi bạn quét mã do người điều hành CLB mở và bấm vào buổi bằng tài khoản, máy chủ mới tạo một VĐV "khách" trong CLB đó. CLB chỉ nhận tên bạn nhập, giới tính, trình độ (hoặc mức tự đánh giá), Elo, Elo cao nhất 6 tháng và độ tin cậy; không nhận email hay tên CLB của bạn. Máy chủ lưu "tài khoản nào làm khách ở CLB nào, ngày nào" trong 400 ngày để thẻ trình độ hiện lịch sử giao lưu (số buổi, số trận, số thắng); xoá tài khoản thì xoá luôn. Thông tin khách trong CLB, như mọi khách khác, được đổi tên thành "Khách" sau 14 ngày kể từ lần đến cuối.</li>
+        <li><b>Thành viên tự điểm danh</b>: khi thành viên đã nối tài khoản quét mã vào buổi và bấm "Tôi có mặt", máy chủ chỉ đổi trạng thái "có mặt hôm nay" của chính VĐV đó trong CLB; không gửi thêm thông tin gì khác.</li>
+        <li><b>Tiền sân (VietQR)</b>: tài khoản nhận tiền do chủ CLB nhập (ngân hàng, số tài khoản, tên chủ tài khoản) được hiện cho thành viên và khách nhận khoản tiền để chuyển khoản. Mỗi khoản lưu tên VĐV như trong CLB, số tiền, mã nội dung chuyển khoản, trạng thái (chưa nộp, đã báo chuyển, đã nhận, miễn), cách nhận, thời gian và nhật ký ai đổi gì, lúc nào. Thành viên chỉ thấy khoản của mình ở trang Tài khoản; khách xem qua link riêng (ai có link đều thấy tên, CLB, ngày, số tiền và tài khoản nhận tiền của đúng khoản đó). App không kết nối hay đọc tài khoản ngân hàng. Buổi đã thu xong tự xoá sau 180 ngày, buổi còn khoản chưa thu xoá sau 365 ngày. Nút "Mở app ngân hàng" chỉ mở dịch vụ ngoài dl.vietqr.io khi bạn bấm.</li>
+        <li><b>Link dữ liệu cho Google Sheets / Excel</b>: chỉ khi chủ CLB tự bật. Ai có link đều tải được danh sách VĐV (tên trong CLB, giới tính, trình độ, Elo, số trận và thắng 90 ngày, ngày đánh cuối), trận 90 ngày, Elo 90 ngày và tiền sân 180 ngày (tên, số tiền, trạng thái). Không có email, mã tài khoản, số tài khoản ngân hàng; khách chỉ ghi "Khách". Chủ CLB đổi link (link cũ hết hiệu lực ngay) hoặc tắt bất cứ lúc nào. Nút "Lưu bản sao vào Ghi chú" chỉ tạo văn bản trên máy, gửi đi đâu do người dùng chọn.</li>
+        <li><b>Giải tháng</b>: tính từ các trận đã lưu, chỉ lưu thêm bảng xếp hạng khi chủ CLB chốt tháng (tên trong CLB, số trận, thắng, điểm). Thành viên đã nối tài khoản xem được bảng của CLB mình.</li>
+        <li><b>Lời mời giải nội bộ</b>: khi ban tổ chức mời, máy chủ lưu tài khoản được mời, câu trả lời (tham gia / không) và thời gian. Ban tổ chức chỉ thấy tên trong CLB và câu trả lời, không thấy email. Xoá tài khoản thì xoá lời mời.</li>
+        <li><b>Quét mã trong trang, thêm ra màn hình chính</b>: hình camera chỉ xử lý ngay trên điện thoại, không gửi đi. Trên iPhone và máy không có sẵn bộ đọc mã, trang tải thư viện jsQR từ cdnjs.cloudflare.com. Dấu "Để sau" chỉ lưu trên máy bạn.</li>
+        <li><b>Thông báo đẩy</b>: chỉ khi bạn bật trên máy của mình. Máy chủ lưu địa chỉ nhận thông báo do trình duyệt cấp (qua dịch vụ đẩy của Google, Apple hoặc Mozilla) kèm khoá mã hoá, ngôn ngữ và loại thông báo bạn chọn. Nội dung được mã hoá, dịch vụ đẩy không đọc được. Tắt trên máy là xoá; xoá tài khoản cũng xoá.</li>
+        <li><b>Ảnh đại diện</b>: chỉ khi bạn tự đặt. Ảnh được thu nhỏ còn 192×192 ngay trên điện thoại (bỏ thông tin vị trí và máy ảnh) rồi lưu trên Cloudflare. Ảnh hiện ở thẻ trình độ, danh sách VĐV và bảng xếp hạng của CLB nơi tên bạn đã hiện; ai có đường dẫn ảnh đều xem được. Chủ CLB và người điều hành có thể ẩn ảnh trong CLB của họ. Xoá ảnh lúc nào cũng được; xoá tài khoản cũng xoá ảnh.</li>
+        <li><b>Tự xác nhận chuyển khoản (SePay)</b>: chỉ khi chủ CLB tự bật và tự nối SePay (sepay.vn) với tài khoản nhận tiền của CLB. Khi có tiền vào tài khoản đó, SePay gửi cho máy chủ số tiền, nội dung chuyển khoản, thời gian và mã giao dịch; máy chủ chỉ dùng để khớp khoản tiền sân, lưu tối đa 180 ngày và che số tài khoản nếu có trong nội dung.</li>
+        <li><b>Sổ thu tiền và báo cáo năm</b>: sau mỗi buổi kết thúc, app của CLB gửi lên máy chủ tiền sân, số cầu và tiền cầu, tiền nước của buổi, số tiền từng người và đã thu hay chưa. Dùng để làm báo cáo năm cho CLB (chỉ máy của CLB xem được) và để VĐV đã nối tài khoản xem số tiền của chính mình. Không hiện trên trang công khai.</li>
+        <li><b>Tìm CLB</b>: chỉ CLB do chủ CLB tự bật mới hiện. Hiện những gì chủ CLB nhập (khu vực, sân, lịch, trình độ, giá khách, liên hệ, giới thiệu, vị trí sân làm tròn khoảng 100 m) và số liệu tự động (số thành viên, số buổi 30 ngày, ngày đánh gần nhất). Không hiện tên thành viên, mã đăng nhập CLB. Chủ CLB tắt được bất cứ lúc nào.</li>
+        <li><b>Trận đánh thêm</b>: lưu tài khoản người tạo và người chơi, tên hiện, tỉ số, việc xác nhận và duyệt; người trong trận và chủ CLB xem được. Chỉ trận được chủ CLB duyệt mới vào lịch sử CLB. Xoá tài khoản thì xoá tên bạn khỏi các trận này.</li>
+        <li><b>Nhập kết quả giao lưu</b>: khi chủ CLB khách nhập kết quả, các trận đó cùng tên người đã đánh cùng (dạng khách "Tên (CLB chủ nhà)") và Elo cố định của họ được đưa vào CLB khách.</li>
+        <li><b>Điểm BadminPass</b>: máy chủ tính từ trận có người chứng kiến, lưu theo tài khoản (hoặc ID VĐV của CLB nếu chưa có tài khoản): điểm, độ chắc chắn, các CLB liên quan. Xoá tài khoản thì xoá điểm của tài khoản. Khi bạn đã nối tài khoản với tên mình ở một CLB và có từ 10 trận được tính điểm, máy điều hành của CLB đó nhận điểm và độ chắc chắn của bạn để làm <b>điểm xuất phát Elo nội bộ</b> (chỉ khi bạn còn ít trận ở CLB); CLB lưu số này trong dữ liệu CLB.</li>
+        <li><b>Giải đấu</b>: khi đăng ký giải, tên hiện, điểm xét giải, độ chắc chắn và tên CLB của bạn hiện trên trang công khai của giải. Ban tổ chức sửa điểm hoặc duyệt đều phải ghi lý do và được lưu nhật ký. Ban tổ chức xoá tài khoản thì giải của họ bị xoá.</li>
+        <li><b>Trình độ tự đánh giá</b>: chỉ lưu khi bạn chọn ở trang Tài khoản; thẻ ghi rõ "tự đánh giá".</li>
+        <li>Các trang này đặt chế độ không đưa lên công cụ tìm kiếm (noindex) và không gửi địa chỉ trang khi bạn bấm sang trang khác (no-referrer). Tuy vậy, người nhận link vẫn có thể gửi tiếp cho người khác.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== English ============================== -->
+  <div data-l="en">
+    <h1>Privacy Policy</h1>
+    <p class="mut">BadminPass, a badminton club manager (the "App"). Effective 25 November 2026. Revised 10 December 2026.</p>
+    <p class="mut"><a href="terms.html?lang=en">Terms of Use</a></p>
+
+    <div class="card">
+      <h2>1. Introduction</h2>
+      <p>The App helps badminton club organizers manage attendance, match pairing, results and fees. The operator of the App (<span class="op-name"></span>, the "Operator") handles personal information in line with applicable law, including Japan's Act on the Protection of Personal Information and Vietnam's Personal Data Protection Law, as described below.</p>
+      <p>The App is mainly used by club organizers. Members do not log in themselves; organizers enter members' information, which is stored in the App.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Information we collect</h2>
+      <ul>
+        <li><b>Club</b>: club name, club ID, club password (stored on the server only as a one-way hash)</li>
+        <li><b>Members</b> (entered by organizers): name, gender (optional), starting level (optional), attendance per day</li>
+        <li><b>Matches</b>: date, time, court, pairs, scores, results, and the Elo rating calculated from them</li>
+        <li><b>Fees</b>: court and shuttle costs, amount per person, whether each person has paid</li>
+        <li><b>Connection logs</b>: our hosting providers (Cloudflare, Google) may record IP addresses and access times</li>
+        <li><b>Visit statistics</b>: the app site uses Cloudflare Web Analytics to count page views (no cookies, no tracking of individuals)</li>
+        <li><b>Fonts</b>: the account page uses the Be Vietnam Pro font from Google Fonts; loading it sends your browser's IP address to Google (no cookies)</li>
+      </ul>
+      <p>The App uses no advertising, analytics or tracking tools. It does not collect ID numbers, ID document images, addresses, phone numbers or health information; please do not type these into name fields.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. How we use it</h2>
+      <ul>
+        <li>Attendance and match pairing (fair waiting time and match counts, level-based pairing)</li>
+        <li>Recording results, standings and Elo ratings</li>
+        <li>Calculating fees and tracking payments</li>
+        <li>Syncing between devices and backups</li>
+        <li>Fixing problems and improving the App (as statistics that do not identify individuals)</li>
+      </ul>
+      <p>If we want to use the data for a new purpose, such as cross-club level ratings, we will tell you first and ask for consent where required.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Where data is stored</h2>
+      <ul>
+        <li><b>Your device</b>: data is kept in the browser so the App works offline. Match history on the device covers about 90 days.</li>
+        <li><b>Cloudflare (Cloudflare, Inc., USA)</b>: club, member, match and fee data, to sync devices.</li>
+        <li><b>Google (Google LLC, USA)</b>: member list and match results, backed up to a Google Sheet managed by the Operator; every night a full copy of the server database is saved to the Operator's Google Drive (14 copies kept) for disaster recovery.</li>
+        <li><b>Backup server (only when the main server is unavailable)</b>: the Operator may temporarily run the App on a separately rented server (possibly located in Vietnam) from that copy, then move the data back to the main server.</li>
+      </ul>
+      <p>Data may be stored on servers outside your country, including the United States. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Sharing</h2>
+      <p>The Operator does not sell personal information or share it with third parties without consent, except where required by law.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Who can see the data</h2>
+      <p>Anyone who knows a club's ID and password can view, edit and delete all of that club's data. Share the password only with organizers.</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Retention and deletion</h2>
+      <p>Data is kept while the club uses the App. When a member is deleted in the App, copies may remain in the server and Google Sheets backups for a while to keep records consistent. For complete deletion, contact us below. If your club stops using the App, contact us and we will delete all of the club's data.</p>
+    </div>
+
+    <div class="card">
+      <h2>8. Security</h2>
+      <ul>
+        <li>All connections are encrypted (HTTPS).</li>
+        <li>Club passwords are hashed on the server; each club's data is kept separate.</li>
+        <li>The Operator's server and Google accounts use two-step verification.</li>
+        <li>The database is backed up regularly.</li>
+      </ul>
+      <p>If a data breach occurs, we will notify affected clubs promptly and report to authorities as required by law.</p>
+    </div>
+
+    <div class="card">
+      <h2>9. For club organizers</h2>
+      <ul>
+        <li>Tell your members about this policy before entering their information.</li>
+        <li>Get a parent's or guardian's consent before entering members under 18.</li>
+        <li>Enter names only as needed to recognize people in the club (nicknames are fine).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>10. Requests and contact</h2>
+      <p>If a member or club organizer asks to see, correct, stop using or delete their information, we will verify the request and respond as the law requires.</p>
+      <p>Operator: <span class="op-name"></span><br>Contact: <span class="op-email"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>11. Changes</h2>
+      <p>Changes to this policy will be posted on this page. Important changes will also be announced in the App.</p>
+    </div>
+
+    <div class="card" id="account-en">
+      <h2>12. BadminPass player account</h2>
+      <p>On the Account page (account.html), players create their own free account (the "Create player account" button on the app's start screen, or an invite QR code shown by the club owner).</p>
+      <ul>
+        <li><b>Sign-in</b>: with a Google account, or with email and password. Sign-in is handled by Google Firebase Authentication (Google LLC, USA). Firebase keeps your email, your Google display name and profile picture (if you sign in with Google), and your password (in a form that cannot be reversed).</li>
+        <li><b>What the App's server (Cloudflare) stores</b>: your Firebase account ID, sign-in method, the date you accepted this policy, the date you confirmed you are 16 or older, the creation date and the date of last use. It does not store your email or name (except for club owners and organizers, see below).</li>
+        <li><b>Club owners and organizers</b>: when you claim a club as its owner or accept an invite as an organizer, the server stores your sign-in email so the owner can see who has access. The owner sees organizers' emails and the list of devices in the club (device type, last use).</li>
+        <li><b>Joining a club</b>: the name you enter is sent to the club owner and organizers for approval. Once approved, your account is linked to your name in the club, and the Account page shows your match history, the Elo calculated by the club, and the names of your partners and opponents in those matches. You can leave a club at any time.</li>
+        <li><b>Age</b>: you must be 16 or older to create an account. Under 16, you can join as a guest through your club without an account.</li>
+        <li><b>Bot protection</b>: the App may use Cloudflare Turnstile when you create an account. Turnstile processes browser information to tell people from bots.</li>
+        <li><b>Deletion</b>: tap "Delete account" on the Account page to delete your account at any time, immediately, from both the App's server and Firebase. For your safety, you may be asked to sign in again just before deleting.</li>
+      </ul>
+      <p>See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy and security</a> for how Firebase handles data.</p>
+      <h2>13. Level cards, public results pages, self-recorded matches</h2>
+      <ul>
+        <li><b>Level card</b>: exists only if you turn it on from the Account page. It has a random link and QR code; anyone with the link can see the name you chose for the card, a level derived from Elo, your number of matches and wins, how many clubs you have played at, and your recent matches (date, win or loss, score). It never shows your email, club names, your name in a club or other people's names. You can make a new link (the old one stops working) or turn the card off at any time; deleting your account deletes the card.</li>
+        <li><b>Link previews and card image</b>: when you send a short link (app.badminpass.com/c/…, /s/…, /clb/…) through Zalo, Facebook or Messenger, that app reads a title and preview image containing only what the public page already shows (the card name, level, Elo, match count; or the club name, date, match count). The server stores nothing extra. "Save card image" draws the image on your own phone; it is never sent to the server.</li>
+        <li><b>Linking your account to a club player</b>: a club device makes a code for one player (one use, valid 7 days). When you tap "Yes, I am …", the server ties your account to that player; the club only sees that the player has an account (✓), never your email. The club device can unlink, and you can leave the club at any time.</li>
+        <li><b>Private messages and club notices</b>: messages you send a club (text, time, read status) can be read only by that club's owner and organizers, and are kept 180 days. Notices are posted by the owner or organizers and seen only by members with linked accounts; each club keeps its 30 latest. Deleting your account deletes all your messages.</li>
+        <li><b>Session results page</b>: exists only if a club organizer shares one. It has a random link and QR code; anyone with the link can see the club name, the date, player names as recorded in the App (or initials only if the club chose to hide names), wins and losses, Elo and the scores of that session's matches. The organizer can take the page down at any time. Each club keeps at most 60 pages; the oldest are deleted automatically.</li>
+        <li><b>For organizers</b>: before sharing, let members and guests know. If anyone does not want their name shown, choose to hide names.</li>
+        <li><b>Self-recorded matches</b>: on the Account page you can record matches played somewhere that does not use the App (within 7 days, at most 10 a day). The server stores the date, venue, your name, the names of your partner and opponents as you typed them, and the score. Anyone with the confirmation link or QR code (your opponent) can see that match and answer "right" or "not right" once, within 7 days, without an account. These matches are history only and never count toward Elo or the level. Your level card shows only the counts and, for confirmed matches, the date, venue, result and score; it never shows partner or opponent names. Records not confirmed within 30 days are deleted, and deleting your account deletes them all. When you enter other people's names, let them know.</li>
+        <li><b>Which clubs count toward the level</b>: to prevent cheating, the level and match counts on the card come only from qualifying clubs (with an owner, at least 8 players and matches on at least 3 days). Matches at other clubs appear only as a count on a separate line.</li>
+        <li><b>Elo history and highest Elo in 6 months</b>: each time a session ends, the server keeps one Elo value per player per club for that day, and deletes it after 400 days. If you turn on your level card, it shows your highest Elo in the last 6 months at qualifying clubs, so nobody can lose on purpose to drop a level.</li>
+        <li><b>Check-in suggestions when Elo drops fast</b>: only the club owner's device lists players whose Elo fell sharply in 14 days, with a suggested friendly message. This is worked out on that device and nothing is sent to the server; the "checked in" mark is also kept only on that device.</li>
+        <li><b>Guest QR code</b>: only when you scan a code opened by a club organizer and join with your account does the server create a "guest" player in that club. The club receives only the name you enter, your gender, level (or your self-rated estimate), Elo, 6-month peak Elo and reliability; never your email or your own clubs. The server keeps which account visited which club on which day for 400 days, so your level card can show your visit history (sessions, matches, wins); deleting your account deletes it. Like any guest, your guest record in the club is renamed "Guest" 14 days after your last visit.</li>
+        <li><b>Member self check-in</b>: when a member with a linked account scans the session code and taps "I am here", the server only changes that player's "present today" flag in the club. Nothing else is sent.</li>
+        <li><b>Court fees (VietQR)</b>: the receiving account the owner enters (bank, account number, holder name) is shown to members and guests who receive a fee so they can transfer. Each item stores the player's name as in the club, amount, transfer memo code, status (unpaid, reported, received, waived), how it was received, times, and a log of who changed what and when. Members only see their own items on the Account page; guests use a private link (anyone with the link sees the name, club, date, amount and receiving account of that one item). The app never connects to or reads any bank account. Settled sessions are deleted after 180 days, sessions with unpaid items after 365 days. The "Open banking app" buttons open the external service dl.vietqr.io only when you tap them.</li>
+        <li><b>Data link for Google Sheets / Excel</b>: only when the club owner turns it on. Anyone with the link can download the player list (club name, gender, level, Elo, matches and wins in 90 days, last played), 90 days of matches and Elo, and 180 days of court fees (name, amount, status). No email, account IDs or bank account numbers; guests appear only as "Guest". The owner can change the link (the old one stops working at once) or turn it off at any time. "Save a copy to Notes" only builds text on your phone; where it goes is your choice.</li>
+        <li><b>Monthly league</b>: computed from stored matches; a table (club name, matches, wins, points) is stored only when the owner closes a month. Members with a linked account can see their own club's table.</li>
+        <li><b>Club tournament invitations</b>: when an organizer invites members, the server stores the invited account, the answer (join / decline) and the time. The organizer sees only the club name and the answer, never the email. Deleting your account deletes your invitations.</li>
+        <li><b>In-page QR scanning, add to home screen</b>: camera images are processed on your phone only and never sent. On iPhone and devices without a built-in reader, the page loads the jsQR library from cdnjs.cloudflare.com. The "Later" choice is stored only on your device.</li>
+        <li><b>Push notifications</b>: only if you turn them on on your device. The server stores the notification address your browser issues (through Google, Apple or Mozilla's push service), its encryption keys, your language and the kinds of notification you chose. Content is encrypted, so the push service cannot read it. Turning them off on the device deletes this; deleting your account does too.</li>
+        <li><b>Profile photo</b>: only if you add one. It is shrunk to 192×192 on your phone (location and camera data removed) and stored on Cloudflare. It appears on your level card, club player lists and rankings where your name already appears; anyone with the image link can see it. Club owners and organizers can hide it within their club. You can delete it at any time; deleting your account deletes it.</li>
+        <li><b>Automatic transfer confirmation (SePay)</b>: only if the club owner turns it on and connects SePay (sepay.vn) to the club's receiving account. For money coming into that account, SePay sends the server the amount, transfer memo, time and transaction ID; the server uses them only to match court fees, keeps them at most 180 days and masks account numbers found in the memo.</li>
+        <li><b>Money ledger and yearly report</b>: after each finished session the club's app sends the server that session's court cost, shuttle count and cost, water cost, each person's amount and whether it was collected. It is used for the club's yearly report (visible only on the club's devices) and so that players with a linked account can see their own amounts. It never appears on public pages.</li>
+        <li><b>Find a club</b>: only clubs whose owner turns it on are listed. The listing shows what the owner enters (area, venue, schedule, levels, guest fee, contact, description, venue location rounded to about 100 m) and automatic figures (members, sessions in 30 days, last session). No member names and no club login are shown. The owner can hide it at any time.</li>
+        <li><b>Extra matches</b>: we keep the accounts of the creator and players, display names, score, confirmations and approval; players in the match and the club owner can see them. Only owner-approved matches enter club history. Deleting your account removes you from them.</li>
+        <li><b>Importing exchange results</b>: when the visiting club's owner imports results, those matches, the names of the people you played with (as guests "Name (host club)") and their fixed Elo are copied into the visiting club.</li>
+        <li><b>BadminPass rating</b>: computed by the server from witnessed matches and stored per account (or per club player ID if there is no account): rating, certainty and related clubs. Deleting your account deletes its rating. Once you have linked your account to your name at a club and have 10+ rated matches, that club's organizer devices receive your rating and its certainty to use as your <b>club Elo starting point</b> (only while you have few matches at that club); the club keeps this number in its club data.</li>
+        <li><b>Tournaments</b>: when you register, your display name, entry rating, certainty and club name appear on the tournament's public page. Organizers must give a reason when editing ratings or approving entries, and this is logged. If an organizer deletes their account, their tournaments are deleted.</li>
+        <li><b>Self-rated level</b>: stored only if you choose one on the Account page; your card shows it as "self-rated".</li>
+        <li>These pages ask search engines not to index them (noindex) and do not pass their address on when you follow a link (no-referrer). People who receive a link can still forward it.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+ * Sửa 2 dòng này trước khi đăng trang (thông tin người vận hành).
+ * 運営者情報: 公開前にこの2行を設定してください。
+ * ===================================================================== */
+var OPERATOR_NAME  = 'Phạm Anh Tuấn';   // ví dụ: 'Nguyễn Văn A' / '山田 太郎'
+var OPERATOR_EMAIL = 'touanfamu@gmail.com';   // ví dụ: 'clb.caulong@example.com'
+
+(function(){
+  var PH = { ja: '【未設定】', vi: '[chưa điền]', en: '[not set]' };
+  function fill(){
+    var lg = document.documentElement.getAttribute('data-lang');
+    document.querySelectorAll('.op-name').forEach(function(el){
+      if(OPERATOR_NAME){ el.textContent = OPERATOR_NAME; el.className = 'op-name'; }
+      else { el.textContent = PH[lg]; el.className = 'op-name ph'; }
+    });
+    document.querySelectorAll('.op-email').forEach(function(el){
+      el.innerHTML = '';
+      if(OPERATOR_EMAIL){
+        var a = document.createElement('a'); a.href = 'mailto:' + OPERATOR_EMAIL; a.textContent = OPERATOR_EMAIL; el.appendChild(a); el.className = 'op-email';
+      } else { el.textContent = PH[lg]; el.className = 'op-email ph'; }
+    });
+  }
+  function pick(){
+    var q = (location.search.match(/[?&]lang=(ja|vi|en)/) || [])[1];
+    if(q) return q;
+    try{ var s = localStorage.getItem('cl_ui_lang'); if(s === 'ja' || s === 'vi' || s === 'en') return s; }catch(e){}
+    var n = (navigator.language || 'ja').toLowerCase();
+    return n.indexOf('vi') === 0 ? 'vi' : (n.indexOf('en') === 0 ? 'en' : (n.indexOf('ja') === 0 ? 'ja' : 'en'));
+  }
+  function set(lg, remember){
+    document.documentElement.setAttribute('data-lang', lg);
+    document.documentElement.lang = lg;
+    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === lg ? 'true' : 'false'); });
+    if(remember){ try{ localStorage.setItem('cl_ui_lang', lg); }catch(e){} }
+    fill();
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){
+    b.addEventListener('click', function(){ set(b.getAttribute('data-set'), true); });
+  });
+  set(pick(), false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# Trang riêng tư theo link (mã trong đường dẫn): không cần lập chỉ mục
+Disallow: /pay
+Disallow: /checkin
+Disallow: /confirm
+Disallow: /c/
+Disallow: /s/
+
+Sitemap: https://app.badminpass.com/sitemap.xml

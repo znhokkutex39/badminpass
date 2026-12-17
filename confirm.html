@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Xác nhận trận</title>
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--bd:#d9e5dd;--dg:#c0392b;--dg-bg:#fdecea;--ok:#118a4a;--ok-bg:#e1f5e8;--warn:#92400e;--warn-bg:#fef3c7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--ok:#4ade80;--ok-bg:#1d3a29;--warn:#fbbf24;--warn-bg:#38280b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(28px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:480px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}
+.brand{font-weight:800;color:var(--pri);text-decoration:none;font-size:17px}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:12px 0}
+.kicker{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0}
+h1{font-size:26px;margin:2px 0 10px;overflow-wrap:anywhere}
+.level{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier{font-size:30px;font-weight:800;color:var(--pri)}
+.elo{font-size:16px;font-weight:700}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-top:8px}
+.chip.high{background:var(--ok-bg);color:var(--ok)}
+.chip.medium{background:var(--warn-bg);color:var(--warn)}
+.chip.low{background:var(--dg-bg);color:var(--dg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{color:var(--mut);font-size:13px}
+h2{font-size:16px;margin:0 0 8px}
+ul.recent{list-style:none;margin:0;padding:0}
+ul.recent li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:15px}
+ul.recent li:first-child{border-top:0}
+.w{color:var(--ok);font-weight:700}
+.l{color:var(--dg);font-weight:700}
+.mut{color:var(--mut);font-size:14px}
+p{margin:6px 0}
+a{color:var(--pri)}
+.msg{border-radius:12px;padding:14px;background:var(--dg-bg);color:var(--dg)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cta a{flex:1 1 180px;text-align:center;font-weight:700;text-decoration:none;border:1px solid var(--pri);border-radius:10px;padding:11px 12px;min-height:46px}
+.cta a.main{background:var(--pri);color:#fff}
+.match{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+.team{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.team.win{color:var(--ok)}
+.score{font-size:28px;font-weight:800;margin:4px 0}
+.vs{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;margin:4px 0}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btns button{font:inherit;font-size:17px;font-weight:700;border-radius:12px;min-height:52px;padding:10px 14px;cursor:pointer;border:1px solid var(--pri)}
+.btns .yes{background:var(--pri);color:#fff}
+.btns .no{background:var(--card);color:var(--dg);border-color:var(--dg)}
+.btns button:disabled{opacity:.6}
+.okbox{border-radius:12px;padding:14px;background:var(--ok-bg);color:var(--ok);font-weight:700}
+.warnbox{border-radius:12px;padding:14px;background:var(--warn-bg);color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">🏸 BadminPass</a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div id="main"><div class="card"><p class="mut">…</p></div></div>
+</div>
+<script>
+'use strict';
+const API_BASE = 'https://api.badminpass.com';
+const T = {
+  vi: {
+    title: 'Xác nhận trận', kicker: 'Xác nhận kết quả trận', loading: 'Đang tải trận…',
+    ask: 'Bạn có chơi trận này và kết quả có đúng không?', yes: '✅ Đúng, xác nhận', no: '❌ Không đúng', noAgain: 'Bấm lần nữa để báo trận này sai',
+    win: 'thắng', vs: 'gặp', at: 'tại {p}',
+    why: '{me} tự ghi trận này vì nơi đánh không dùng app. Bạn xác nhận giúp thì lịch sử thi đấu của {me} đáng tin hơn. Không cần tài khoản; mỗi trận chỉ trả lời được một lần.',
+    mine: 'Đây là trận bạn vừa ghi trên máy này. Hãy đưa mã QR hoặc gửi link cho đối thủ để họ xác nhận.',
+    doneYes: 'Cảm ơn bạn! Trận đã được xác nhận.', doneNo: 'Đã ghi nhận: bạn báo trận này không đúng. Trận sẽ không được tính.',
+    wasYes: 'Trận này đã được xác nhận.', wasNo: 'Trận này đã bị báo là không đúng.', expired: 'Đã quá 7 ngày, trận này không xác nhận được nữa.',
+    notFound: 'Không tìm thấy trận này. Có thể người ghi đã xoá trận.', netErr: 'Không tải được. Kiểm tra mạng rồi thử lại.',
+    ctaMe: 'Muốn có lịch sử thi đấu và thẻ trình độ như vậy? Tạo tài khoản BadminPass', ctaApp: 'Dùng BadminPass cho CLB'
+  },
+  en: {
+    title: 'Confirm a match', kicker: 'Confirm a match result', loading: 'Loading match…',
+    ask: 'Did you play this match, and is the result right?', yes: '✅ Yes, confirm', no: '❌ Not right', noAgain: 'Tap again to report this match as wrong',
+    win: 'won', vs: 'vs', at: 'at {p}',
+    why: '{me} recorded this match because the venue does not use the app. Your confirmation makes {me}\'s match history more trustworthy. No account needed; each match can be answered once.',
+    mine: 'You recorded this match on this device. Show the QR code or send the link to your opponent so they can confirm it.',
+    doneYes: 'Thank you! The match is confirmed.', doneNo: 'Noted: you reported this match as wrong. It will not count.',
+    wasYes: 'This match has already been confirmed.', wasNo: 'This match has been reported as wrong.', expired: 'More than 7 days have passed; this match can no longer be confirmed.',
+    notFound: 'Match not found. The player may have deleted it.', netErr: 'Could not load. Check your connection and try again.',
+    ctaMe: 'Want a match history and level card like this? Create a BadminPass account', ctaApp: 'Use BadminPass for your club'
+  },
+  ja: {
+    title: '試合の確認', kicker: '試合結果の確認', loading: '読み込み中…',
+    ask: 'この試合に出ましたか？ 結果は正しいですか？', yes: '✅ 正しい、確認する', no: '❌ 正しくない', noAgain: 'もう一度押すと「正しくない」と報告します',
+    win: '勝ち', vs: '対', at: '場所: {p}',
+    why: '会場でアプリを使っていないため、{me}さんがこの試合を記録しました。確認すると、{me}さんの試合履歴の信頼度が上がります。アカウントは不要です。1試合につき1回だけ回答できます。',
+    mine: 'この端末で記録した試合です。対戦相手にQRコードを見せるか、リンクを送って確認してもらってください。',
+    doneYes: 'ありがとうございます。試合が確認されました。', doneNo: '「正しくない」として記録しました。この試合は数えられません。',
+    wasYes: 'この試合はすでに確認されています。', wasNo: 'この試合は「正しくない」と報告されています。', expired: '7日を過ぎたため、この試合は確認できません。',
+    notFound: '試合が見つかりません。記録した人が削除した可能性があります。', netErr: '読み込めませんでした。通信状況を確認して再度お試しください。',
+    ctaMe: 'こんな試合履歴とレベルカードを作りませんか？ BadminPass アカウントを作る', ctaApp: 'サークルで BadminPass を使う'
+  }
+};
+const LOCALE = { vi: 'vi-VN', en: 'en-GB', ja: 'ja-JP' };
+let lang = (new URLSearchParams(location.search).get('lang') || (navigator.language || 'vi').slice(0, 2));
+if (!T[lang]) lang = 'vi';
+let state = { status: 'loading', match: null, busy: false, noAsk: false, answered: '' };
+const code = (location.hash.replace(/^#/, '') || new URLSearchParams(location.search).get('t') || '').trim();
+window.__confirm = state;
+
+function t(k, v) { let s = T[lang][k]; if (v) Object.keys(v).forEach(x => { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmtDate(d) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
+  if (!m) return String(d || '');
+  try { return new Intl.DateTimeFormat(LOCALE[lang], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+m[1], m[2] - 1, +m[3]))); } catch (e) { return String(d); }
+}
+function isMine() {
+  try { return (JSON.parse(localStorage.getItem('bp_self_codes') || '[]') || []).includes(code); } catch (e) { return false; }
+}
+function renderLangs() {
+  document.getElementById('langs').innerHTML = ['vi', 'en', 'ja'].map(l =>
+    '<button type="button" data-l="' + l + '" aria-pressed="' + (l === lang) + '">' + { vi: 'VI', en: 'EN', ja: '日本語' }[l] + '</button>').join('');
+  document.querySelectorAll('#langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
+}
+function cta() {
+  return '<div class="cta"><a class="main" href="account.html?lang=' + lang + '">' + esc(t('ctaMe')) + '</a><a href="./?lang=' + lang + '">' + esc(t('ctaApp')) + '</a></div>';
+}
+function matchHtml(m) {
+  const mine = [m.me, m.partner].filter(Boolean).map(esc).join(' &amp; ');
+  const opp = [m.opp1, m.opp2].filter(Boolean).map(esc).join(' &amp; ');
+  return '<div class="match"><p class="mut" style="margin:0 0 6px">' + esc(fmtDate(m.date)) + (m.place ? ' · ' + esc(t('at', { p: m.place })) : '') + '</p>' +
+    '<div class="team' + (m.won ? ' win' : '') + '">' + mine + (m.won ? ' <small>(' + esc(t('win')) + ')</small>' : '') + '</div>' +
+    '<div class="score">' + m.ptsFor + '–' + m.ptsAgainst + '</div>' +
+    '<div class="vs">' + esc(t('vs')) + '</div>' +
+    '<div class="team' + (!m.won ? ' win' : '') + '">' + opp + (!m.won ? ' <small>(' + esc(t('win')) + ')</small>' : '') + '</div></div>';
+}
+function render() {
+  document.documentElement.lang = lang;
+  document.title = 'BadminPass · ' + t('title');
+  renderLangs();
+  const main = document.getElementById('main');
+  if (state.status === 'loading') { main.innerHTML = '<div class="card"><p class="mut">' + esc(t('loading')) + '</p></div>'; return; }
+  if (state.status !== 'ok') { main.innerHTML = '<div class="card"><div class="msg" role="alert">' + esc(t(state.status === 'notfound' ? 'notFound' : 'netErr')) + '</div>' + cta() + '</div>'; return; }
+  const m = state.match;
+  let h = '<div class="card"><p class="kicker">' + esc(t('kicker')) + '</p>' + matchHtml(m);
+  if (state.answered) h += '<div class="okbox" role="status" id="result">' + esc(t(state.answered === 'confirmed' ? 'doneYes' : 'doneNo')) + '</div>';
+  else if (m.status === 'confirmed') h += '<div class="okbox" id="result">' + esc(t('wasYes')) + '</div>';
+  else if (m.status === 'disputed') h += '<div class="warnbox" id="result">' + esc(t('wasNo')) + '</div>';
+  else if (m.expired) h += '<div class="warnbox" id="result">' + esc(t('expired')) + '</div>';
+  else if (isMine()) h += '<div class="warnbox" id="mine">' + esc(t('mine')) + '</div>';
+  else {
+    h += '<p style="font-weight:700;margin-top:12px">' + esc(t('ask')) + '</p>' +
+      '<div class="btns"><button type="button" class="yes" id="btn-yes"' + (state.busy ? ' disabled' : '') + '>' + esc(t('yes')) + '</button>' +
+      '<button type="button" class="no" id="btn-no"' + (state.busy ? ' disabled' : '') + '>' + esc(state.noAsk ? t('noAgain') : t('no')) + '</button></div>' +
+      '<p class="mut" style="margin-top:12px">' + esc(t('why', { me: m.me })) + '</p>';
+  }
+  h += '</div><div class="card">' + cta() + '</div>';
+  main.innerHTML = h;
+  const yes = document.getElementById('btn-yes'), no = document.getElementById('btn-no');
+  if (yes) yes.onclick = () => answer('confirm');
+  if (no) no.onclick = () => { if (!state.noAsk) { state.noAsk = true; render(); return; } answer('dispute'); };
+}
+async function post(body) {
+  const res = await fetch(API_BASE + '/api/public/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ token: code }, body)) });
+  const j = await res.json().catch(() => ({}));
+  return { res, j };
+}
+async function answer(action) {
+  state.busy = true; render();
+  try {
+    const { res, j } = await post({ action });
+    if (j && j.match) state.match = j.match;
+    if (res.ok && j.ok) state.answered = j.match.status;
+    else if (res.status === 404) state.status = 'notfound';
+    else if (!j || !j.match) state.status = 'error';
+  } catch (e) { state.status = 'error'; }
+  state.busy = false; state.noAsk = false;
+  render();
+}
+async function load() {
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(code)) { state.status = 'notfound'; render(); return; }
+  try {
+    const { res, j } = await post({ action: 'get' });
+    if (res.ok && j.ok && j.match) { state.status = 'ok'; state.match = j.match; }
+    else state.status = res.status === 404 ? 'notfound' : 'error';
+  } catch (e) { state.status = 'error'; }
+  render();
+}
+render();
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<!-- BẢN NHÁP — cần chủ app (và nếu được, luật sư) đọc lại trước khi đăng -->
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index">
+<meta name="theme-color" content="#118a4a">
+<title>BadminPass · Điều khoản sử dụng</title>
+<meta name="description" content="Điều khoản sử dụng BadminPass cho CLB cầu lông và VĐV: tài khoản, tiền sân & VietQR, xếp hạng Elo, giải đấu và liên hệ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="BadminPass · Điều khoản sử dụng">
+<meta property="og:description" content="Điều khoản sử dụng BadminPass cho CLB cầu lông và VĐV: tài khoản, tiền sân & VietQR, xếp hạng Elo, giải đấu.">
+<meta property="og:image" content="https://app.badminpass.com/og/app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f3f7f4;
+  --card:#fff;
+  --tx:#14231a;
+  --mut:#5d7066;
+  --pri:#118a4a;
+  --pri2:#0b6b38;
+  --bd:#d9e5dd;
+  --win:#e1f5e8;
+  --ok-bg:#e1f5e8;
+  --dg:#c0392b;
+  --warn:#d97706;
+  --warn-bg:#fef3c7;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a14;
+    --card:#182620;
+    --tx:#e8f2ec;
+    --mut:#92a89b;
+    --pri:#2fb26a;
+    --pri2:#23925a;
+    --bd:#2a3d33;
+    --win:#1d3a29;
+    --ok-bg:#1d3a29;
+    --dg:#ef6b5c;
+    --warn:#f59e0b;
+    --warn-bg:#38280b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a14;
+  --card:#182620;
+  --tx:#e8f2ec;
+  --mut:#92a89b;
+  --pri:#2fb26a;
+  --pri2:#23925a;
+  --bd:#2a3d33;
+  --win:#1d3a29;
+  --ok-bg:#1d3a29;
+  --dg:#ef6b5c;
+  --warn:#f59e0b;
+  --warn-bg:#38280b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--tx);
+  font:15.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;
+  padding:env(safe-area-inset-top,0px) 16px calc(36px + env(safe-area-inset-bottom,0px));
+}
+.wrap{max-width:720px;margin:0 auto}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 0 6px;
+  flex-wrap:wrap;
+}
+.back{
+  color:var(--pri);
+  font-weight:700;
+  text-decoration:none;
+  font-size:15px;
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  padding:6px 0;
+}
+.back:hover{text-decoration:underline}
+.langs{display:flex;gap:6px;flex-shrink:0}
+.langs button{
+  font:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  min-height:40px;
+  padding:6px 11px;
+  border-radius:10px;
+  border:1px solid var(--bd);
+  background:var(--card);
+  color:var(--tx);
+  cursor:pointer;
+}
+.langs button[aria-pressed="true"]{
+  background:var(--pri);
+  border-color:var(--pri);
+  color:#fff;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:14px;
+  padding:16px 18px;
+  margin:12px 0;
+}
+.card.hero{
+  background:var(--win);
+  border-color:var(--pri);
+}
+.card.important{
+  border-left:4px solid var(--warn);
+}
+h1{font-size:22px;line-height:1.35;margin:0 0 6px;font-weight:800}
+h2{font-size:17px;line-height:1.35;margin:0 0 8px;color:var(--pri);font-weight:800}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:1.3em}
+li{margin:5px 0}
+a{color:var(--pri)}
+.mut{color:var(--mut);font-size:14px}
+.eff-date{
+  display:inline-block;
+  margin-top:4px;
+  padding:4px 10px;
+  border-radius:10px;
+  background:var(--card);
+  border:1px solid var(--bd);
+  font-size:14px;
+  font-weight:700;
+}
+.toc{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:4px 14px;
+  list-style:none;
+  padding:0;
+  margin:6px 0 0;
+  font-size:14.5px;
+}
+@media (min-width:540px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{
+  display:block;
+  padding:4px 0;
+  text-decoration:none;
+  color:var(--tx);
+  font-weight:600;
+}
+.toc a:hover{color:var(--pri);text-decoration:underline}
+.note-box{
+  background:var(--warn-bg);
+  border:1px solid var(--warn);
+  border-radius:10px;
+  padding:10px 12px;
+  margin:8px 0;
+  font-size:14.5px;
+}
+.unfilled{
+  color:var(--warn);
+  font-weight:700;
+}
+.contact-dl{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:6px 12px;
+  margin:8px 0 0;
+  font-size:15px;
+}
+.contact-dl dt{color:var(--mut);font-weight:600}
+.contact-dl dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible{
+  outline:3px solid var(--pri);
+  outline-offset:2px;
+}
+/* Ẩn/hiện 3 khối ngôn ngữ giống trang Chính sách quyền riêng tư */
+[data-l]{display:none}
+html[data-lang="vi"] [data-l="vi"],
+html[data-lang="en"] [data-l="en"],
+html[data-lang="ja"] [data-l="ja"]{display:block}
+html[data-lang="vi"] span[data-l="vi"],
+html[data-lang="en"] span[data-l="en"],
+html[data-lang="ja"] span[data-l="ja"]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="./">
+      <span data-l="vi">← Về ứng dụng</span>
+      <span data-l="en">← Back to app</span>
+      <span data-l="ja">← アプリに戻る</span>
+    </a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="vi" aria-label="Tiếng Việt">VI</button>
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="ja" aria-label="日本語">日本語</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================== TIẾNG VIỆT ============================== -->
+    <div data-l="vi">
+      <div class="card hero">
+        <h1>🏸 Điều khoản sử dụng BadminPass</h1>
+        <p>Vui lòng đọc ngắn gọn các nguyên tắc dưới đây trước khi sử dụng ứng dụng cho CLB hoặc tài khoản VĐV của bạn.</p>
+        <div class="eff-date">Ngày hiệu lực: <span data-eff-date></span></div>
+      </div>
+
+      <div class="card">
+        <h2>Mục lục</h2>
+        <ul class="toc">
+          <li><a href="#vi-1">1. BadminPass là gì</a></li>
+          <li><a href="#vi-2">2. Tài khoản</a></li>
+          <li><a href="#vi-3">3. Trách nhiệm của CLB</a></li>
+          <li><a href="#vi-4">4. Tiền sân và chuyển khoản</a></li>
+          <li><a href="#vi-5">5. Xếp hạng Elo, Điểm BadminPass, trình độ</a></li>
+          <li><a href="#vi-6">6. Giải đấu</a></li>
+          <li><a href="#vi-7">7. Nội dung người dùng</a></li>
+          <li><a href="#vi-8">8. Các hành vi bị cấm</a></li>
+          <li><a href="#vi-9">9. Dịch vụ "như hiện có"</a></li>
+          <li><a href="#vi-10">10. Giới hạn trách nhiệm</a></li>
+          <li><a href="#vi-11">11. Thay đổi điều khoản</a></li>
+          <li><a href="#vi-12">12. Luật áp dụng &amp; Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="vi-1">
+        <h2>1. BadminPass là gì</h2>
+        <p>BadminPass là bộ công cụ hỗ trợ câu lạc bộ cầu lông phong trào và người chơi: điểm danh buổi đánh, bốc thăm xếp cặp, tính tiền sân, xếp hạng Elo, tổ chức giải đấu và tài khoản VĐV.</p>
+        <p>Ở thời điểm hiện tại, BadminPass được cung cấp miễn phí. Nếu sau này có tính năng thu phí riêng, chúng tôi sẽ thông báo rõ trước khi áp dụng.</p>
+      </div>
+
+      <div class="card" id="vi-2">
+        <h2>2. Tài khoản</h2>
+        <ul>
+          <li>Người tạo tài khoản BadminPass phải từ <strong>16 tuổi trở lên</strong>. Người dưới 16 tuổi vẫn có thể tham gia buổi đánh cùng CLB mà không cần tạo tài khoản.</li>
+          <li>Bạn tự giữ bí mật mật khẩu CLB và thông tin đăng nhập tài khoản của mình.</li>
+          <li>Mỗi người dùng một tài khoản; không tạo nhiều tài khoản để thao túng điểm số hoặc bảng xếp hạng.</li>
+          <li>Không mạo danh người chơi khác, chủ CLB hay ban tổ chức giải.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="vi-3">
+        <h2>3. Trách nhiệm của CLB (chủ CLB, người điều hành)</h2>
+        <ul>
+          <li>Danh sách thành viên, kết quả trận và các ghi chép mà CLB nhập vào là dữ liệu của CLB; CLB chịu trách nhiệm về tính chính xác của dữ liệu đó.</li>
+          <li>CLB cần thông báo cho thành viên và khách vãng lai biết trước khi nhập tên hoặc bật chia sẻ công khai (như bảng xếp hạng, link dữ liệu CSV, kết quả buổi đánh hay hồ sơ CLB).</li>
+          <li>CLB tự quyết định quy định nội bộ về cách tính tiền, xếp cặp, miễn phí hay xử lý khách vãng lai.</li>
+        </ul>
+      </div>
+
+      <div class="card important" id="vi-4">
+        <h2>4. Tiền sân và chuyển khoản</h2>
+        <div class="note-box">
+          <strong>BadminPass KHÔNG giữ tiền, không là trung gian thanh toán, và không nhận hay chuyển tiền hộ bất kỳ ai.</strong>
+        </div>
+        <ul>
+          <li>Mã VietQR hiển thị trong ứng dụng chỉ là cách điền sẵn số tài khoản, số tiền và nội dung chuyển khoản theo thông tin do chủ CLB nhập. Tiền đi thẳng từ tài khoản ngân hàng của người trả sang tài khoản ngân hàng của CLB qua hệ thống ngân hàng.</li>
+          <li>Chủ CLB chịu trách nhiệm nhập đúng số tài khoản, ngân hàng và tên chủ tài khoản nhận tiền, đồng thời <strong>tự đối chiếu với sao kê ngân hàng</strong> trước khi bấm "Đã nhận".</li>
+          <li>Nút "Tôi đã chuyển" của VĐV hoặc khách chỉ là lời báo cho CLB biết để kiểm tra, không phải xác nhận giao dịch từ ngân hàng.</li>
+          <li>Mọi tranh chấp về số tiền, hoàn tiền, chuyển nhầm tài khoản hay sai nội dung là việc giữa CLB và người trả. Khi được yêu cầu hợp lệ, BadminPass hỗ trợ cung cấp nhật ký thay đổi khoản tiền lưu trong ứng dụng để hai bên đối chiếu.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="vi-5">
+        <h2>5. Xếp hạng Elo, Điểm BadminPass, trình độ</h2>
+        <p>Các con số Elo, Điểm BadminPass và mức trình độ (Yếu / Trung bình / Khá / Giỏi) chỉ là ước tính thống kê từ kết quả các trận đã ghi trong ứng dụng.</p>
+        <p>Những chỉ số này có thể chênh lệch so với thực tế (ví dụ khi ít trận hoặc đổi bạn đánh) và không phải chứng nhận hay phân hạng chính thức của liên đoàn thể thao.</p>
+      </div>
+
+      <div class="card" id="vi-6">
+        <h2>6. Giải đấu</h2>
+        <p>Ban tổ chức giải đấu hoàn toàn chịu trách nhiệm về điều lệ, việc duyệt trình độ VĐV, lịch thi đấu, kết quả, lệ phí, giải thưởng và xử lý khiếu nại tại giải.</p>
+        <p>BadminPass chỉ cung cấp công cụ đăng ký, bốc thăm, tính bảng và hiển thị kết quả cho ban tổ chức.</p>
+      </div>
+
+      <div class="card" id="vi-7">
+        <h2>7. Nội dung người dùng</h2>
+        <p>Khi nhập tên hiển thị, tên CLB, ghi chú, tin nhắn hoặc thông báo CLB, bạn không được đăng nội dung vi phạm pháp luật, xúc phạm người khác, lừa đảo hoặc quảng cáo rác.</p>
+        <p>Nếu phát hiện nội dung vi phạm hoặc có báo cáo hợp lý, người vận hành có thể ẩn, xoá nội dung và tạm khoá hoặc khoá tài khoản vi phạm.</p>
+      </div>
+
+      <div class="card" id="vi-8">
+        <h2>8. Các hành vi bị cấm</h2>
+        <ul>
+          <li>Thử dò mật khẩu CLB, truy cập trái phép tài khoản hoặc dữ liệu của CLB khác.</li>
+          <li>Tạo hàng loạt tài khoản ảo, CLB rác hoặc gửi yêu cầu tự động gây quá tải máy chủ.</li>
+          <li>Sao chép, bán lại hoặc khai thác trái phép mã nguồn, giao diện và hạ tầng dịch vụ.</li>
+          <li>Dùng link công khai hoặc link dữ liệu CSV để thu thập, mua bán thông tin cá nhân của người khác.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="vi-9">
+        <h2>9. Dịch vụ "như hiện có"</h2>
+        <p>BadminPass được cung cấp theo nguyên tắc "như hiện có" và luôn được cải thiện dần. Đôi lúc dịch vụ có thể gián đoạn để bảo trì, gặp lỗi kỹ thuật hoặc thay đổi một số tính năng.</p>
+        <p>Chủ CLB nên định kỳ lưu dự phòng dữ liệu của mình bằng nút <strong>Sao lưu</strong> trong ứng dụng (tải tệp .json hoặc lưu bản tóm tắt vào Ghi chú).</p>
+      </div>
+
+      <div class="card" id="vi-10">
+        <h2>10. Giới hạn trách nhiệm</h2>
+        <p>Trong phạm vi pháp luật Việt Nam cho phép, người vận hành BadminPass không chịu trách nhiệm đối với các thiệt hại gián tiếp phát sinh từ việc gián đoạn kết nối, sai sót do người dùng tự nhập liệu, hoặc tranh chấp tiền bạc và kết quả thi đấu giữa các thành viên và CLB.</p>
+        <p>Điều khoản này không loại trừ bất kỳ trách nhiệm nào mà pháp luật Việt Nam quy định không được miễn trừ.</p>
+      </div>
+
+      <div class="card" id="vi-11">
+        <h2>11. Thay đổi điều khoản</h2>
+        <p>Khi cần cập nhật điều khoản cho phù hợp với tính năng mới hoặc quy định pháp luật, chúng tôi sẽ đăng bản mới ngay trên trang này cùng ngày hiệu lực ở đầu trang. Việc tiếp tục sử dụng ứng dụng sau ngày hiệu lực thể hiện bạn đồng ý với bản cập nhật.</p>
+      </div>
+
+      <div class="card" id="vi-12">
+        <h2>12. Luật áp dụng &amp; Liên hệ</h2>
+        <p>Điều khoản này được điều chỉnh và giải thích theo <strong>pháp luật Việt Nam</strong>. Xem thêm <a href="/privacy.html?lang=vi">Chính sách quyền riêng tư</a> để biết cách dữ liệu được xử lý.</p>
+        <dl class="contact-dl">
+          <dt>Người vận hành:</dt>
+          <dd data-op-name></dd>
+          <dt>Email liên hệ:</dt>
+          <dd data-op-email></dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ============================== ENGLISH ============================== -->
+    <div data-l="en">
+      <div class="card hero">
+        <h1>🏸 BadminPass Terms of Use</h1>
+        <p>Please read these simple rules before using BadminPass for your badminton club or player account.</p>
+        <div class="eff-date">Effective date: <span data-eff-date></span></div>
+      </div>
+
+      <div class="card">
+        <h2>Contents</h2>
+        <ul class="toc">
+          <li><a href="#en-1">1. What BadminPass is</a></li>
+          <li><a href="#en-2">2. Accounts</a></li>
+          <li><a href="#en-3">3. Club responsibilities</a></li>
+          <li><a href="#en-4">4. Court fees &amp; bank transfers</a></li>
+          <li><a href="#en-5">5. Elo, BadminPass rating &amp; levels</a></li>
+          <li><a href="#en-6">6. Tournaments</a></li>
+          <li><a href="#en-7">7. User content</a></li>
+          <li><a href="#en-8">8. Prohibited conduct</a></li>
+          <li><a href="#en-9">9. Service provided "as is"</a></li>
+          <li><a href="#en-10">10. Limitation of liability</a></li>
+          <li><a href="#en-11">11. Changes to these terms</a></li>
+          <li><a href="#en-12">12. Governing law &amp; Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="en-1">
+        <h2>1. What BadminPass is</h2>
+        <p>BadminPass is a toolkit for recreational badminton clubs and players: attendance tracking, court matchmaking, fee splitting, Elo ratings, tournaments, and player accounts.</p>
+        <p>BadminPass is currently free to use. If any paid features are introduced in the future, we will give clear notice beforehand.</p>
+      </div>
+
+      <div class="card" id="en-2">
+        <h2>2. Accounts</h2>
+        <ul>
+          <li>You must be at least <strong>16 years old</strong> to create a BadminPass account. Players under 16 can still join club sessions without creating an account.</li>
+          <li>Keep your club password and account login credentials private.</li>
+          <li>One account per person; do not create duplicate accounts to manipulate ratings or rankings.</li>
+          <li>Do not impersonate another player, club owner, or tournament organizer.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="en-3">
+        <h2>3. Club responsibilities (owners &amp; operators)</h2>
+        <ul>
+          <li>Member lists, match results, and session records entered by a club belong to that club; the club is responsible for their accuracy.</li>
+          <li>Clubs must inform members and walk-in guests before entering their names or turning on public sharing (such as public standings, live CSV links, session summaries, or club directory profiles).</li>
+          <li>Each club decides its own internal rules for fee splitting, pairing, waivers, and guests.</li>
+        </ul>
+      </div>
+
+      <div class="card important" id="en-4">
+        <h2>4. Court fees &amp; bank transfers</h2>
+        <div class="note-box">
+          <strong>BadminPass does NOT hold money, is NOT a payment intermediary, and never collects or transfers funds on anyone's behalf.</strong>
+        </div>
+        <ul>
+          <li>VietQR codes shown in the app simply pre-fill the bank account number, amount, and transfer memo using details entered by the club owner. Money moves directly from the payer's bank account to the club's bank account through the banking network.</li>
+          <li>The club owner is responsible for entering accurate bank details and <strong>checking their own bank statement</strong> before marking an item as "Paid".</li>
+          <li>The player's "I have transferred" button is only a notification to the club, not a bank confirmation.</li>
+          <li>Any dispute over amounts, refunds, or wrong transfers is between the club and the payer. Upon reasonable request, BadminPass can provide the in-app change log to help both sides verify what was recorded.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="en-5">
+        <h2>5. Elo, BadminPass rating &amp; levels</h2>
+        <p>Elo ratings, BadminPass ratings, and skill tiers (Beginner / Average / Good / Pro) are statistical estimates based on recorded matches.</p>
+        <p>They may not always reflect actual strength and are not official certifications or federation rankings.</p>
+      </div>
+
+      <div class="card" id="en-6">
+        <h2>6. Tournaments</h2>
+        <p>Tournament organizers are solely responsible for rules, level verification, schedules, match results, entry fees, prizes, and disputes.</p>
+        <p>BadminPass only provides the software tools for registration, draws, tables, and score display.</p>
+      </div>
+
+      <div class="card" id="en-7">
+        <h2>7. User content</h2>
+        <p>Names, club descriptions, notes, messages, and club notices must not contain unlawful, abusive, fraudulent, or spam content.</p>
+        <p>The operator may hide or remove violating content and suspend or terminate accounts that break these rules.</p>
+      </div>
+
+      <div class="card" id="en-8">
+        <h2>8. Prohibited conduct</h2>
+        <ul>
+          <li>Guessing club passwords or attempting unauthorized access to other clubs' accounts or data.</li>
+          <li>Creating spam accounts/clubs or sending automated requests that overload the service.</li>
+          <li>Copying, reselling, or exploiting the app's source code or infrastructure without permission.</li>
+          <li>Using public pages or live CSV links to harvest or scrape other people's personal data.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="en-9">
+        <h2>9. Service provided "as is"</h2>
+        <p>BadminPass is provided "as is" and evolves over time. Occasional downtime, maintenance, bugs, or feature changes may occur.</p>
+        <p>Club owners are encouraged to keep regular copies of their records using the <strong>Backup</strong> tools in the app (.json download or Notes export).</p>
+      </div>
+
+      <div class="card" id="en-10">
+        <h2>10. Limitation of liability</h2>
+        <p>To the extent permitted by Vietnamese law, the BadminPass operator is not liable for indirect losses arising from service interruptions, user data entry errors, or payment and match disputes between players and clubs.</p>
+        <p>Nothing in these terms limits any liability that cannot be excluded under Vietnamese law.</p>
+      </div>
+
+      <div class="card" id="en-11">
+        <h2>11. Changes to these terms</h2>
+        <p>We may update these terms as features or legal requirements change. Updates will be posted on this page with the new effective date shown at the top. Continuing to use BadminPass after the effective date means you accept the updated terms.</p>
+      </div>
+
+      <div class="card" id="en-12">
+        <h2>12. Governing law &amp; Contact</h2>
+        <p>These terms are governed by the <strong>laws of Vietnam</strong>. See our <a href="/privacy.html?lang=en">Privacy Policy</a> for details on how data is handled.</p>
+        <dl class="contact-dl">
+          <dt>Operator:</dt>
+          <dd data-op-name></dd>
+          <dt>Contact email:</dt>
+          <dd data-op-email></dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ============================== 日本語 ============================== -->
+    <div data-l="ja">
+      <div class="card hero">
+        <h1>🏸 BadminPass 利用規約</h1>
+        <p>サークル運営や選手アカウントでBadminPassをご利用いただく前に、以下の基本ルールをご確認ください。</p>
+        <div class="eff-date">発効日：<span data-eff-date></span></div>
+      </div>
+
+      <div class="card">
+        <h2>目次</h2>
+        <ul class="toc">
+          <li><a href="#ja-1">1. BadminPassとは</a></li>
+          <li><a href="#ja-2">2. アカウント</a></li>
+          <li><a href="#ja-3">3. サークルの責任</a></li>
+          <li><a href="#ja-4">4. 参加費・銀行振込について</a></li>
+          <li><a href="#ja-5">5. Elo・BadminPassレート・レベル</a></li>
+          <li><a href="#ja-6">6. 大会運営</a></li>
+          <li><a href="#ja-7">7. ユーザー投稿内容</a></li>
+          <li><a href="#ja-8">8. 禁止事項</a></li>
+          <li><a href="#ja-9">9. 現状有姿での提供</a></li>
+          <li><a href="#ja-10">10. 責任の制限</a></li>
+          <li><a href="#ja-11">11. 規約の変更</a></li>
+          <li><a href="#ja-12">12. 準拠法・お問い合わせ</a></li>
+        </ul>
+      </div>
+
+      <div class="card" id="ja-1">
+        <h2>1. BadminPassとは</h2>
+        <p>BadminPassは、バドミントンサークルおよび選手向けの支援ツールです（出欠管理、組み合わせ抽選、参加費計算、Eloランキング、大会運営、選手アカウント）。</p>
+        <p>現時点では無料で提供しています。将来的に有料機能を追加する場合は、事前にお知らせします。</p>
+      </div>
+
+      <div class="card" id="ja-2">
+        <h2>2. アカウント</h2>
+        <ul>
+          <li>BadminPassアカウントを作成できるのは<strong>16歳以上</strong>の方です。16歳未満の方はアカウントを作らず、サークル経由で練習に参加できます。</li>
+          <li>サークルのパスワードおよびご自身のログイン情報は大切に管理してください。</li>
+          <li>アカウントは1人1つとし、レート操作などを目的とした複数アカウント作成や他者へのなりすましを行わないでください。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="ja-3">
+        <h2>3. サークルの責任（管理者・幹事）</h2>
+        <ul>
+          <li>サークルが入力したメンバー名簿や試合記録などのデータはサークルに帰属し、その正確性はサークルが責任を負います。</li>
+          <li>順位表やCSVデータリンク、練習結果、サークル検索プロフィールなどを公開する場合は、事前にメンバーやゲストへお知らせください。</li>
+          <li>参加費の計算ルール、組み合わせ方針、ゲスト料金などは各サークルが独自に決定します。</li>
+        </ul>
+      </div>
+
+      <div class="card important" id="ja-4">
+        <h2>4. 参加費・銀行振込について</h2>
+        <div class="note-box">
+          <strong>BadminPassは資金を預からず、決済仲介業者でもありません。誰かの代わりに送金・集金を行うことはありません。</strong>
+        </div>
+        <ul>
+          <li>アプリに表示されるVietQRコードは、管理者が入力した口座番号・金額・振込メモをあらかじめ入力しやすくするための仕組みです。お金は支払者の銀行口座からサークルの銀行口座へ、銀行を通じて直接送金されます。</li>
+          <li>振込先口座情報を正確に入力すること、および「確認済み」を押す前に<strong>ご自身の銀行明細で着金を確認すること</strong>は管理者の責任です。</li>
+          <li>選手側の「振込しました」ボタンはサークルへの連絡にすぎず、銀行による入金確認ではありません。</li>
+          <li>金額の相違、返金、誤振込などのトラブルはサークルと支払者の間で解決していただきます。ご依頼があれば、確認の補助としてアプリ内の変更履歴を提供できます。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="ja-5">
+        <h2>5. Elo・BadminPassレート・レベル</h2>
+        <p>Elo、BadminPassレート、およびレベル（初級／中級／中上級／上級）は、記録された試合結果から算出する参考値です。</p>
+        <p>実際の強さと誤差が生じる場合があり、公式競技団体の認定資格や公式ランキングではありません。</p>
+      </div>
+
+      <div class="card" id="ja-6">
+        <h2>6. 大会運営</h2>
+        <p>大会の要項、レベル審査、進行スケジュール、試合結果、参加費、賞品、および抗議への対応はすべて大会主催者の責任です。</p>
+        <p>BadminPassはエントリー、抽選、リーグ表、結果表示のためのツールのみを提供します。</p>
+      </div>
+
+      <div class="card" id="ja-7">
+        <h2>7. ユーザー投稿内容</h2>
+        <p>表示名、サークル名、メモ、メッセージ、お知らせ等において、法令違反、誹謗中傷、詐欺、迷惑広告にあたる内容は投稿しないでください。</p>
+        <p>違反が確認された場合、運営者は該当内容の非表示・削除やアカウント停止を行うことがあります。</p>
+      </div>
+
+      <div class="card" id="ja-8">
+        <h2>8. 禁止事項</h2>
+        <ul>
+          <li>他サークルのパスワード推測や不正アクセスの試み。</li>
+          <li>スパム目的のアカウント・サークル大量作成やサーバーに負荷をかける自動アクセス。</li>
+          <li>サービスの無断複製、再販、または技術基盤の不正利用。</li>
+          <li>公開ページやCSVデータリンクを用いて他人の個人情報を収集する行為。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="ja-9">
+        <h2>9. 現状有姿での提供</h2>
+        <p>BadminPassは「現状有姿」で提供され、保守や機能改善のために一時停止や仕様変更を行う場合があります。</p>
+        <p>管理者はアプリ内の<strong>バックアップ</strong>機能（.json保存やメモへの保存）を使って、定期的にご自身で控えを残すことをおすすめします。</p>
+      </div>
+
+      <div class="card" id="ja-10">
+        <h2>10. 責任の制限</h2>
+        <p>ベトナム法で認められる範囲において、運営者は通信障害やサービス停止、ユーザーの入力ミス、およびサークル・選手間の金銭・試合トラブルから生じた間接的な損害について責任を負いません。</p>
+        <p>なお、ベトナム法上免責が認められない責任を排除するものではありません。</p>
+      </div>
+
+      <div class="card" id="ja-11">
+        <h2>11. 規約の変更</h2>
+        <p>機能の追加や法令対応のため本規約を改定することがあります。改定後は本ページに発効日を記載して公開し、発効日以降も利用を継続された場合は改定後の規約に同意いただいたものとみなします。</p>
+      </div>
+
+      <div class="card" id="ja-12">
+        <h2>12. 準拠法・お問い合わせ</h2>
+        <p>本規約は<strong>ベトナム法</strong>に準拠し解釈されます。データの取り扱いについては<a href="/privacy.html?lang=ja">プライバシーポリシー</a>をご確認ください。</p>
+        <dl class="contact-dl">
+          <dt>運営者：</dt>
+          <dd data-op-name></dd>
+          <dt>連絡先メール：</dt>
+          <dd data-op-email></dd>
+        </dl>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ============================================================================
+ * THÔNG TIN LIÊN HỆ NGƯỜI VẬN HÀNH — CHỦ APP ĐIỀN TRƯỚC KHI ĐĂNG
+ * Nếu để rỗng (''), trang sẽ hiển thị "[chưa điền]" màu cam.
+ * ============================================================================ */
+var OPERATOR_NAME = 'Phạm Anh Tuấn';
+var OPERATOR_EMAIL = 'touanfamu@gmail.com';
+/* Ngày bắt đầu áp dụng, dạng 'YYYY-MM-DD' (ví dụ '2027-01-01'). Để rỗng thì hiện "[chưa điền]". */
+var EFFECTIVE_DATE = '2026-12-10';
+
+(function () {
+  'use strict';
+
+  var LANG_KEY = 'cl_ui_lang';
+  var T = {
+    vi: {
+      doc_title: 'BadminPass · Điều khoản sử dụng',
+      unfilled: '[chưa điền]'
+    },
+    en: {
+      doc_title: 'BadminPass · Terms of Use',
+      unfilled: '[not filled]'
+    },
+    ja: {
+      doc_title: 'BadminPass · 利用規約',
+      unfilled: '[未記入]'
+    }
+  };
+
+  function pickInitialLang() {
+    var m = location.search.match(/[?&]lang=(vi|en|ja)(?:&|$)/);
+    if (m && T[m[1]]) return m[1];
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved && T[saved]) return saved;
+    } catch (e) {}
+    var nav = String((navigator && navigator.language) || '').toLowerCase();
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('en') === 0) return 'en';
+    return 'vi';
+  }
+
+  function fillOperatorInfo(lang) {
+    var dict = T[lang] || T.vi;
+    var nameStr = String(OPERATOR_NAME || '').trim();
+    var emailStr = String(OPERATOR_EMAIL || '').trim();
+
+    document.querySelectorAll('[data-op-name]').forEach(function (el) {
+      el.textContent = '';
+      if (nameStr) {
+        el.textContent = nameStr;
+      } else {
+        var sp = document.createElement('span');
+        sp.className = 'unfilled';
+        sp.textContent = dict.unfilled;
+        el.appendChild(sp);
+      }
+    });
+
+    var effStr = String(EFFECTIVE_DATE || '').trim(), effM = effStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    document.querySelectorAll('[data-eff-date]').forEach(function (el) {
+      el.textContent = '';
+      if (effM) {
+        el.textContent = lang === 'ja' ? (effM[1] + '年' + Number(effM[2]) + '月' + Number(effM[3]) + '日')
+          : (lang === 'en' ? (Number(effM[3]) + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(effM[2]) - 1] + ' ' + effM[1]) : (effM[3] + '/' + effM[2] + '/' + effM[1]));
+      } else {
+        var sp = document.createElement('span');
+        sp.className = 'unfilled';
+        sp.textContent = dict.unfilled;
+        el.appendChild(sp);
+      }
+    });
+
+    document.querySelectorAll('[data-op-email]').forEach(function (el) {
+      el.textContent = '';
+      if (emailStr) {
+        var a = document.createElement('a');
+        a.setAttribute('href', 'mailto:' + emailStr);
+        a.textContent = emailStr;
+        el.appendChild(a);
+      } else {
+        var sp = document.createElement('span');
+        sp.className = 'unfilled';
+        sp.textContent = dict.unfilled;
+        el.appendChild(sp);
+      }
+    });
+  }
+
+  function setLang(lg, remember) {
+    var lang = T[lg] ? lg : 'vi';
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.title = T[lang].doc_title;
+
+    document.querySelectorAll('.langs button[data-set]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set') === lang ? 'true' : 'false');
+    });
+
+    if (remember) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    fillOperatorInfo(lang);
+  }
+
+  document.querySelectorAll('.langs button[data-set]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(this.getAttribute('data-set'), true);
+    });
+  });
+
+  setLang(pickInitialLang(), false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Tìm CLB</title>
+<!-- Ảnh và chữ xem trước khi gửi link qua Zalo, Facebook, Messenger -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="Tìm CLB cầu lông dùng BadminPass">
+<meta property="og:description" content="Tìm CLB cầu lông dùng BadminPass gần bạn: lịch đánh, sân, trình độ, có nhận khách không.">
+<meta property="og:url" content="https://app.badminpass.com/clubs.html">
+<meta property="og:image" content="https://app.badminpass.com/og/clubs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Tìm CLB cầu lông dùng BadminPass gần bạn: lịch đánh, sân, trình độ, có nhận khách không.">
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--pri-soft:#e1f5e8;--bd:#d9e5dd;--dg:#c0392b;--dg-bg:#fdecea;--warn:#92400e;--warn-bg:#fef3c7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--pri-soft:#1d3a29;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--warn:#fbbf24;--warn-bg:#38280b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(28px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}
+.brand{font-weight:800;color:var(--pri);text-decoration:none;font-size:17px}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+h1{font-size:23px;margin:6px 0 4px}
+h2{font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}
+p{margin:6px 0}
+a{color:var(--pri)}
+.mut{color:var(--mut);font-size:14px}
+input[type=search],select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);min-height:46px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.row select{flex:1 1 150px;width:auto}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chipbtn{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--pri);color:#fff;padding:10px 14px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.club{cursor:pointer}
+.club:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.line{font-size:15px;margin:3px 0;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--pri-soft);color:var(--pri)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.plain{background:transparent;border:1px solid var(--bd);color:var(--mut)}
+.dist{float:right;font-weight:800;color:var(--pri);font-size:15px;margin-left:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{flex:1 1 200px}
+.msg{border-radius:12px;padding:12px;background:var(--dg-bg);color:var(--dg)}
+.box{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">🏸 BadminPass</a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <main id="main" aria-live="polite"></main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.badminpass.com/api/public/clubs';
+  var T = {
+    vi: {
+      doc: 'BadminPass · Tìm CLB', h1: 'Tìm CLB cầu lông dùng BadminPass',
+      acct: '👤 Chưa có tài khoản VĐV? Tạo miễn phí',
+      intro: 'CLB trong danh sách ghi trận và xếp trình độ bằng BadminPass. Đến chơi làm khách thì quét mã QR của CLB là vào buổi, trình độ của bạn đi theo thẻ.',
+      ph: 'Tên CLB, khu vực, sân…', any_level: 'Mọi trình độ', near: '📍 Gần tôi', near_on: '📍 Đang xếp theo khoảng cách', guests_only: 'Chỉ CLB nhận khách',
+      days: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], days_long: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'],
+      tier: { weak: 'Yếu', avg: 'Trung bình', good: 'Khá', pro: 'Giỏi' },
+      loading: 'Đang tìm…', none: 'Không có CLB nào khớp bộ lọc đang chọn.', clear: '✖ Bỏ lọc, xem tất cả',
+      none_any: 'Chưa có CLB nào mở hồ sơ công khai. CLB chỉ hiện ở đây khi chủ CLB bật trong app: tab Tổng kết → Quản lý CLB → "📍 Hồ sơ trên Tìm CLB" (miễn phí, khoảng 1 phút).',
+      count: '{n} CLB', guests: 'Nhận khách', no_guests: 'Chỉ thành viên', qualified: '✔ Xếp trình độ đủ điều kiện', transparent: '🏅 Xếp trình độ minh bạch (đã đối chiếu với CLB khác)',
+      stats: '{m} thành viên · {s} buổi trong 30 ngày', last: 'Đánh gần nhất: {d}', km: '{d} km',
+      since: '🎖 Hoạt động {a} (từ {d}) · {n} ngày đánh', age_y: '{y} năm', age_m: '{m} tháng', age_d: '{n} ngày',
+      all_levels: 'Mọi trình độ', fee: 'Giá khách: {f}', contact: 'Liên hệ: ', about: 'Giới thiệu',
+      join: '🙋 Xin vào CLB', guest_h: '🎟️ Đến chơi làm khách', guest_how: 'Đến sân đúng giờ, nhờ người điều hành mở "📷 Mã QR cho khách" rồi quét bằng camera điện thoại. Lần đầu cần đăng nhập Google (khoảng 1 phút).',
+      no_guest_how: 'CLB này chỉ nhận thành viên. Bấm "Xin vào CLB" để gửi yêu cầu cho chủ CLB.',
+      map: '🗺️ Mở bản đồ', share: '📤 Chia sẻ CLB này', copied: 'Đã sao chép link.', back: '← Danh sách CLB',
+      not_found: 'Không tìm thấy CLB này, hoặc CLB đã ẩn hồ sơ.', err: 'Không tải được danh sách. Kiểm tra mạng rồi thử lại.', retry: 'Thử lại',
+      geo_err: 'Không lấy được vị trí. Hãy cho phép trình duyệt dùng vị trí, hoặc tìm theo khu vực.',
+      owner_h: 'Bạn là chủ CLB?', owner_p: 'Trong app, vào tab Tổng kết → Quản lý CLB → "📍 Hồ sơ trên Tìm CLB" để CLB của bạn hiện ở đây. Miễn phí.',
+      open_app: 'Mở app BadminPass'
+    },
+    en: {
+      doc: 'BadminPass · Find a club', h1: 'Find badminton clubs using BadminPass',
+      acct: '👤 No player account yet? Create one for free',
+      intro: 'Clubs listed here record matches and levels with BadminPass. Visiting as a guest? Scan the club\'s QR code to join the session; your level comes with your card.',
+      ph: 'Club name, area, venue…', any_level: 'Any level', near: '📍 Near me', near_on: '📍 Sorted by distance', guests_only: 'Clubs taking guests',
+      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days_long: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      tier: { weak: 'Beginner', avg: 'Average', good: 'Good', pro: 'Pro' },
+      loading: 'Searching…', none: 'No club matches the filters you picked.', clear: '✖ Clear filters, show all',
+      none_any: 'No club has a public profile yet. A club only shows up here after its owner turns it on in the app: Stats → Club management → "📍 Profile in Find a club" (free, about 1 minute).',
+      count: '{n} clubs', guests: 'Takes guests', no_guests: 'Members only', qualified: '✔ Qualified for levels', transparent: '🏅 Transparent levels (calibrated with other clubs)',
+      stats: '{m} members · {s} sessions in 30 days', last: 'Last played: {d}', km: '{d} km',
+      since: '🎖 Active {a} (since {d}) · {n} play days', age_y: '{y} yr', age_m: '{m} mo', age_d: '{n} days',
+      all_levels: 'All levels', fee: 'Guest fee: {f}', contact: 'Contact: ', about: 'About',
+      join: '🙋 Ask to join', guest_h: '🎟️ Visit as a guest', guest_how: 'Arrive on time, ask the organizer to open "📷 Guest QR code" and scan it with your phone camera. The first time you sign in with Google (about a minute).',
+      no_guest_how: 'This club is members only. Tap "Ask to join" to send a request to the owner.',
+      map: '🗺️ Open map', share: '📤 Share this club', copied: 'Link copied.', back: '← All clubs',
+      not_found: 'This club was not found, or it has hidden its profile.', err: 'Could not load clubs. Check the connection and try again.', retry: 'Try again',
+      geo_err: 'Could not get your location. Allow location in the browser, or search by area.',
+      owner_h: 'Run a club?', owner_p: 'In the app, open Stats → Club management → "📍 Profile in Find a club" to list your club here. Free.',
+      open_app: 'Open BadminPass'
+    },
+    ja: {
+      doc: 'BadminPass · サークルを探す', h1: 'BadminPass を使っているサークルを探す',
+      acct: '👤 選手アカウントを無料で作成',
+      intro: 'ここに載っているサークルは BadminPass で試合とレベルを記録しています。ゲストで行くときは、サークルのQRコードを読み取るだけで参加でき、レベルはカードで伝わります。',
+      ph: 'サークル名、地域、会場…', any_level: 'すべてのレベル', near: '📍 近くを探す', near_on: '📍 距離の近い順', guests_only: 'ゲスト歓迎のみ',
+      days: ['月', '火', '水', '木', '金', '土', '日'], days_long: ['月曜', '火曜', '水曜', '木曜', '金曜', '土曜', '日曜'],
+      tier: { weak: '初級', avg: '中級', good: '中上級', pro: '上級' },
+      loading: '検索中…', none: '選んだ条件に合うサークルはありません。', clear: '✖ 条件をクリアしてすべて表示',
+      none_any: '公開プロフィールのあるサークルはまだありません。代表者がアプリの「成績表」→「クラブ管理」→「📍 サークル検索のプロフィール」をオンにすると表示されます（無料・約1分）。',
+      count: '{n}サークル', guests: 'ゲスト歓迎', no_guests: 'メンバーのみ', qualified: '✔ レベル集計の条件を満たす', transparent: '🏅 透明なレベル付け（他サークルと照合済み）',
+      stats: 'メンバー{m}人・30日で{s}回', last: '最終練習：{d}', km: '{d} km',
+      since: '🎖 活動{a}（{d}〜）・{n}日', age_y: '{y}年', age_m: '{m}か月', age_d: '{n}日',
+      all_levels: 'すべてのレベル', fee: 'ゲスト料金：{f}', contact: '連絡先：', about: '紹介',
+      join: '🙋 参加をリクエスト', guest_h: '🎟️ ゲストで参加する', guest_how: '時間どおりに会場へ行き、幹事に「📷 ゲスト用QRコード」を出してもらってスマホのカメラで読み取ります。初回は Google でログイン（約1分）。',
+      no_guest_how: 'このサークルはメンバーのみです。「参加をリクエスト」から管理者に申請してください。',
+      map: '🗺️ 地図を開く', share: '📤 このサークルを共有', copied: 'リンクをコピーしました。', back: '← サークル一覧',
+      not_found: 'サークルが見つからないか、プロフィールが非公開になっています。', err: '読み込めませんでした。通信を確認してもう一度お試しください。', retry: '再試行',
+      geo_err: '位置情報を取得できませんでした。ブラウザで位置情報を許可するか、地域で検索してください。',
+      owner_h: 'サークルの管理者の方へ', owner_p: 'アプリの「成績表」→「クラブ管理」→「📍 サークル検索のプロフィール」で、ここに掲載できます。無料です。',
+      open_app: 'BadminPass を開く'
+    }
+  };
+  var lang = 'vi';
+  try { lang = localStorage.getItem('cl_ui_lang') || ''; } catch (e) {}
+  if (!T[lang]) { var nl = (navigator.language || '').toLowerCase(); lang = nl.indexOf('ja') === 0 ? 'ja' : nl.indexOf('vi') === 0 ? 'vi' : nl.indexOf('en') === 0 ? 'en' : 'vi'; }
+  function t(k, v) { var s = T[lang][k] != null ? T[lang][k] : T.vi[k]; if (typeof s !== 'string') return s; if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(String(v[x])); }); return s; }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'text') n.textContent = v; else if (k === 'cls') n.className = v;
+      else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  var st = { q: '', day: 0, level: '', guests: false, lat: null, lng: null, list: null, total: 0, err: '', busy: false, detail: null, detailErr: '' };
+  var timer = null;
+
+  function post(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; }); });
+  }
+  /** Tuổi CLB tính từ trận đầu tiên trên app: "1 năm 9 tháng" (tăng độ tin cậy trong danh bạ). */
+  function clubAge(since) {
+    var a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(since || ''));
+    if (!a) return '';
+    var n = new Date(), months = (n.getFullYear() - +a[1]) * 12 + (n.getMonth() + 1 - +a[2]) - (n.getDate() < +a[3] ? 1 : 0);
+    if (months < 1) return t('age_d', { n: Math.max(1, Math.round((n.getTime() - Date.parse(since + 'T00:00:00')) / 864e5) + 1) });
+    var y = Math.floor(months / 12), m = months % 12;
+    return [y ? t('age_y', { y: y }) : '', m ? t('age_m', { m: m }) : ''].filter(Boolean).join(' ');
+  }
+  function sinceText(c) {
+    var p = String(c.since || '').split('-');
+    if (p.length !== 3) return '';
+    return t('since', { a: clubAge(c.since), d: lang === 'ja' ? p[0] + '/' + (+p[1]) : (+p[1]) + '/' + p[0], n: c.playDays || 0 });
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    var p = String(d).split('-');
+    if (p.length !== 3) return d;
+    return lang === 'ja' ? (+p[1]) + '/' + (+p[2]) : (+p[2]) + '/' + (+p[1]);
+  }
+  function daysText(days) { return (days || []).map(function (x) { return t('days')[x - 1]; }).join(', '); }
+  function levelsText(lv) { return lv && lv.length ? lv.map(function (x) { return t('tier')[x]; }).join(', ') : t('all_levels'); }
+
+  function search() {
+    st.busy = true; st.err = ''; render();
+    var body = { q: st.q, level: st.level || undefined, day: st.day || undefined, guests: st.guests || undefined };
+    if (st.lat !== null) { body.lat = st.lat; body.lng = st.lng; }
+    post(body).then(function (j) {
+      st.busy = false;
+      if (!j.ok) { st.err = t('err'); render(); return; }
+      st.list = j.clubs || []; st.total = j.total || 0; render();
+    }, function () { st.busy = false; st.err = t('err'); render(); });
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(search, 300); }
+  function nearMe() {
+    if (!navigator.geolocation) { st.err = t('geo_err'); render(); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      st.lat = Math.round(pos.coords.latitude * 1000) / 1000; st.lng = Math.round(pos.coords.longitude * 1000) / 1000; search();
+    }, function () { st.err = t('geo_err'); render(); }, { timeout: 10000, maximumAge: 600000 });
+  }
+  function openDetail(pid) { location.hash = pid; }
+
+  function clubCard(c, full) {
+    var kids = [];
+    if (c.dist !== null && c.dist !== undefined) kids.push(el('span', { cls: 'dist', text: t('km', { d: c.dist }) }));
+    kids.push(el('h2', { text: c.name || '' }));
+    kids.push(el('p', { cls: 'line', text: '📍 ' + [c.venue, c.district, c.area].filter(Boolean).join(' · ') }));
+    if (full && c.address) kids.push(el('p', { cls: 'line mut', text: c.address }));
+    if ((c.days && c.days.length) || c.time) kids.push(el('p', { cls: 'line', text: '🗓️ ' + [daysText(c.days), c.time].filter(Boolean).join(' · ') }));
+    kids.push(el('p', { cls: 'line', text: '🏸 ' + levelsText(c.levels) }));
+    var tags = [el('span', { cls: 'tag' + (c.guests ? '' : ' plain'), text: c.guests ? t('guests') : t('no_guests') })];
+    if (c.transparent) tags.push(el('span', { cls: 'tag', text: t('transparent') }));
+    else if (c.qualified) tags.push(el('span', { cls: 'tag', text: t('qualified') }));
+    if (c.since) tags.push(el('span', { cls: 'tag', text: sinceText(c) }));
+    tags.push(el('span', { cls: 'tag plain', text: t('stats', { m: c.members, s: c.sessions30 }) }));
+    if (c.lastActive) tags.push(el('span', { cls: 'tag plain', text: t('last', { d: fmtDate(c.lastActive) }) }));
+    kids.push(el('div', { cls: 'tags' }, tags));
+    if (!full) return el('div', { cls: 'card club', tabindex: '0', role: 'link', onclick: function () { openDetail(c.pid); }, onkeydown: function (e) { if (e.key === 'Enter') openDetail(c.pid); } }, kids);
+    if (c.about) kids.push(el('div', { cls: 'box' }, [el('b', { text: t('about') }), el('p', { text: c.about })]));
+    if (c.guests && c.guestFee) kids.push(el('p', { cls: 'line', text: t('fee', { f: c.guestFee }) }));
+    if (c.contact) {
+      var link = /^https:\/\/[^\s<>"]+$/.test(c.contact) ? el('a', { href: c.contact, target: '_blank', rel: 'noopener noreferrer', text: c.contact }) : document.createTextNode(c.contact);
+      kids.push(el('p', { cls: 'line' }, [t('contact'), link]));
+    }
+    kids.push(el('div', { cls: 'box' }, [el('b', { text: t('guest_h') }), el('p', { cls: 'mut', text: c.guests ? t('guest_how') : t('no_guest_how') })]));
+    var acts = [el('a', { cls: 'btn', href: 'account.html?tab=up&joinpid=' + encodeURIComponent(c.pid) + '&jname=' + encodeURIComponent(c.name || ''), text: t('join') })];
+    if (c.lat !== null && c.lng !== null && c.lat !== undefined) acts.push(el('a', { cls: 'btn sec', href: 'https://www.google.com/maps?q=' + c.lat + ',' + c.lng, target: '_blank', rel: 'noopener noreferrer', text: t('map') }));
+    acts.push(el('button', { cls: 'btn sec', type: 'button', text: t('share'), onclick: function () {
+      // Link ngắn /clb/…: gửi lên nhóm Facebook/Zalo có ảnh xem trước và tên CLB
+      var url = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + '/clb/' + c.pid : 'https://app.badminpass.com/clb/' + c.pid;
+      if (navigator.share) navigator.share({ title: c.name, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { var b = document.getElementById('share-btn'); if (b) b.textContent = t('copied'); }, function () {});
+    }, id: 'share-btn' }));
+    kids.push(el('div', { cls: 'acts' }, acts));
+    return el('div', { cls: 'card', id: 'club-detail' }, kids);
+  }
+
+  function renderList(main) {
+    var top = el('div', { cls: 'card' }, [
+      el('h1', { text: t('h1') }), el('p', { cls: 'mut', text: t('intro') }),
+      el('p', { style: 'margin:0 0 10px' }, [el('a', { id: 'acct-link', href: 'account.html?tab=up&lang=' + lang, text: t('acct'), style: 'color:var(--pri);font-weight:700;text-decoration:none' })]),
+      el('input', { type: 'search', id: 'q', placeholder: t('ph'), value: st.q, 'aria-label': t('ph'), oninput: function (e) { st.q = e.target.value; later(); } }),
+      el('div', { cls: 'days' }, t('days').map(function (d, i) {
+        return el('button', { type: 'button', cls: 'chipbtn', 'aria-pressed': st.day === i + 1 ? 'true' : 'false', 'aria-label': t('days_long')[i], text: d,
+          onclick: function () { st.day = st.day === i + 1 ? 0 : i + 1; search(); } });
+      })),
+      el('div', { cls: 'row' }, [
+        (function () {
+          var s = el('select', { id: 'level', 'aria-label': t('any_level'), onchange: function (e) { st.level = e.target.value; search(); } },
+            [el('option', { value: '', text: t('any_level') })].concat(['weak', 'avg', 'good', 'pro'].map(function (x) { return el('option', { value: x, text: t('tier')[x] }); })));
+          s.value = st.level; return s;
+        })(),
+        el('button', { type: 'button', cls: 'chipbtn', id: 'near', 'aria-pressed': st.lat !== null ? 'true' : 'false', text: st.lat !== null ? t('near_on') : t('near'), onclick: nearMe }),
+        el('button', { type: 'button', cls: 'chipbtn', id: 'guests', 'aria-pressed': st.guests ? 'true' : 'false', text: t('guests_only'), onclick: function () { st.guests = !st.guests; search(); } })
+      ])
+    ]);
+    main.appendChild(top);
+    if (st.err) main.appendChild(el('div', { cls: 'msg', role: 'alert', text: st.err }));
+    if (st.busy && !st.list) main.appendChild(el('p', { cls: 'mut', text: t('loading') }));
+    if (st.list) {
+      main.appendChild(el('p', { cls: 'mut', id: 'count', text: t('count', { n: st.total }) }));
+      if (!st.list.length) {
+        // Không lọc gì mà vẫn trống = chưa CLB nào bật hồ sơ (khác với "lọc quá chặt")
+        var filtered = !!(st.q || st.day || st.level || st.guests || st.lat !== null);
+        main.appendChild(el('div', { cls: 'card', id: 'empty' }, filtered
+          ? [el('p', { text: t('none') }), el('button', { type: 'button', cls: 'btn sec', id: 'clear-filters', text: t('clear'), onclick: function () { st.q = ''; st.day = 0; st.level = ''; st.guests = false; st.lat = null; st.lng = null; search(); } })]
+          : [el('p', { text: t('none_any') }), el('a', { cls: 'btn sec', href: './', text: t('open_app') })]));
+      }
+      st.list.forEach(function (c) { main.appendChild(clubCard(c, false)); });
+    }
+    main.appendChild(el('div', { cls: 'card' }, [el('b', { text: t('owner_h') }), el('p', { cls: 'mut', text: t('owner_p') }), el('a', { cls: 'btn sec', href: './', text: t('open_app') })]));
+  }
+
+  function render() {
+    document.title = t('doc'); document.documentElement.lang = lang;
+    var main = document.getElementById('main');
+    var focusId = document.activeElement && document.activeElement.id, pos = focusId === 'q' ? document.activeElement.selectionStart : null;
+    while (main.firstChild) main.removeChild(main.firstChild);
+    var pid = (location.hash || '').replace(/^#/, '');
+    if (pid) {
+      main.appendChild(el('p', {}, [el('a', { href: '#', text: t('back'), onclick: function (e) { e.preventDefault(); history.pushState('', '', location.pathname + location.search); render(); if (!st.list) search(); } })]));
+      if (st.detailErr) main.appendChild(el('div', { cls: 'msg', text: st.detailErr }));
+      else if (!st.detail || st.detail.pid !== pid) main.appendChild(el('p', { cls: 'mut', text: t('loading') }));
+      else main.appendChild(clubCard(st.detail, true));
+      return;
+    }
+    renderList(main);
+    if (focusId === 'q') { var q = document.getElementById('q'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) {} }
+  }
+  function route() {
+    var pid = (location.hash || '').replace(/^#/, '');
+    st.detailErr = '';
+    if (pid) {
+      if (!/^[A-Za-z0-9_-]{8,40}$/.test(pid)) { st.detailErr = t('not_found'); render(); return; }
+      render();
+      post({ pid: pid }).then(function (j) { if (j.ok && j.club) st.detail = j.club; else st.detailErr = t('not_found'); render(); }, function () { st.detailErr = t('err'); render(); });
+    } else { render(); if (!st.list) search(); }
+  }
+  function renderLangs() {
+    var box = document.getElementById('langs');
+    while (box.firstChild) box.removeChild(box.firstChild);
+    [['vi', 'VI'], ['en', 'EN'], ['ja', '日本語']].forEach(function (x) {
+      box.appendChild(el('button', { type: 'button', 'aria-pressed': lang === x[0] ? 'true' : 'false', text: x[1], onclick: function () {
+        lang = x[0]; try { localStorage.setItem('cl_ui_lang', lang); } catch (e) {} renderLangs(); render();
+      } }));
+    });
+  }
+  window.addEventListener('hashchange', route);
+  renderLangs();
+  route();
+})();
+</script>
+</body>
+</html>

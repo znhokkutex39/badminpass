@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>BadminPass — Giải đấu</title>
+<meta name="description" content="Đăng ký online, xét trình độ theo Elo có chứng kiến, bốc thăm minh bạch, bảng đấu theo luật BWF.">
+<!-- Ảnh và chữ xem trước khi gửi link qua Zalo, Facebook, Messenger -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="Giải đấu cầu lông · BadminPass">
+<meta property="og:description" content="Đăng ký online, xét trình độ theo Elo có chứng kiến, bốc thăm minh bạch, bảng đấu theo luật BWF.">
+<meta property="og:url" content="https://app.badminpass.com/giai.html">
+<meta property="og:image" content="https://app.badminpass.com/og/giai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --pri:#15803d;
+  --pri-hover:#166534;
+  --pri-soft:#dcfce7;
+  --bg:#f3f7f4;
+  --card:#ffffff;
+  --tx:#14231a;
+  --mut:#52665a;
+  --bd:#d4e2d9;
+  --slot-bg:#f8fbf9;
+  --warn-bg:#fef3c7;
+  --warn-tx:#92400e;
+  --warn-bd:#f59e0b;
+  --err-bg:#fee2e2;
+  --err-tx:#b91c1c;
+  --err-bd:#f87171;
+  --info-bg:#e0f2fe;
+  --info-tx:#075985;
+  --info-bd:#7dd3fc;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --pri:#22c55e;
+    --pri-hover:#16a34a;
+    --pri-soft:#143522;
+    --bg:#0f1712;
+    --card:#17241c;
+    --tx:#ebf5ee;
+    --mut:#9ab0a2;
+    --bd:#2a3e32;
+    --slot-bg:#121d16;
+    --warn-bg:#3b2a0a;
+    --warn-tx:#fcd34d;
+    --warn-bd:#d97706;
+    --err-bg:#3b1515;
+    --err-tx:#fca5a5;
+    --err-bd:#ef4444;
+    --info-bg:#0c2d42;
+    --info-tx:#7dd3fc;
+    --info-bd:#0284c7;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{min-height:100vh;padding:env(safe-area-inset-top,0px) 12px calc(32px + env(safe-area-inset-bottom,0px))}
+.shell{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 6px}
+.brand-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{font-size:18px;font-weight:800;color:var(--pri);letter-spacing:-0.2px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--pri-soft);color:var(--pri);font-size:12px;font-weight:700;white-space:nowrap}
+.lang-bar{display:flex;gap:4px;flex-shrink:0}
+.lang-btn{min-height:44px;min-width:44px;padding:0 9px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lang-btn.on{background:var(--pri);border-color:var(--pri);color:#ffffff}
+@media (prefers-color-scheme:dark){.lang-btn.on{color:#052e16}}
+
+.hero-head{margin:4px 0 8px}
+.hero-title{font-size:20px;line-height:1.3;margin:0 0 4px;font-weight:800}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0 8px;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;min-height:44px;padding:8px 13px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab-btn.on{background:var(--pri);border-color:var(--pri);color:#ffffff}
+@media (prefers-color-scheme:dark){.tab-btn.on{color:#052e16}}
+
+.ev-pills{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 6px;scrollbar-width:none}
+.ev-pills::-webkit-scrollbar{display:none}
+.ev-pill{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ev-pill.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri)}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px 14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+h1{font-size:20px;line-height:1.3;margin:0 0 8px}
+h2{font-size:17px;line-height:1.35;margin:0 0 8px}
+h3{font-size:15px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 8px;font-size:15px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;background:var(--slot-bg);border:1px solid var(--bd);color:var(--tx)}
+.badge-pri{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.badge-warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx)}
+.badge-err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err-tx)}
+.badge-info{background:var(--info-bg);border-color:var(--info-bd);color:var(--info-tx)}
+
+.dot-live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pri);animation:blink-dot 1.1s ease-in-out infinite;flex-shrink:0}
+@keyframes blink-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.25;transform:scale(0.82)}}
+
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv-k{color:var(--mut);flex-shrink:0}
+.kv-v{font-weight:700;text-align:right;word-break:break-word}
+
+.btn{width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:var(--pri);color:#ffffff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:active{background:var(--pri-hover)}
+.btn:disabled{opacity:0.48;cursor:not-allowed}
+@media (prefers-color-scheme:dark){.btn{color:#052e16}}
+.btn-sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn-sec:active{background:var(--pri-soft)}
+.btn-sm{width:auto;min-height:44px;padding:8px 12px;font-size:14px}
+
+.label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
+input[type="text"]{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--slot-bg);color:var(--tx);font:inherit;font-size:16px}
+input[type="text"]:focus{outline:2px solid var(--pri);outline-offset:-1px}
+.code-input{text-transform:uppercase;letter-spacing:2px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.seg-btn{min-height:46px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--bd);background:var(--slot-bg);color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.seg-btn.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri)}
+
+.notice{padding:11px 12px;border-radius:12px;font-size:15px;margin:10px 0;border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn-tx);font-weight:600}
+.err-box{padding:11px 12px;border-radius:12px;font-size:15px;margin:10px 0;border:1px solid var(--err-bd);background:var(--err-bg);color:var(--err-tx);font-weight:600}
+.ok-box{padding:11px 12px;border-radius:12px;font-size:15px;margin:10px 0;border:1px solid var(--pri);background:var(--pri-soft);color:var(--pri);font-weight:600}
+
+.partner-code-box{background:var(--slot-bg);border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin:10px 0;text-align:center}
+.partner-code-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:4px;color:var(--pri);margin:6px 0}
+
+.event-item{padding:11px 12px;border-radius:12px;background:var(--slot-bg);border:1px solid var(--bd);margin-top:8px}
+.entry-card{padding:12px;border-radius:12px;background:var(--slot-bg);border:1px solid var(--bd);margin-top:8px}
+.entry-card.review{border-color:var(--warn-bd)}
+.entry-card.rejected{opacity:0.65;border-color:var(--err-bd)}
+.player-line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0}
+.player-line + .player-line{border-top:1px dashed var(--bd)}
+.player-name{font-weight:700;font-size:15px}
+
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px -4px 10px;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:340px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:center}
+th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap}
+tr.adv td{font-weight:800;background:var(--pri-soft)}
+tr.adv td:first-child{color:var(--pri)}
+
+.match-card{padding:10px 11px;border-radius:12px;background:var(--slot-bg);border:1px solid var(--bd);margin-top:8px}
+.match-card.playing{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.match-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.m-side{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;border-radius:8px;font-size:15px}
+.m-side.win{background:var(--pri-soft);font-weight:800}
+.m-team{flex:1;min-width:0;word-break:break-word}
+.m-scores{display:flex;gap:6px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.g-sc{min-width:22px;text-align:right;font-weight:700}
+.m-side.win .g-sc{color:var(--pri)}
+
+/* Sơ đồ loại trực tiếp bằng CSS Grid, cuộn ngang trên điện thoại */
+.bracket-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px -14px 0;padding:4px 14px 10px}
+.bracket-grid{display:grid;gap:16px;align-items:stretch}
+.br-col{display:grid;grid-template-rows:auto 1fr;gap:8px;min-width:228px}
+.br-round-title{font-size:14px;font-weight:800;color:var(--pri);text-align:center;padding:6px 8px;border-radius:10px;background:var(--pri-soft)}
+.br-slots{display:grid;gap:12px;align-content:space-around}
+.br-box{background:var(--slot-bg);border:1.5px solid var(--bd);border-radius:12px;padding:8px 9px}
+.br-box.playing{border-color:var(--pri)}
+.br-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-bottom:5px}
+.br-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 6px;border-radius:7px;font-size:14px}
+.br-row + .br-row{border-top:1px dashed var(--bd);margin-top:2px;padding-top:6px}
+.br-row.win{background:var(--pri-soft);font-weight:800}
+.br-row.tbd{color:var(--mut);font-style:italic}
+
+.filter-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);font-size:15px;font-weight:700;cursor:pointer}
+.filter-toggle input{width:20px;height:20px;accent-color:var(--pri);margin:0}
+
+.mono-box{background:var(--slot-bg);border:1px solid var(--bd);border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;margin:6px 0 10px;line-height:1.45}
+
+.spinner{width:34px;height:34px;border:3.5px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:spin 0.8s linear infinite;margin:10px auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:50;max-width:92%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.22)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">BadminPass</div>
+      <span class="live-pill" id="live-pill" style="display:none"></span>
+    </div>
+    <nav class="lang-bar" id="lang-bar" aria-label="Language"></nav>
+  </header>
+  <div id="hero"></div>
+  <nav class="tabs" id="tabs" aria-label="Tournament sections"></nav>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API_URL = 'https://api.badminpass.com/api/public/tournament';
+  var TOKEN_RE = /^[A-Za-z0-9_-]{24}$/;
+  var PARTNER_RE = /^[A-Za-z0-9]{8}$/;
+  var LANG_KEY = 'cl_ui_lang';
+  var REFRESH_MS = 30000;
+
+  var T = {
+    vi: {
+      loading: 'Đang tải thông tin giải đấu…',
+      invalid_title: 'Mã giải không hợp lệ',
+      invalid_desc: 'Đường dẫn không có mã hợp lệ (24 ký tự) hoặc giải không tồn tại. Hãy kiểm tra lại link từ ban tổ chức.',
+      net_err_title: 'Lỗi kết nối mạng',
+      net_err_desc: 'Không thể tải dữ liệu giải đấu. Vui lòng kiểm tra mạng rồi thử lại.',
+      retry_btn: 'Thử lại',
+      live_auto: 'Tự cập nhật 30s',
+
+      tab_info: 'Thông tin',
+      tab_register: 'Đăng ký',
+      tab_entries: 'Danh sách',
+      tab_groups: 'Vòng bảng',
+      tab_bracket: 'Nhánh',
+      tab_schedule: 'Lịch sân',
+      tab_draw: 'Bốc thăm',
+
+      status_registration: 'Đang mở đăng ký',
+      status_draw: 'Đã bốc thăm',
+      status_running: 'Đang thi đấu',
+      status_finished: 'Đã kết thúc',
+
+      kind_MD: 'Đôi nam',
+      kind_WD: 'Đôi nữ',
+      kind_XD: 'Đôi nam nữ',
+      kind_MS: 'Đơn nam',
+      kind_WS: 'Đơn nữ',
+
+      rule_pair_sum: 'Tổng trình cặp ≤ {max}',
+      rule_each_max: 'Mỗi người ≤ {max}',
+
+      fmt_one_31: '1 set 31 điểm',
+      fmt_one_21: '1 set 21 chạm 25',
+      fmt_bo3_21: '3 set 21 chạm 30',
+      fmt_bo3_15: '3 set 15 điểm',
+      fmt_summary: 'Bảng {g} đội (lấy {a}) · Vòng bảng: {fg} · Loại: {fk} · CK: {ff}',
+
+      lbl_date: 'Ngày thi đấu',
+      lbl_venue: 'Địa điểm',
+      lbl_organizer: 'Ban tổ chức',
+      lbl_status: 'Trạng thái',
+      lbl_reg_close: 'Hạn đăng ký',
+      lbl_note: 'Ghi chú',
+      reg_countdown: 'Còn {time}',
+      reg_closed_now: 'Đã hết hạn đăng ký',
+      events_heading: 'Các nội dung thi đấu ({n})',
+      entries_count: '{n} đội',
+
+      reg_title: 'Đăng ký tham gia',
+      reg_select_event: 'Chọn nội dung',
+      reg_need_login: 'Đăng nhập tài khoản BadminPass để đăng ký thi đấu.',
+      reg_signin_btn: 'Đăng nhập để đăng ký',
+      reg_signing_in: 'Đang đăng nhập…',
+      reg_as_account: 'Đăng ký bằng tài khoản: {name}',
+      reg_mode_new: 'Tạo cặp mới (lấy mã)',
+      reg_mode_join: 'Nhập mã đồng đội',
+      reg_partner_lbl: 'Mã 8 ký tự của đồng đội',
+      reg_partner_ph: 'VD: ABCD2345',
+      reg_partner_err: 'Vui lòng nhập đủ 8 ký tự chữ hoặc số của đồng đội.',
+      reg_submit_btn: 'Xác nhận đăng ký',
+      reg_submitting: 'Đang gửi đăng ký…',
+      reg_ok_msg: 'Đăng ký thành công!',
+      reg_review_msg: 'Ban tổ chức sẽ xem lại vì dữ liệu trình độ còn ít.',
+      reg_partner_code_title: 'Mã ghép cặp gửi đồng đội',
+      reg_partner_code_hint: 'Gửi mã 8 ký tự này cho đồng đội nhập vào mục Đăng ký để hoàn tất cặp.',
+      copy_btn: 'Sao chép',
+      copied_toast: 'Đã sao chép',
+      err_already_reg: 'Bạn đã đăng ký nội dung này rồi.',
+      err_over_limit: 'Vượt giới hạn trình độ của nội dung.',
+      err_reg_closed: 'Nội dung này đã đóng đăng ký.',
+      err_generic: 'Không thể gửi đăng ký. Vui lòng thử lại.',
+
+      seed_tag: 'Hạt giống {n}',
+      rating_sum: 'Tổng: {n}',
+      cert_low: 'Độ chắc chắn thấp',
+      cert_medium: 'Độ chắc chắn TB',
+      cert_high: 'Độ chắc chắn cao',
+      self_rated: 'tự đánh giá',
+      entry_review: 'Chờ BTC duyệt',
+      entry_rejected: 'Từ chối',
+      no_entries: 'Chưa có đội đăng ký cho nội dung này.',
+
+      group_title: 'Bảng {name}',
+      col_rank: '#',
+      col_team: 'Đội',
+      col_played: 'Tr',
+      col_won: 'T',
+      col_lost: 'B',
+      col_gdiff: 'HS ván',
+      col_pdiff: 'HS điểm',
+      group_matches: 'Các trận trong bảng',
+      no_groups: 'Chưa có danh sách vòng bảng.',
+
+      no_bracket: 'Chưa có nhánh loại trực tiếp.',
+      round_final: 'Chung kết',
+      round_sf: 'Bán kết',
+      round_qf: 'Tứ kết',
+      round_n: 'Vòng {n}',
+      from_1: 'Nhất {g}',
+      from_2: 'Nhì {g}',
+      from_3: 'Ba {g}',
+      from_n: 'Hạng {n} {g}',
+      slot_tbd: 'Chờ xác định',
+
+      m_scheduled: 'Chờ đấu',
+      m_playing: 'Đang đấu',
+      m_done: 'Đã xong',
+      m_walkover: 'Bỏ cuộc',
+      court_lbl: 'Sân {c}',
+
+      filter_all_events: 'Tất cả nội dung',
+      filter_only_mine: 'Chỉ trận của tôi',
+      no_matches: 'Không có trận đấu nào phù hợp.',
+
+      draw_title: 'Minh bạch bốc thăm (SHA-256)',
+      draw_before: 'Ban tổ chức đã khóa mã băm (hash) trước khi bốc thăm. Sau khi bốc thăm, chuỗi gốc (seed) sẽ được công bố tại đây để mọi người tự kiểm tra.',
+      draw_after: 'Bốc thăm đã hoàn tất lúc {at}. Bạn có thể tự kiểm tra mã băm ngay trên máy.',
+      draw_hash_lbl: 'Mã băm cam kết (SHA-256 hash)',
+      draw_seed_lbl: 'Chuỗi gốc công bố (seed)',
+      draw_verify_btn: 'Tự kiểm tra',
+      draw_match_ok: 'Khớp hoàn toàn! SHA-256(seed) trùng với mã băm công bố trước khi bốc thăm.',
+      draw_match_fail: 'Không khớp! SHA-256(seed) khác với mã băm đã công bố.',
+      draw_computed_lbl: 'SHA-256(seed) vừa tính trên máy bạn',
+      draw_no_subtle: 'Trình duyệt hiện không hỗ trợ crypto.subtle (cần mở qua HTTPS).',
+      draw_explain_title: 'Vì sao cách này chứng minh BTC không sửa kết quả?',
+      draw_explain_body: 'Hàm băm SHA-256 chỉ đi một chiều: gần như không thể tìm chuỗi gốc (seed) khác cho ra cùng một mã băm. Vì ban tổ chức đã công khai mã băm trước giờ bốc thăm rồi mới công bố chuỗi gốc để sinh bảng và nhánh, nếu BTC sửa dù chỉ 1 ký tự để đổi kết quả thì mã băm sẽ lệch ngay khi bạn bấm Tự kiểm tra.',
+      no_draw: 'Giải đấu chưa có thông tin cam kết bốc thăm.',
+      dash: '—'
+    },
+    en: {
+      loading: 'Loading tournament…',
+      invalid_title: 'Invalid tournament code',
+      invalid_desc: 'The link is missing a valid 24-character code or this tournament does not exist. Check the link from the organizer.',
+      net_err_title: 'Network error',
+      net_err_desc: 'Could not load tournament data. Please check your connection and try again.',
+      retry_btn: 'Try again',
+      live_auto: 'Auto-refresh 30s',
+
+      tab_info: 'Info',
+      tab_register: 'Register',
+      tab_entries: 'Entries',
+      tab_groups: 'Groups',
+      tab_bracket: 'Bracket',
+      tab_schedule: 'Schedule',
+      tab_draw: 'Draw',
+
+      status_registration: 'Registration open',
+      status_draw: 'Draw published',
+      status_running: 'In progress',
+      status_finished: 'Finished',
+
+      kind_MD: "Men's Doubles",
+      kind_WD: "Women's Doubles",
+      kind_XD: 'Mixed Doubles',
+      kind_MS: "Men's Singles",
+      kind_WS: "Women's Singles",
+
+      rule_pair_sum: 'Pair total ≤ {max}',
+      rule_each_max: 'Each player ≤ {max}',
+
+      fmt_one_31: '1 game to 31',
+      fmt_one_21: '1 game to 21 (cap 25)',
+      fmt_bo3_21: 'Best of 3 to 21 (cap 30)',
+      fmt_bo3_15: 'Best of 3 to 15',
+      fmt_summary: 'Group of {g} (top {a}) · Group: {fg} · KO: {fk} · Final: {ff}',
+
+      lbl_date: 'Date',
+      lbl_venue: 'Venue',
+      lbl_organizer: 'Organizer',
+      lbl_status: 'Status',
+      lbl_reg_close: 'Registration deadline',
+      lbl_note: 'Note',
+      reg_countdown: '{time} left',
+      reg_closed_now: 'Registration closed',
+      events_heading: 'Events ({n})',
+      entries_count: '{n} entries',
+
+      reg_title: 'Tournament registration',
+      reg_select_event: 'Select event',
+      reg_need_login: 'Sign in with your BadminPass account to register.',
+      reg_signin_btn: 'Sign in to register',
+      reg_signing_in: 'Signing in…',
+      reg_as_account: 'Registering as: {name}',
+      reg_mode_new: 'Create new pair (get code)',
+      reg_mode_join: 'Enter partner code',
+      reg_partner_lbl: "Partner's 8-character code",
+      reg_partner_ph: 'e.g. ABCD2345',
+      reg_partner_err: 'Please enter a valid 8-character alphanumeric partner code.',
+      reg_submit_btn: 'Submit registration',
+      reg_submitting: 'Submitting…',
+      reg_ok_msg: 'Registration submitted!',
+      reg_review_msg: 'The organizer will review your entry because rating data is limited.',
+      reg_partner_code_title: 'Partner pairing code',
+      reg_partner_code_hint: 'Send this 8-character code to your partner so they can join your pair.',
+      copy_btn: 'Copy',
+      copied_toast: 'Copied',
+      err_already_reg: 'You are already registered for this event.',
+      err_over_limit: 'Rating exceeds the event limit.',
+      err_reg_closed: 'Registration is closed.',
+      err_generic: 'Could not register. Please try again.',
+
+      seed_tag: 'Seed {n}',
+      rating_sum: 'Total: {n}',
+      cert_low: 'Low certainty',
+      cert_medium: 'Medium certainty',
+      cert_high: 'High certainty',
+      self_rated: 'self-rated',
+      entry_review: 'Under review',
+      entry_rejected: 'Rejected',
+      no_entries: 'No entries yet for this event.',
+
+      group_title: 'Group {name}',
+      col_rank: '#',
+      col_team: 'Entry',
+      col_played: 'P',
+      col_won: 'W',
+      col_lost: 'L',
+      col_gdiff: 'G+/-',
+      col_pdiff: 'P+/-',
+      group_matches: 'Group matches',
+      no_groups: 'No group tables yet.',
+
+      no_bracket: 'No knockout bracket yet.',
+      round_final: 'Final',
+      round_sf: 'Semifinals',
+      round_qf: 'Quarterfinals',
+      round_n: 'Round {n}',
+      from_1: '1st {g}',
+      from_2: '2nd {g}',
+      from_3: '3rd {g}',
+      from_n: '{n}th {g}',
+      slot_tbd: 'TBD',
+
+      m_scheduled: 'Scheduled',
+      m_playing: 'Live',
+      m_done: 'Done',
+      m_walkover: 'Walkover',
+      court_lbl: 'Court {c}',
+
+      filter_all_events: 'All events',
+      filter_only_mine: 'Only my matches',
+      no_matches: 'No matching fixtures.',
+
+      draw_title: 'Fair Draw Verification (SHA-256)',
+      draw_before: 'The organizer published this commitment hash before the draw. Once drawn, the seed will appear here for independent verification.',
+      draw_after: 'Draw completed at {at}. Verify the hash right on your device.',
+      draw_hash_lbl: 'Committed SHA-256 hash',
+      draw_seed_lbl: 'Revealed seed',
+      draw_verify_btn: 'Verify myself',
+      draw_match_ok: 'Exact match! SHA-256(seed) equals the pre-draw hash.',
+      draw_match_fail: 'Mismatch! SHA-256(seed) does not match the committed hash.',
+      draw_computed_lbl: 'SHA-256(seed) computed on your device',
+      draw_no_subtle: 'Your browser cannot run crypto.subtle here (HTTPS required).',
+      draw_explain_title: 'Why does this prove the draw was not altered?',
+      draw_explain_body: 'SHA-256 is a one-way cryptographic hash: changing even a single character of the seed produces a completely different hash. Because the organizer locked the hash before the draw and then revealed the seed used to generate groups and brackets, any tampering would immediately cause a mismatch.',
+      no_draw: 'No draw commitment available yet.',
+      dash: '—'
+    },
+    ja: {
+      loading: '大会情報を読み込み中です…',
+      invalid_title: '大会コードが無効です',
+      invalid_desc: 'URLに24文字のコードがないか、大会が見つかりません。主催者からのリンクをご確認ください。',
+      net_err_title: '通信エラーが発生しました',
+      net_err_desc: '大会データを読み込めませんでした。通信状況をご確認のうえ再試行してください。',
+      retry_btn: '再試行',
+      live_auto: '30秒ごとに更新',
+
+      tab_info: '概要',
+      tab_register: 'エントリー',
+      tab_entries: '出場一覧',
+      tab_groups: '予選リーグ',
+      tab_bracket: 'トーナメント',
+      tab_schedule: 'コート予定',
+      tab_draw: '抽選検証',
+
+      status_registration: 'エントリー受付中',
+      status_draw: '組み合わせ確定',
+      status_running: '試合進行中',
+      status_finished: '大会終了',
+
+      kind_MD: '男子ダブルス',
+      kind_WD: '女子ダブルス',
+      kind_XD: '混合ダブルス',
+      kind_MS: '男子シングルス',
+      kind_WS: '女子シングルス',
+
+      rule_pair_sum: 'ペア合計 ≤ {max}',
+      rule_each_max: '各選手 ≤ {max}',
+
+      fmt_one_31: '31点1ゲーム',
+      fmt_one_21: '21点1ゲーム（上限25）',
+      fmt_bo3_21: '21点3ゲーム（上限30）',
+      fmt_bo3_15: '15点3ゲーム',
+      fmt_summary: '{g}組リーグ（上位{a}通過）· 予選:{fg} · 決勝T:{fk} · 決勝:{ff}',
+
+      lbl_date: '開催日',
+      lbl_venue: '会場',
+      lbl_organizer: '主催',
+      lbl_status: '状況',
+      lbl_reg_close: '締切',
+      lbl_note: '備考',
+      reg_countdown: '残り {time}',
+      reg_closed_now: 'エントリーは締め切られました',
+      events_heading: '種目一覧（{n}）',
+      entries_count: '{n}組',
+
+      reg_title: '大会エントリー',
+      reg_select_event: '種目を選択してください',
+      reg_need_login: 'エントリーするにはBadminPassにログインしてください。',
+      reg_signin_btn: 'ログインしてエントリー',
+      reg_signing_in: 'ログイン中です…',
+      reg_as_account: 'アカウント：{name}',
+      reg_mode_new: '新規ペア作成（コード発行）',
+      reg_mode_join: 'ペアコードを入力',
+      reg_partner_lbl: 'パートナーの8桁コード',
+      reg_partner_ph: '例：ABCD2345',
+      reg_partner_err: '8桁の英数字コードを入力してください。',
+      reg_submit_btn: 'エントリーを確定',
+      reg_submitting: '送信中です…',
+      reg_ok_msg: 'エントリーを受け付けました。',
+      reg_review_msg: 'レベルデータが少ないため、運営が確認します。',
+      reg_partner_code_title: 'パートナー共有コード',
+      reg_partner_code_hint: 'この8桁のコードをパートナーへ送って入力してもらうとペアが成立します。',
+      copy_btn: 'コピー',
+      copied_toast: 'コピーしました',
+      err_already_reg: 'この種目にはすでにエントリー済みです。',
+      err_over_limit: '種目のレベル上限を超えています。',
+      err_reg_closed: 'エントリー受付は終了しました。',
+      err_generic: '送信できませんでした。もう一度お試しください。',
+
+      seed_tag: '第{n}シード',
+      rating_sum: '合計：{n}',
+      cert_low: '信頼度：低',
+      cert_medium: '信頼度：中',
+      cert_high: '信頼度：高',
+      self_rated: '自己申告',
+      entry_review: '運営確認中',
+      entry_rejected: '対象外',
+      no_entries: 'この種目の出場組はまだありません。',
+
+      group_title: '{name}組',
+      col_rank: '順',
+      col_team: '組',
+      col_played: '試',
+      col_won: '勝',
+      col_lost: '敗',
+      col_gdiff: 'G差',
+      col_pdiff: '点差',
+      group_matches: 'リーグ戦の試合',
+      no_groups: '予選リーグはまだ公開されていません。',
+
+      no_bracket: 'トーナメント表はまだ公開されていません。',
+      round_final: '決勝',
+      round_sf: '準決勝',
+      round_qf: '準々決勝',
+      round_n: '{n}回戦',
+      from_1: '{g}組1位',
+      from_2: '{g}組2位',
+      from_3: '{g}組3位',
+      from_n: '{g}組{n}位',
+      slot_tbd: '未定',
+
+      m_scheduled: '待機中',
+      m_playing: '試合中',
+      m_done: '終了',
+      m_walkover: '棄権',
+      court_lbl: 'コート{c}',
+
+      filter_all_events: 'すべての種目',
+      filter_only_mine: '自分の試合のみ',
+      no_matches: '該当する試合はありません。',
+
+      draw_title: '抽選の公正性検証（SHA-256）',
+      draw_before: '運営は抽選前にハッシュ値を公開しています。抽選後、ここにシード値が公開され誰でも検証できます。',
+      draw_after: '抽選時刻：{at}。ご自身の端末でハッシュ値を照合できます。',
+      draw_hash_lbl: '事前公開ハッシュ（SHA-256）',
+      draw_seed_lbl: '公開されたシード値（seed）',
+      draw_verify_btn: '自分で検証する',
+      draw_match_ok: '一致しました！SHA-256(seed)が事前公開ハッシュと完全に同じです。',
+      draw_match_fail: '不一致です！SHA-256(seed)が事前公開ハッシュと異なります。',
+      draw_computed_lbl: '端末で計算したSHA-256(seed)',
+      draw_no_subtle: 'この環境ではcrypto.subtleを利用できません（HTTPSが必要です）。',
+      draw_explain_title: 'なぜこれで抽選結果の改ざんがないと証明できるのですか？',
+      draw_explain_body: 'SHA-256は一方向ハッシュ関数で、シード値を1文字でも変えると別のハッシュ値になります。抽選前にハッシュ値を固定し、後からシード値を公開して組み合わせを生成するため、運営が後から結果を操作すると照合時に必ず不一致になります。',
+      no_draw: '抽選のハッシュ情報はまだありません。',
+      dash: '—'
+    }
+  };
+
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved && T[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('en') === 0) return 'en';
+    return 'vi';
+  }
+
+  var lang = detectLang();
+
+  function t(key, vars) {
+    var dict = T[lang] || T.vi;
+    var str = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (T.vi[key] || key);
+    if (vars) {
+      var keys = Object.keys(vars);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        str = str.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return str;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function setLang(next) {
+    if (!T[next]) return;
+    lang = next;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    renderLangBar();
+    renderAll();
+  }
+
+  /* Trạng thái ứng dụng */
+  var state = {
+    view: 'loading', // loading | invalid | netError | ready
+    token: '',
+    tourney: null,
+    tab: 'info',
+    eventId: '',
+    scheduleEventId: 'all',
+    onlyMine: false,
+    me: null,
+    idToken: null,
+    signingIn: false,
+    regEventId: '',
+    regPairMode: 'new', // new | join
+    regPartnerInput: '',
+    regSubmitting: false,
+    regResult: null,
+    regError: '',
+    verifyResult: null, // null | {ok, computed, noSubtle}
+    lastFetchedAt: 0,
+    refreshing: false
+  };
+
+  var regTimer = null;
+  var pollTimer = null;
+  var toastTimer = null;
+
+  /* Helpers DOM an toàn (không dùng innerHTML cho dữ liệu máy chủ) */
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    if (props) {
+      var keys = Object.keys(props);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var v = props[k];
+        if (v === undefined || v === null) continue;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'disabled') node.disabled = !!v;
+        else if (k === 'checked') node.checked = !!v;
+        else if (k === 'value') node.value = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      }
+    }
+    if (children) {
+      for (var j = 0; j < children.length; j++) {
+        var c = children[j];
+        if (c === null || c === undefined || c === false) continue;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node && node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function showToast(msg) {
+    var old = document.getElementById('bp-toast');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var node = el('div', { id: 'bp-toast', className: 'toast', text: msg });
+    document.body.appendChild(node);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    }, 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(t('copied_toast'));
+      }, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = el('textarea', { value: text });
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(t('copied_toast')); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function sha256Hex(str) {
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) {
+      return Promise.reject(new Error('NO_SUBTLE'));
+    }
+    var bytes = new TextEncoder().encode(String(str));
+    return crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+      var arr = new Uint8Array(buf);
+      var hex = '';
+      for (var i = 0; i < arr.length; i++) {
+        hex += (arr[i] < 16 ? '0' : '') + arr[i].toString(16);
+      }
+      return hex;
+    });
+  }
+
+  /* Query params cho mock */
+  function getQueryParam(name) {
+    try {
+      return new URLSearchParams(location.search || '').get(name);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function isMockMode() {
+    // Dữ liệu giả chỉ dùng khi thử trên máy (localhost / mở tệp), không chạy trên trang thật
+    if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) return false;
+    return getQueryParam('mock') === '1';
+  }
+
+  /* Dữ liệu giả cho ?mock=1: 2 nội dung, mỗi nội dung 8 đội, 2 bảng, nhánh 4 đội, đủ 4 trạng thái trận */
+  var mockCache = null;
+
+  function buildMockTournament() {
+    var statusOverride = getQueryParam('status');
+    var validStatuses = { registration: 1, draw: 1, running: 1, finished: 1 };
+    var st = validStatuses[statusOverride] ? statusOverride : 'running';
+    var mockSeed = 'badminpass-q3-open-2026-draw-seed-9f4a2c';
+
+    var makeEvent1 = function () {
+      return {
+        id: 'e1',
+        name: 'Đôi nam hạng B',
+        kind: 'MD',
+        rule: { type: 'pair_sum', max: 2200 },
+        format: { groupSize: 4, advance: 2, games: { group: 'one_31', ko: 'one_31', final: 'bo3_21' } },
+        entries: [
+          { id: 'n1', seed: 1, club: 'CLB Phú Thọ', status: 'ok', players: [
+            { name: 'An Smash', rating: 1090, certainty: 'high', selfRated: false },
+            { name: 'Bình Trần', rating: 1070, certainty: 'high', selfRated: false }
+          ], ratingSum: 2160 },
+          { id: 'n2', seed: null, club: 'CLB Tân Bình', status: 'ok', players: [
+            { name: 'Cường Lê', rating: 1050, certainty: 'medium', selfRated: false },
+            { name: 'Dũng Phạm', rating: 1040, certainty: 'high', selfRated: false }
+          ], ratingSum: 2090 },
+          { id: 'n3', seed: null, club: 'CLB Quận 3', status: 'review', players: [
+            { name: 'Hải Nguyễn', rating: 1060, certainty: 'low', selfRated: true },
+            { name: 'Khoa Võ', rating: 1020, certainty: 'low', selfRated: false }
+          ], ratingSum: 2080 },
+          { id: 'n4', seed: null, club: null, status: 'ok', players: [
+            { name: 'Long Đặng', rating: 1000, certainty: 'medium', selfRated: false },
+            { name: 'Minh Bùi', rating: 990, certainty: 'medium', selfRated: false }
+          ], ratingSum: 1990 },
+          { id: 'n5', seed: 2, club: 'CLB Kỳ Hòa', status: 'ok', players: [
+            { name: 'Nam Hoàng', rating: 1100, certainty: 'high', selfRated: false },
+            { name: 'Phong Đỗ', rating: 1080, certainty: 'high', selfRated: false }
+          ], ratingSum: 2180 },
+          { id: 'n6', seed: null, club: 'CLB Phú Nhuận', status: 'ok', players: [
+            { name: 'Quân Ngô', rating: 1070, certainty: 'high', selfRated: false },
+            { name: 'Sơn Lý', rating: 1030, certainty: 'medium', selfRated: false }
+          ], ratingSum: 2100 },
+          { id: 'n7', seed: null, club: 'CLB Bình Thạnh', status: 'ok', players: [
+            { name: 'Tâm Vũ', rating: 1030, certainty: 'medium', selfRated: false },
+            { name: 'Tuấn Hồ', rating: 1010, certainty: 'low', selfRated: true }
+          ], ratingSum: 2040 },
+          { id: 'n8', seed: null, club: 'CLB Gò Vấp', status: 'rejected', players: [
+            { name: 'Vinh Trương', rating: 980, certainty: 'high', selfRated: false },
+            { name: 'Yến Phan', rating: 970, certainty: 'medium', selfRated: false }
+          ], ratingSum: 1950 }
+        ],
+        groups: [
+          {
+            name: 'A',
+            table: [
+              { entry: 'n1', played: 3, won: 3, lost: 0, gamesDiff: 3, pointsDiff: 24, rank: 1 },
+              { entry: 'n2', played: 3, won: 2, lost: 1, gamesDiff: 1, pointsDiff: 9, rank: 2 },
+              { entry: 'n3', played: 3, won: 1, lost: 2, gamesDiff: -1, pointsDiff: -11, rank: 3 },
+              { entry: 'n4', played: 3, won: 0, lost: 3, gamesDiff: -3, pointsDiff: -22, rank: 4 }
+            ],
+            matches: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6']
+          },
+          {
+            name: 'B',
+            table: [
+              { entry: 'n5', played: 3, won: 3, lost: 0, gamesDiff: 3, pointsDiff: 27, rank: 1 },
+              { entry: 'n6', played: 3, won: 2, lost: 1, gamesDiff: 1, pointsDiff: 6, rank: 2 },
+              { entry: 'n7', played: 3, won: 1, lost: 2, gamesDiff: -1, pointsDiff: -8, rank: 3 },
+              { entry: 'n8', played: 3, won: 0, lost: 3, gamesDiff: -3, pointsDiff: -25, rank: 4 }
+            ],
+            matches: ['m7', 'm8', 'm9', 'm10', 'm11', 'm12']
+          }
+        ],
+        bracket: [
+          [
+            { id: 'k1', a: 'n1', b: 'n6', fromA: 'A1', fromB: 'B2', match: 'm13' },
+            { id: 'k2', a: 'n5', b: 'n2', fromA: 'B1', fromB: 'A2', match: 'm14' }
+          ],
+          [
+            { id: 'k3', a: 'n1', b: null, fromA: 'BK1', fromB: 'BK2', match: 'm15' }
+          ]
+        ],
+        matches: [
+          { id: 'm1', a: 'n1', b: 'n2', court: '1', time: '08:00', status: 'done', games: [[31, 24]], winner: 'a' },
+          { id: 'm2', a: 'n3', b: 'n4', court: '2', time: '08:00', status: 'done', games: [[31, 25]], winner: 'a' },
+          { id: 'm3', a: 'n1', b: 'n3', court: '1', time: '08:30', status: 'done', games: [[31, 21]], winner: 'a' },
+          { id: 'm4', a: 'n2', b: 'n4', court: '2', time: '08:30', status: 'done', games: [[31, 23]], winner: 'a' },
+          { id: 'm5', a: 'n1', b: 'n4', court: '1', time: '09:00', status: 'done', games: [[31, 24]], winner: 'a' },
+          { id: 'm6', a: 'n2', b: 'n3', court: '2', time: '09:00', status: 'done', games: [[31, 23]], winner: 'a' },
+          { id: 'm7', a: 'n5', b: 'n6', court: '3', time: '08:00', status: 'done', games: [[31, 22]], winner: 'a' },
+          { id: 'm8', a: 'n7', b: 'n8', court: '4', time: '08:00', status: 'walkover', games: [], winner: 'a' },
+          { id: 'm9', a: 'n5', b: 'n7', court: '3', time: '08:30', status: 'done', games: [[31, 23]], winner: 'a' },
+          { id: 'm10', a: 'n6', b: 'n8', court: '4', time: '08:30', status: 'done', games: [[31, 19]], winner: 'a' },
+          { id: 'm11', a: 'n5', b: 'n8', court: '3', time: '09:00', status: 'done', games: [[31, 21]], winner: 'a' },
+          { id: 'm12', a: 'n6', b: 'n7', court: '4', time: '09:00', status: 'done', games: [[31, 28]], winner: 'a' },
+          { id: 'm13', a: 'n1', b: 'n6', court: '1', time: '09:45', status: 'done', games: [[31, 26]], winner: 'a' },
+          { id: 'm14', a: 'n5', b: 'n2', court: '2', time: '09:45', status: 'playing', games: [[24, 22]], winner: null },
+          { id: 'm15', a: 'n1', b: null, court: '1', time: '10:30', status: 'scheduled', games: [], winner: null }
+        ]
+      };
+    };
+
+    var makeEvent2 = function () {
+      return {
+        id: 'e2',
+        name: 'Đôi nam nữ phong trào',
+        kind: 'XD',
+        rule: { type: 'each_max', max: 1150 },
+        format: { groupSize: 4, advance: 2, games: { group: 'one_21', ko: 'one_31', final: 'bo3_15' } },
+        entries: [
+          { id: 'x1', seed: 1, club: 'CLB Phú Thọ', status: 'ok', players: [
+            { name: 'An Smash', rating: 1090, certainty: 'high', selfRated: false },
+            { name: 'Lan Chi', rating: 1040, certainty: 'high', selfRated: false }
+          ], ratingSum: 2130 },
+          { id: 'x2', seed: null, club: 'CLB Tân Bình', status: 'ok', players: [
+            { name: 'Đức Anh', rating: 1080, certainty: 'medium', selfRated: false },
+            { name: 'Mai Phương', rating: 1010, certainty: 'medium', selfRated: false }
+          ], ratingSum: 2090 },
+          { id: 'x3', seed: null, club: 'CLB Quận 10', status: 'review', players: [
+            { name: 'Hùng Kiệt', rating: 1030, certainty: 'low', selfRated: true },
+            { name: 'Ngọc Hân', rating: 990, certainty: 'low', selfRated: true }
+          ], ratingSum: 2020 },
+          { id: 'x4', seed: null, club: null, status: 'ok', players: [
+            { name: 'Khang Duy', rating: 980, certainty: 'medium', selfRated: false },
+            { name: 'Oanh Trần', rating: 960, certainty: 'medium', selfRated: false }
+          ], ratingSum: 1940 },
+          { id: 'x5', seed: 2, club: 'CLB Kỳ Hòa', status: 'ok', players: [
+            { name: 'Phúc Lâm', rating: 1120, certainty: 'high', selfRated: false },
+            { name: 'Quỳnh Như', rating: 1020, certainty: 'high', selfRated: false }
+          ], ratingSum: 2140 },
+          { id: 'x6', seed: null, club: 'CLB Bình Thạnh', status: 'ok', players: [
+            { name: 'Thịnh Phát', rating: 1060, certainty: 'high', selfRated: false },
+            { name: 'Thảo Vy', rating: 1000, certainty: 'medium', selfRated: false }
+          ], ratingSum: 2060 },
+          { id: 'x7', seed: null, club: 'CLB Quận 3', status: 'ok', players: [
+            { name: 'Trung Kiên', rating: 1010, certainty: 'medium', selfRated: false },
+            { name: 'Uyên Nhi', rating: 980, certainty: 'low', selfRated: false }
+          ], ratingSum: 1990 },
+          { id: 'x8', seed: null, club: 'CLB Phú Nhuận', status: 'ok', players: [
+            { name: 'Việt Hoàng', rating: 970, certainty: 'medium', selfRated: false },
+            { name: 'Xuân Mai', rating: 950, certainty: 'high', selfRated: false }
+          ], ratingSum: 1920 }
+        ],
+        groups: [
+          {
+            name: 'A',
+            table: [
+              { entry: 'x1', played: 2, won: 2, lost: 0, gamesDiff: 2, pointsDiff: 12, rank: 1 },
+              { entry: 'x2', played: 2, won: 1, lost: 1, gamesDiff: 0, pointsDiff: 2, rank: 2 },
+              { entry: 'x3', played: 2, won: 1, lost: 1, gamesDiff: 0, pointsDiff: -3, rank: 3 },
+              { entry: 'x4', played: 2, won: 0, lost: 2, gamesDiff: -2, pointsDiff: -11, rank: 4 }
+            ],
+            matches: ['xm1', 'xm2', 'xm3', 'xm4', 'xm5', 'xm6']
+          },
+          {
+            name: 'B',
+            table: [
+              { entry: 'x5', played: 2, won: 2, lost: 0, gamesDiff: 2, pointsDiff: 14, rank: 1 },
+              { entry: 'x6', played: 2, won: 1, lost: 1, gamesDiff: 0, pointsDiff: 3, rank: 2 },
+              { entry: 'x7', played: 2, won: 1, lost: 1, gamesDiff: 0, pointsDiff: -4, rank: 3 },
+              { entry: 'x8', played: 2, won: 0, lost: 2, gamesDiff: -2, pointsDiff: -13, rank: 4 }
+            ],
+            matches: ['xm7', 'xm8', 'xm9', 'xm10', 'xm11', 'xm12']
+          }
+        ],
+        bracket: [
+          [
+            { id: 'xk1', a: null, b: null, fromA: 'A1', fromB: 'B2', match: null },
+            { id: 'xk2', a: null, b: null, fromA: 'B1', fromB: 'A2', match: null }
+          ],
+          [
+            { id: 'xk3', a: null, b: null, fromA: 'BK1', fromB: 'BK2', match: null }
+          ]
+        ],
+        matches: [
+          { id: 'xm1', a: 'x1', b: 'x2', court: '3', time: '09:20', status: 'done', games: [[21, 16]], winner: 'a' },
+          { id: 'xm2', a: 'x3', b: 'x4', court: '4', time: '09:20', status: 'done', games: [[21, 17]], winner: 'a' },
+          { id: 'xm3', a: 'x1', b: 'x3', court: '3', time: '09:50', status: 'done', games: [[21, 14]], winner: 'a' },
+          { id: 'xm4', a: 'x2', b: 'x4', court: '4', time: '09:50', status: 'done', games: [[21, 14]], winner: 'a' },
+          { id: 'xm5', a: 'x1', b: 'x4', court: '3', time: '10:15', status: 'playing', games: [[12, 9]], winner: null },
+          { id: 'xm6', a: 'x2', b: 'x3', court: '4', time: '10:15', status: 'scheduled', games: [], winner: null },
+          { id: 'xm7', a: 'x5', b: 'x6', court: '5', time: '09:20', status: 'done', games: [[21, 15]], winner: 'a' },
+          { id: 'xm8', a: 'x7', b: 'x8', court: '6', time: '09:20', status: 'done', games: [[21, 16]], winner: 'a' },
+          { id: 'xm9', a: 'x5', b: 'x7', court: '5', time: '09:50', status: 'done', games: [[21, 13]], winner: 'a' },
+          { id: 'xm10', a: 'x6', b: 'x8', court: '6', time: '09:50', status: 'done', games: [[21, 12]], winner: 'a' },
+          { id: 'xm11', a: 'x5', b: 'x8', court: '5', time: '10:15', status: 'scheduled', games: [], winner: null },
+          { id: 'xm12', a: 'x6', b: 'x7', court: '6', time: '10:15', status: 'scheduled', games: [], winner: null }
+        ]
+      };
+    };
+
+    var tourney = {
+      name: 'Giải Phong trào Quận 3 mở rộng 2026',
+      date: '2026-12-20',
+      venue: 'Nhà thi đấu Q3',
+      organizer: 'CLB Phú Thọ',
+      status: st,
+      regCloseAt: Date.now() + (st === 'registration' ? 26 * 3600 * 1000 : -3600 * 1000),
+      note: 'Lệ phí 200.000đ/VĐV, nộp tại sân trước giờ khai mạc 30 phút.',
+      events: [makeEvent1(), makeEvent2()],
+      draw: {
+        hash: '',
+        seed: st === 'registration' ? null : mockSeed,
+        at: st === 'registration' ? null : (Date.now() - 2 * 3600 * 1000)
+      }
+    };
+
+    return sha256Hex(mockSeed).then(function (hex) {
+      tourney.draw.hash = hex;
+      return tourney;
+    }, function () {
+      tourney.draw.hash = '0000000000000000000000000000000000000000000000000000000000000000';
+      return tourney;
+    });
+  }
+
+  /* Một hàm api(body) duy nhất */
+  function api(body) {
+    if (isMockMode()) {
+      var ready = mockCache ? Promise.resolve(mockCache) : buildMockTournament().then(function (obj) {
+        mockCache = obj;
+        return obj;
+      });
+      return ready.then(function (tourney) {
+        return new Promise(function (resolve, reject) {
+          setTimeout(function () {
+            if (!body.action) {
+              resolve({ ok: true, t: JSON.parse(JSON.stringify(tourney)) });
+              return;
+            }
+            if (body.action === 'register') {
+              if (tourney.status !== 'registration') {
+                var eClosed = new Error('REG_CLOSED');
+                eClosed.status = 410;
+                eClosed.code = 'REG_CLOSED';
+                reject(eClosed);
+                return;
+              }
+              if (body.partnerCode === 'OVER9999') {
+                var eOver = new Error('OVER_LIMIT');
+                eOver.status = 403;
+                eOver.code = 'OVER_LIMIT';
+                eOver.detail = 'Tổng trình 2260 vượt 2200';
+                reject(eOver);
+                return;
+              }
+              var ev = tourney.events.find(function (x) { return x.id === body.eventId; });
+              var isDbl = ev && isDoublesKind(ev.kind);
+              var res = {
+                ok: true,
+                entry: { id: 'n_mock_' + Date.now(), status: body.partnerCode ? 'ok' : 'review' }
+              };
+              if (isDbl && !body.partnerCode) {
+                res.partnerCode = 'ABCD2345';
+              }
+              resolve(res);
+              return;
+            }
+            var eUnk = new Error('UNKNOWN');
+            eUnk.code = 'UNKNOWN';
+            reject(eUnk);
+          }, 140);
+        });
+      });
+    }
+
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data || data.ok === false) {
+          var err = new Error((data && data.code) || ('HTTP_' + res.status));
+          err.status = res.status;
+          err.code = (data && data.code) || '';
+          err.detail = (data && data.detail) || '';
+          err.isNetwork = false;
+          throw err;
+        }
+        return data;
+      });
+    }, function (netErr) {
+      var err = new Error('NETWORK');
+      err.isNetwork = true;
+      err.cause = netErr;
+      throw err;
+    });
+  }
+
+  /* Hàm tiện ích nghiệp vụ */
+  function isDoublesKind(kind) {
+    return kind === 'MD' || kind === 'WD' || kind === 'XD';
+  }
+
+  function ruleText(rule) {
+    if (!rule) return t('dash');
+    if (rule.type === 'pair_sum') return t('rule_pair_sum', { max: rule.max });
+    if (rule.type === 'each_max') return t('rule_each_max', { max: rule.max });
+    return t('dash');
+  }
+
+  function gameFmtText(code) {
+    if (!code) return t('dash');
+    return t('fmt_' + code);
+  }
+
+  function statusBadgeClass(st) {
+    if (st === 'running' || st === 'registration') return 'badge badge-pri';
+    if (st === 'draw') return 'badge badge-info';
+    return 'badge';
+  }
+
+  function formatCountdown(ms) {
+    var sec = Math.max(0, Math.floor(ms / 1000));
+    var d = Math.floor(sec / 86400);
+    var h = Math.floor((sec % 86400) / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    if (d > 0) return d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+    return pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+
+  function formatDateTime(ts) {
+    if (!ts) return t('dash');
+    try {
+      var d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return t('dash');
+      var loc = lang === 'ja' ? 'ja-JP' : (lang === 'en' ? 'en-US' : 'vi-VN');
+      return d.toLocaleString(loc, { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch (e) {
+      return String(ts);
+    }
+  }
+
+  function getSelectedEvent() {
+    var evs = (state.tourney && Array.isArray(state.tourney.events)) ? state.tourney.events : [];
+    if (!evs.length) return null;
+    for (var i = 0; i < evs.length; i++) {
+      if (evs[i].id === state.eventId) return evs[i];
+    }
+    state.eventId = evs[0].id;
+    return evs[0];
+  }
+
+  function buildEntryMap(ev) {
+    var map = {};
+    var entries = (ev && Array.isArray(ev.entries)) ? ev.entries : [];
+    for (var i = 0; i < entries.length; i++) {
+      map[entries[i].id] = entries[i];
+    }
+    return map;
+  }
+
+  function buildMatchMap(ev) {
+    var map = {};
+    var matches = (ev && Array.isArray(ev.matches)) ? ev.matches : [];
+    for (var i = 0; i < matches.length; i++) {
+      map[matches[i].id] = matches[i];
+    }
+    return map;
+  }
+
+  function entryDisplayName(entry) {
+    if (!entry || !Array.isArray(entry.players) || !entry.players.length) return t('slot_tbd');
+    var names = [];
+    for (var i = 0; i < entry.players.length; i++) {
+      if (entry.players[i] && entry.players[i].name) names.push(entry.players[i].name);
+    }
+    var base = names.join(' / ');
+    return entry.seed ? ('[' + entry.seed + '] ' + base) : base;
+  }
+
+  function formatFromSlot(code) {
+    if (!code) return t('slot_tbd');
+    var m = String(code).trim().match(/^([A-Za-z])(\d+)$/);
+    if (m) {
+      var g = m[1].toUpperCase();
+      var r = parseInt(m[2], 10);
+      if (r === 1) return t('from_1', { g: g });
+      if (r === 2) return t('from_2', { g: g });
+      if (r === 3) return t('from_3', { g: g });
+      return t('from_n', { g: g, n: r });
+    }
+    return String(code);
+  }
+
+  function entryContainsPlayer(entry, cardName) {
+    if (!entry || !cardName || !Array.isArray(entry.players)) return false;
+    var target = String(cardName).trim().toLowerCase();
+    for (var i = 0; i < entry.players.length; i++) {
+      var nm = entry.players[i] && entry.players[i].name;
+      if (nm && String(nm).trim().toLowerCase() === target) return true;
+    }
+    return false;
+  }
+
+  function availableTabs() {
+    var list = ['info'];
+    if (state.tourney && state.tourney.status === 'registration') {
+      list.push('register');
+    }
+    list.push('entries', 'groups', 'bracket', 'schedule', 'draw');
+    return list;
+  }
+
+  /* Thanh ngôn ngữ, tiêu đề giải và thanh tab */
+  function renderLangBar() {
+    var bar = document.getElementById('lang-bar');
+    clearNode(bar);
+    var opts = [
+      { code: 'vi', label: 'VI' },
+      { code: 'en', label: 'EN' },
+      { code: 'ja', label: '日本語' }
+    ];
+    for (var i = 0; i < opts.length; i++) {
+      (function (opt) {
+        bar.appendChild(el('button', {
+          type: 'button',
+          className: 'lang-btn' + (lang === opt.code ? ' on' : ''),
+          'aria-pressed': lang === opt.code ? 'true' : 'false',
+          text: opt.label,
+          onClick: function () { setLang(opt.code); }
+        }));
+      })(opts[i]);
+    }
+  }
+
+  function renderHeader() {
+    var livePill = document.getElementById('live-pill');
+    var hero = document.getElementById('hero');
+    var tabsEl = document.getElementById('tabs');
+    clearNode(hero);
+    clearNode(tabsEl);
+
+    if (state.view !== 'ready' || !state.tourney) {
+      livePill.style.display = 'none';
+      return;
+    }
+
+    var tr = state.tourney;
+    if (tr.status === 'running') {
+      livePill.style.display = 'inline-flex';
+      clearNode(livePill);
+      livePill.appendChild(el('span', { className: 'dot-live', 'aria-hidden': 'true' }));
+      livePill.appendChild(el('span', { text: t('live_auto') }));
+    } else {
+      livePill.style.display = 'none';
+    }
+
+    hero.appendChild(el('div', { className: 'hero-head' }, [
+      el('h1', { className: 'hero-title', text: tr.name || '' }),
+      el('div', { className: 'hero-meta' }, [
+        el('span', { className: statusBadgeClass(tr.status), text: t('status_' + tr.status) }),
+        tr.date ? el('span', { text: tr.date }) : null,
+        tr.venue ? el('span', { text: '· ' + tr.venue }) : null
+      ])
+    ]));
+
+    var tabs = availableTabs();
+    if (tabs.indexOf(state.tab) < 0) state.tab = 'info';
+
+    for (var i = 0; i < tabs.length; i++) {
+      (function (tb) {
+        tabsEl.appendChild(el('button', {
+          type: 'button',
+          className: 'tab-btn' + (state.tab === tb ? ' on' : ''),
+          'aria-current': state.tab === tb ? 'page' : null,
+          text: t('tab_' + tb),
+          onClick: function () {
+            state.tab = tb;
+            renderAll();
+          }
+        }));
+      })(tabs[i]);
+    }
+  }
+
+  function buildEventSelector(activeId, onPick, includeAll) {
+    var evs = (state.tourney && Array.isArray(state.tourney.events)) ? state.tourney.events : [];
+    var bar = el('div', { className: 'ev-pills' });
+    if (includeAll) {
+      bar.appendChild(el('button', {
+        type: 'button',
+        className: 'ev-pill' + (activeId === 'all' ? ' on' : ''),
+        text: t('filter_all_events'),
+        onClick: function () { onPick('all'); }
+      }));
+    }
+    for (var i = 0; i < evs.length; i++) {
+      (function (ev) {
+        bar.appendChild(el('button', {
+          type: 'button',
+          className: 'ev-pill' + (activeId === ev.id ? ' on' : ''),
+          text: ev.name || ev.id,
+          onClick: function () { onPick(ev.id); }
+        }));
+      })(evs[i]);
+    }
+    return bar;
+  }
+
+  /* Component hiển thị một trận đấu (dùng chung cho Vòng bảng và Lịch sân) */
+  function buildMatchCard(m, entryMap, extraEventLabel) {
+    var entA = m.a ? entryMap[m.a] : null;
+    var entB = m.b ? entryMap[m.b] : null;
+    var nameA = entA ? entryDisplayName(entA) : t('slot_tbd');
+    var nameB = entB ? entryDisplayName(entB) : t('slot_tbd');
+    var games = Array.isArray(m.games) ? m.games : [];
+
+    var headLeft = [];
+    if (m.time) headLeft.push(el('strong', { text: String(m.time) }));
+    if (m.court) headLeft.push(el('span', { className: 'badge', text: t('court_lbl', { c: m.court }) }));
+    if (extraEventLabel) headLeft.push(el('span', { className: 'badge badge-info', text: extraEventLabel }));
+
+    var statusNode;
+    if (m.status === 'playing') {
+      statusNode = el('span', { className: 'badge badge-pri' }, [
+        el('span', { className: 'dot-live', 'aria-hidden': 'true' }),
+        el('span', { text: t('m_playing') })
+      ]);
+    } else if (m.status === 'walkover') {
+      statusNode = el('span', { className: 'badge badge-warn', text: t('m_walkover') });
+    } else if (m.status === 'done') {
+      statusNode = el('span', { className: 'badge', text: t('m_done') });
+    } else {
+      statusNode = el('span', { className: 'badge', text: t('m_scheduled') });
+    }
+
+    var scoresA = [];
+    var scoresB = [];
+    for (var gi = 0; gi < games.length; gi++) {
+      var g = games[gi];
+      if (Array.isArray(g) && g.length >= 2) {
+        scoresA.push(el('span', { className: 'g-sc', text: String(g[0]) }));
+        scoresB.push(el('span', { className: 'g-sc', text: String(g[1]) }));
+      }
+    }
+
+    return el('div', { className: 'match-card' + (m.status === 'playing' ? ' playing' : '') }, [
+      el('div', { className: 'match-head' }, [
+        el('div', { className: 'row' }, headLeft),
+        statusNode
+      ]),
+      el('div', { className: 'm-side' + (m.winner === 'a' ? ' win' : '') }, [
+        el('div', { className: 'm-team', text: nameA }),
+        scoresA.length ? el('div', { className: 'm-scores' }, scoresA) : null
+      ]),
+      el('div', { className: 'm-side' + (m.winner === 'b' ? ' win' : '') }, [
+        el('div', { className: 'm-team', text: nameB }),
+        scoresB.length ? el('div', { className: 'm-scores' }, scoresB) : null
+      ])
+    ]);
+  }
+
+  /* ==================== TAB 1: THÔNG TIN ==================== */
+  function stopRegCountdown() {
+    if (regTimer) { clearInterval(regTimer); regTimer = null; }
+  }
+
+  function startRegCountdown() {
+    stopRegCountdown();
+    var tr = state.tourney;
+    if (!tr || !tr.regCloseAt) return;
+    function tick() {
+      var node = document.getElementById('reg-cd');
+      if (!node) return;
+      var rem = Number(tr.regCloseAt) - Date.now();
+      if (rem <= 0) {
+        node.textContent = t('reg_closed_now');
+        stopRegCountdown();
+      } else {
+        node.textContent = t('reg_countdown', { time: formatCountdown(rem) });
+      }
+    }
+    tick();
+    regTimer = setInterval(tick, 1000);
+  }
+
+  function renderInfoTab(root) {
+    var tr = state.tourney;
+    var infoRows = [
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_date') }),
+        el('span', { className: 'kv-v', text: tr.date || t('dash') })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_venue') }),
+        el('span', { className: 'kv-v', text: tr.venue || t('dash') })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_organizer') }),
+        el('span', { className: 'kv-v', text: tr.organizer || t('dash') })
+      ]),
+      el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_status') }),
+        el('span', { className: 'kv-v' }, [
+          el('span', { className: statusBadgeClass(tr.status), text: t('status_' + tr.status) })
+        ])
+      ])
+    ];
+
+    if (tr.regCloseAt) {
+      var rem = Number(tr.regCloseAt) - Date.now();
+      infoRows.push(el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_reg_close') }),
+        el('span', { className: 'kv-v' }, [
+          el('div', { text: formatDateTime(tr.regCloseAt) }),
+          el('div', {
+            id: 'reg-cd',
+            className: 'mut',
+            text: rem > 0 ? t('reg_countdown', { time: formatCountdown(rem) }) : t('reg_closed_now')
+          })
+        ])
+      ]));
+    }
+
+    if (tr.note) {
+      infoRows.push(el('div', { className: 'kv' }, [
+        el('span', { className: 'kv-k', text: t('lbl_note') }),
+        el('span', { className: 'kv-v', text: tr.note })
+      ]));
+    }
+
+    root.appendChild(el('div', { className: 'card' }, infoRows));
+
+    var evs = Array.isArray(tr.events) ? tr.events : [];
+    var evNodes = [el('h2', { text: t('events_heading', { n: evs.length }) })];
+    for (var i = 0; i < evs.length; i++) {
+      var ev = evs[i];
+      var fmt = ev.format || {};
+      var gm = fmt.games || {};
+      var fmtLine = t('fmt_summary', {
+        g: fmt.groupSize || t('dash'),
+        a: fmt.advance || t('dash'),
+        fg: gameFmtText(gm.group),
+        fk: gameFmtText(gm.ko),
+        ff: gameFmtText(gm.final)
+      });
+      evNodes.push(el('div', { className: 'event-item' }, [
+        el('div', { className: 'row-between' }, [
+          el('strong', { text: ev.name || '' }),
+          el('span', { className: 'badge badge-pri', text: t('kind_' + ev.kind) })
+        ]),
+        el('div', { className: 'row mt-8' }, [
+          el('span', { className: 'badge badge-info', text: ruleText(ev.rule) }),
+          el('span', { className: 'badge', text: t('entries_count', { n: (ev.entries || []).length }) })
+        ]),
+        el('p', { className: 'mut mt-8', text: fmtLine })
+      ]));
+    }
+    root.appendChild(el('div', { className: 'card' }, evNodes));
+    startRegCountdown();
+  }
+
+  /* ==================== TAB 2: ĐĂNG KÝ ==================== */
+  function renderRegisterTab(root) {
+    var tr = state.tourney;
+    var evs = Array.isArray(tr.events) ? tr.events : [];
+    if (!state.regEventId && evs.length) state.regEventId = evs[0].id;
+
+    var curEv = null;
+    for (var i = 0; i < evs.length; i++) {
+      if (evs[i].id === state.regEventId) { curEv = evs[i]; break; }
+    }
+    if (!curEv && evs.length) { curEv = evs[0]; state.regEventId = curEv.id; }
+
+    var children = [el('h2', { text: t('reg_title') })];
+
+    if (!state.idToken) {
+      children.push(el('p', { className: 'mut', text: t('reg_need_login') }));
+      if (state.regError) {
+        children.push(el('div', { className: 'err-box', role: 'alert', text: state.regError }));
+      }
+      children.push(el('button', {
+        type: 'button',
+        className: 'btn mt-8',
+        disabled: state.signingIn,
+        text: state.signingIn ? t('reg_signing_in') : t('reg_signin_btn'),
+        onClick: handleSignIn
+      }));
+      root.appendChild(el('div', { className: 'card' }, children));
+      return;
+    }
+
+    if (state.me && state.me.cardName) {
+      children.push(el('p', { className: 'mut', text: t('reg_as_account', { name: state.me.cardName }) }));
+    }
+
+    children.push(el('div', { className: 'label', text: t('reg_select_event') }));
+    children.push(buildEventSelector(state.regEventId, function (id) {
+      state.regEventId = id;
+      state.regResult = null;
+      state.regError = '';
+      renderTabBody();
+    }, false));
+
+    if (curEv) {
+      children.push(el('div', { className: 'event-item' }, [
+        el('div', { className: 'row-between' }, [
+          el('strong', { text: curEv.name }),
+          el('span', { className: 'badge badge-pri', text: t('kind_' + curEv.kind) })
+        ]),
+        el('div', { className: 'mut mt-8', text: ruleText(curEv.rule) })
+      ]));
+
+      if (isDoublesKind(curEv.kind)) {
+        children.push(el('div', { className: 'seg' }, [
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (state.regPairMode === 'new' ? ' on' : ''),
+            text: t('reg_mode_new'),
+            onClick: function () {
+              state.regPairMode = 'new';
+              state.regError = '';
+              renderTabBody();
+            }
+          }),
+          el('button', {
+            type: 'button',
+            className: 'seg-btn' + (state.regPairMode === 'join' ? ' on' : ''),
+            text: t('reg_mode_join'),
+            onClick: function () {
+              state.regPairMode = 'join';
+              state.regError = '';
+              renderTabBody();
+            }
+          })
+        ]));
+
+        if (state.regPairMode === 'join') {
+          children.push(el('label', { className: 'label', 'for': 'inp-partner', text: t('reg_partner_lbl') }));
+          children.push(el('input', {
+            type: 'text',
+            id: 'inp-partner',
+            className: 'code-input',
+            maxlength: '8',
+            placeholder: t('reg_partner_ph'),
+            value: state.regPartnerInput,
+            onInput: function (e) {
+              var clean = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+              state.regPartnerInput = clean;
+              e.target.value = clean;
+            }
+          }));
+        }
+      }
+    }
+
+    if (state.regError) {
+      children.push(el('div', { className: 'err-box', role: 'alert', text: state.regError }));
+    }
+
+    children.push(el('button', {
+      type: 'button',
+      className: 'btn mt-12',
+      disabled: !curEv || state.regSubmitting,
+      text: state.regSubmitting ? t('reg_submitting') : t('reg_submit_btn'),
+      onClick: handleRegisterSubmit
+    }));
+
+    if (state.regResult) {
+      var res = state.regResult;
+      children.push(el('div', { className: 'ok-box mt-12', text: t('reg_ok_msg') }));
+      if (res.entry && res.entry.status === 'review') {
+        children.push(el('div', { className: 'notice', text: t('reg_review_msg') }));
+      }
+      if (res.partnerCode) {
+        children.push(el('div', { className: 'partner-code-box' }, [
+          el('div', { className: 'mut', text: t('reg_partner_code_title') }),
+          el('div', { className: 'partner-code-val', text: String(res.partnerCode) }),
+          el('p', { className: 'mut', text: t('reg_partner_code_hint') }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-sec btn-sm mt-8',
+            text: t('copy_btn'),
+            onClick: function () { copyText(String(res.partnerCode)); }
+          })
+        ]));
+      }
+    }
+
+    root.appendChild(el('div', { className: 'card' }, children));
+  }
+
+  /* ==================== TAB 3: DANH SÁCH ==================== */
+  function renderEntriesTab(root) {
+    root.appendChild(buildEventSelector(state.eventId, function (id) {
+      state.eventId = id;
+      renderTabBody();
+    }, false));
+
+    var ev = getSelectedEvent();
+    if (!ev) return;
+    var entries = Array.isArray(ev.entries) ? ev.entries : [];
+
+    var cardChildren = [
+      el('div', { className: 'row-between' }, [
+        el('h2', { text: ev.name || '' }),
+        el('span', { className: 'badge badge-info', text: ruleText(ev.rule) })
+      ])
+    ];
+
+    if (!entries.length) {
+      cardChildren.push(el('p', { className: 'mut', text: t('no_entries') }));
+    } else {
+      for (var i = 0; i < entries.length; i++) {
+        var ent = entries[i];
+        var cls = 'entry-card' + (ent.status === 'review' ? ' review' : (ent.status === 'rejected' ? ' rejected' : ''));
+        var topBadges = [];
+        if (ent.seed) topBadges.push(el('span', { className: 'badge badge-pri', text: t('seed_tag', { n: ent.seed }) }));
+        if (ent.club) topBadges.push(el('span', { className: 'badge', text: ent.club }));
+        if (ent.status === 'review') topBadges.push(el('span', { className: 'badge badge-warn', text: t('entry_review') }));
+        if (ent.status === 'rejected') topBadges.push(el('span', { className: 'badge badge-err', text: t('entry_rejected') }));
+
+        var rightSum = (isDoublesKind(ev.kind) && ent.ratingSum !== undefined && ent.ratingSum !== null)
+          ? el('span', { className: 'badge badge-info', text: t('rating_sum', { n: ent.ratingSum }) })
+          : null;
+
+        var rows = [];
+        if (topBadges.length || rightSum) {
+          rows.push(el('div', { className: 'row-between', style: 'margin-bottom:6px' }, [
+            el('div', { className: 'row' }, topBadges),
+            rightSum
+          ]));
+        }
+
+        var players = Array.isArray(ent.players) ? ent.players : [];
+        for (var p = 0; p < players.length; p++) {
+          var pl = players[p];
+          var pMeta = [];
+          if (pl.rating !== undefined && pl.rating !== null) {
+            pMeta.push(el('span', { className: 'badge', text: String(pl.rating) }));
+          }
+          if (pl.certainty) {
+            var cCls = pl.certainty === 'low' ? 'badge badge-warn' : 'badge';
+            pMeta.push(el('span', { className: cCls, text: t('cert_' + pl.certainty) }));
+          }
+          if (pl.selfRated) {
+            pMeta.push(el('span', { className: 'badge badge-warn', text: t('self_rated') }));
+          }
+          rows.push(el('div', { className: 'player-line' }, [
+            el('span', { className: 'player-name', text: pl.name || '' }),
+            el('div', { className: 'row' }, pMeta)
+          ]));
+        }
+        cardChildren.push(el('div', { className: cls }, rows));
+      }
+    }
+
+    root.appendChild(el('div', { className: 'card' }, cardChildren));
+  }
+
+  /* ==================== TAB 4: VÒNG BẢNG ==================== */
+  function renderGroupsTab(root) {
+    root.appendChild(buildEventSelector(state.eventId, function (id) {
+      state.eventId = id;
+      renderTabBody();
+    }, false));
+
+    var ev = getSelectedEvent();
+    if (!ev) return;
+    var groups = Array.isArray(ev.groups) ? ev.groups : [];
+    if (!groups.length) {
+      root.appendChild(el('div', { className: 'card' }, [
+        el('p', { className: 'mut', text: t('no_groups') })
+      ]));
+      return;
+    }
+
+    var entryMap = buildEntryMap(ev);
+    var matchMap = buildMatchMap(ev);
+    var advance = (ev.format && Number(ev.format.advance)) || 0;
+
+    for (var gi = 0; gi < groups.length; gi++) {
+      var grp = groups[gi];
+      var tableRows = Array.isArray(grp.table) ? grp.table.slice() : [];
+      tableRows.sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+
+      var tbody = el('tbody');
+      for (var ri = 0; ri < tableRows.length; ri++) {
+        var r = tableRows[ri];
+        var ent = entryMap[r.entry];
+        var isAdv = advance > 0 && r.rank && r.rank <= advance;
+        var gDiff = (r.gamesDiff > 0 ? '+' : '') + String(r.gamesDiff || 0);
+        var pDiff = (r.pointsDiff > 0 ? '+' : '') + String(r.pointsDiff || 0);
+        tbody.appendChild(el('tr', { className: isAdv ? 'adv' : '' }, [
+          el('td', { text: String(r.rank || (ri + 1)) }),
+          el('td', { text: entryDisplayName(ent) }),
+          el('td', { text: String(r.played || 0) }),
+          el('td', { text: String(r.won || 0) }),
+          el('td', { text: String(r.lost || 0) }),
+          el('td', { text: gDiff }),
+          el('td', { text: pDiff })
+        ]));
+      }
+
+      var tbl = el('table', null, [
+        el('thead', null, [
+          el('tr', null, [
+            el('th', { text: t('col_rank') }),
+            el('th', { text: t('col_team') }),
+            el('th', { text: t('col_played') }),
+            el('th', { text: t('col_won') }),
+            el('th', { text: t('col_lost') }),
+            el('th', { text: t('col_gdiff') }),
+            el('th', { text: t('col_pdiff') })
+          ])
+        ]),
+        tbody
+      ]);
+
+      var cardChildren = [
+        el('h2', { text: t('group_title', { name: grp.name || '' }) }),
+        el('div', { className: 'tbl-wrap' }, [tbl])
+      ];
+
+      var gmIds = Array.isArray(grp.matches) ? grp.matches : [];
+      if (gmIds.length) {
+        cardChildren.push(el('h3', { className: 'mut mt-8', text: t('group_matches') }));
+        for (var mi = 0; mi < gmIds.length; mi++) {
+          var m = matchMap[gmIds[mi]];
+          if (m) cardChildren.push(buildMatchCard(m, entryMap, null));
+        }
+      }
+
+      root.appendChild(el('div', { className: 'card' }, cardChildren));
+    }
+  }
+
+  /* ==================== TAB 5: NHÁNH LOẠI TRỰC TIẾP ==================== */
+  function roundTitle(roundIdx, totalRounds, slotsLen) {
+    if (roundIdx === totalRounds - 1 && slotsLen === 1) return t('round_final');
+    if (roundIdx === totalRounds - 2 && slotsLen === 2) return t('round_sf');
+    if (roundIdx === totalRounds - 3 && slotsLen === 4) return t('round_qf');
+    return t('round_n', { n: roundIdx + 1 });
+  }
+
+  function renderBracketTab(root) {
+    root.appendChild(buildEventSelector(state.eventId, function (id) {
+      state.eventId = id;
+      renderTabBody();
+    }, false));
+
+    var ev = getSelectedEvent();
+    if (!ev) return;
+    var rounds = Array.isArray(ev.bracket) ? ev.bracket : [];
+    if (!rounds.length) {
+      root.appendChild(el('div', { className: 'card' }, [
+        el('p', { className: 'mut', text: t('no_bracket') })
+      ]));
+      return;
+    }
+
+    var entryMap = buildEntryMap(ev);
+    var matchMap = buildMatchMap(ev);
+    var grid = el('div', { className: 'bracket-grid' });
+    grid.style.gridTemplateColumns = 'repeat(' + rounds.length + ', minmax(228px, 1fr))';
+
+    for (var r = 0; r < rounds.length; r++) {
+      var slots = Array.isArray(rounds[r]) ? rounds[r] : [];
+      var slotsWrap = el('div', { className: 'br-slots' });
+
+      for (var s = 0; s < slots.length; s++) {
+        var slot = slots[s];
+        var m = slot.match ? matchMap[slot.match] : null;
+        var entA = slot.a ? entryMap[slot.a] : (m && m.a ? entryMap[m.a] : null);
+        var entB = slot.b ? entryMap[slot.b] : (m && m.b ? entryMap[m.b] : null);
+        var lblA = entA ? entryDisplayName(entA) : formatFromSlot(slot.fromA);
+        var lblB = entB ? entryDisplayName(entB) : formatFromSlot(slot.fromB);
+
+        var games = (m && Array.isArray(m.games)) ? m.games : [];
+        var scA = [];
+        var scB = [];
+        for (var gi = 0; gi < games.length; gi++) {
+          if (Array.isArray(games[gi]) && games[gi].length >= 2) {
+            scA.push(el('span', { className: 'g-sc', text: String(games[gi][0]) }));
+            scB.push(el('span', { className: 'g-sc', text: String(games[gi][1]) }));
+          }
+        }
+
+        var metaLeft = [];
+        if (m && m.time) metaLeft.push(m.time);
+        if (m && m.court) metaLeft.push(t('court_lbl', { c: m.court }));
+
+        var metaRight = null;
+        if (m && m.status === 'playing') {
+          metaRight = el('span', { className: 'row' }, [
+            el('span', { className: 'dot-live', 'aria-hidden': 'true' }),
+            el('span', { text: t('m_playing') })
+          ]);
+        } else if (m && m.status === 'walkover') {
+          metaRight = el('span', { text: t('m_walkover') });
+        }
+
+        slotsWrap.appendChild(el('div', { className: 'br-box' + (m && m.status === 'playing' ? ' playing' : '') }, [
+          (metaLeft.length || metaRight) ? el('div', { className: 'br-meta' }, [
+            el('span', { text: metaLeft.join(' · ') }),
+            metaRight
+          ]) : null,
+          el('div', { className: 'br-row' + (m && m.winner === 'a' ? ' win' : '') + (!entA ? ' tbd' : '') }, [
+            el('span', { className: 'm-team', text: lblA }),
+            scA.length ? el('div', { className: 'm-scores' }, scA) : null
+          ]),
+          el('div', { className: 'br-row' + (m && m.winner === 'b' ? ' win' : '') + (!entB ? ' tbd' : '') }, [
+            el('span', { className: 'm-team', text: lblB }),
+            scB.length ? el('div', { className: 'm-scores' }, scB) : null
+          ])
+        ]));
+      }
+
+      grid.appendChild(el('div', { className: 'br-col' }, [
+        el('div', { className: 'br-round-title', text: roundTitle(r, rounds.length, slots.length) }),
+        slotsWrap
+      ]));
+    }
+
+    root.appendChild(el('div', { className: 'card' }, [
+      el('h2', { text: ev.name || '' }),
+      el('div', { className: 'bracket-scroll', id: 'bracket-scroll' }, [grid])
+    ]));
+  }
+
+  /* ==================== TAB 6: LỊCH SÂN ==================== */
+  function renderScheduleTab(root) {
+    var tr = state.tourney;
+    var evs = Array.isArray(tr.events) ? tr.events : [];
+
+    root.appendChild(buildEventSelector(state.scheduleEventId, function (id) {
+      state.scheduleEventId = id;
+      renderTabBody();
+    }, true));
+
+    // Bộ lọc "Chỉ trận của tôi" chỉ hiện khi BP.me() có cardName
+    var myName = (state.me && state.me.cardName) ? String(state.me.cardName).trim() : '';
+    if (myName) {
+      root.appendChild(el('div', { className: 'mt-8' }, [
+        el('label', { className: 'filter-toggle' }, [
+          el('input', {
+            type: 'checkbox',
+            checked: state.onlyMine,
+            onChange: function (e) {
+              state.onlyMine = !!e.target.checked;
+              renderTabBody();
+            }
+          }),
+          el('span', { text: t('filter_only_mine') + ' (' + myName + ')' })
+        ])
+      ]));
+    }
+
+    var allItems = [];
+    for (var i = 0; i < evs.length; i++) {
+      var ev = evs[i];
+      if (state.scheduleEventId !== 'all' && ev.id !== state.scheduleEventId) continue;
+      var eMap = buildEntryMap(ev);
+      var ms = Array.isArray(ev.matches) ? ev.matches : [];
+      for (var j = 0; j < ms.length; j++) {
+        var m = ms[j];
+        if (myName && state.onlyMine) {
+          var inA = entryContainsPlayer(eMap[m.a], myName);
+          var inB = entryContainsPlayer(eMap[m.b], myName);
+          if (!inA && !inB) continue;
+        }
+        allItems.push({ m: m, ev: ev, eMap: eMap });
+      }
+    }
+
+    // Sắp theo giờ tăng dần, rồi theo sân tăng dần (số học nếu là số)
+    allItems.sort(function (x, y) {
+      var tx = String(x.m.time || '99:99');
+      var ty = String(y.m.time || '99:99');
+      if (tx !== ty) return tx < ty ? -1 : 1;
+      var cx = parseInt(x.m.court, 10);
+      var cy = parseInt(y.m.court, 10);
+      if (!isNaN(cx) && !isNaN(cy) && cx !== cy) return cx - cy;
+      return String(x.m.court || '').localeCompare(String(y.m.court || ''));
+    });
+
+    if (!allItems.length) {
+      root.appendChild(el('div', { className: 'card' }, [
+        el('p', { className: 'mut', text: t('no_matches') })
+      ]));
+      return;
+    }
+
+    var listCard = [];
+    for (var k = 0; k < allItems.length; k++) {
+      var item = allItems[k];
+      listCard.push(buildMatchCard(item.m, item.eMap, state.scheduleEventId === 'all' ? item.ev.name : null));
+    }
+    root.appendChild(el('div', { className: 'card' }, listCard));
+  }
+
+  /* ==================== TAB 7: BỐC THĂM ==================== */
+  function handleVerifyDraw() {
+    var draw = state.tourney && state.tourney.draw;
+    if (!draw || !draw.seed) return;
+    sha256Hex(draw.seed).then(function (computed) {
+      var expected = String(draw.hash || '').trim().toLowerCase();
+      state.verifyResult = {
+        ok: computed.toLowerCase() === expected,
+        computed: computed,
+        noSubtle: false
+      };
+      renderTabBody();
+    }, function () {
+      state.verifyResult = { ok: false, computed: '', noSubtle: true };
+      renderTabBody();
+    });
+  }
+
+  function renderDrawTab(root) {
+    var draw = state.tourney && state.tourney.draw;
+    if (!draw || !draw.hash) {
+      root.appendChild(el('div', { className: 'card' }, [
+        el('p', { className: 'mut', text: t('no_draw') })
+      ]));
+      return;
+    }
+
+    var hasSeed = !!draw.seed;
+    var cardChildren = [
+      el('h2', { text: t('draw_title') }),
+      el('p', {
+        className: 'mut',
+        text: hasSeed ? t('draw_after', { at: formatDateTime(draw.at) }) : t('draw_before')
+      }),
+      el('div', { className: 'row-between mt-12' }, [
+        el('strong', { text: t('draw_hash_lbl') }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-sec btn-sm',
+          text: t('copy_btn'),
+          onClick: function () { copyText(String(draw.hash)); }
+        })
+      ]),
+      el('div', { className: 'mono-box', text: String(draw.hash) })
+    ];
+
+    if (hasSeed) {
+      cardChildren.push(el('div', { className: 'row-between mt-8' }, [
+        el('strong', { text: t('draw_seed_lbl') }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-sec btn-sm',
+          text: t('copy_btn'),
+          onClick: function () { copyText(String(draw.seed)); }
+        })
+      ]));
+      cardChildren.push(el('div', { className: 'mono-box', text: String(draw.seed) }));
+      cardChildren.push(el('button', {
+        type: 'button',
+        className: 'btn mt-8',
+        text: t('draw_verify_btn'),
+        onClick: handleVerifyDraw
+      }));
+
+      if (state.verifyResult) {
+        if (state.verifyResult.noSubtle) {
+          cardChildren.push(el('div', { className: 'notice', text: t('draw_no_subtle') }));
+        } else {
+          cardChildren.push(el('div', {
+            className: state.verifyResult.ok ? 'ok-box' : 'err-box',
+            text: t(state.verifyResult.ok ? 'draw_match_ok' : 'draw_match_fail')
+          }));
+          cardChildren.push(el('div', { className: 'mut mt-8', text: t('draw_computed_lbl') }));
+          cardChildren.push(el('div', { className: 'mono-box', text: state.verifyResult.computed }));
+        }
+      }
+    }
+
+    root.appendChild(el('div', { className: 'card' }, cardChildren));
+
+    root.appendChild(el('div', { className: 'card' }, [
+      el('h3', { text: t('draw_explain_title') }),
+      el('p', { className: 'mut', text: t('draw_explain_body') })
+    ]));
+  }
+
+  /* Render tổng thể */
+  function renderTabBody() {
+    var root = document.getElementById('app');
+    var prevScrollY = window.scrollY;
+    var brOld = document.getElementById('bracket-scroll');
+    var prevBrLeft = brOld ? brOld.scrollLeft : 0;
+
+    stopRegCountdown();
+    clearNode(root);
+
+    if (state.view === 'loading') {
+      root.appendChild(el('div', { className: 'card center' }, [
+        el('div', { className: 'spinner', 'aria-hidden': 'true' }),
+        el('p', { className: 'mut', text: t('loading') })
+      ]));
+      return;
+    }
+    if (state.view === 'invalid') {
+      root.appendChild(el('div', { className: 'card' }, [
+        el('h1', { text: t('invalid_title') }),
+        el('p', { className: 'mut', text: t('invalid_desc') })
+      ]));
+      return;
+    }
+    if (state.view === 'netError') {
+      root.appendChild(el('div', { className: 'card center' }, [
+        el('h1', { text: t('net_err_title') }),
+        el('p', { className: 'mut', text: t('net_err_desc') }),
+        el('button', {
+          type: 'button',
+          className: 'btn mt-12',
+          text: t('retry_btn'),
+          onClick: function () { loadTournament(false); }
+        })
+      ]));
+      return;
+    }
+
+    if (state.tab === 'info') renderInfoTab(root);
+    else if (state.tab === 'register') renderRegisterTab(root);
+    else if (state.tab === 'entries') renderEntriesTab(root);
+    else if (state.tab === 'groups') renderGroupsTab(root);
+    else if (state.tab === 'bracket') renderBracketTab(root);
+    else if (state.tab === 'schedule') renderScheduleTab(root);
+    else if (state.tab === 'draw') renderDrawTab(root);
+
+    var brNew = document.getElementById('bracket-scroll');
+    if (brNew && prevBrLeft) brNew.scrollLeft = prevBrLeft;
+    if (state.refreshing) window.scrollTo(0, prevScrollY);
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderTabBody();
+  }
+
+  /* Xác thực & đăng ký */
+  function refreshAuth() {
+    if (!window.BP) return Promise.resolve();
+    var pToken = typeof window.BP.getIdToken === 'function' ? window.BP.getIdToken() : Promise.resolve(null);
+    var pMe = typeof window.BP.me === 'function' ? window.BP.me() : Promise.resolve(null);
+    return Promise.all([
+      pToken.catch(function () { return null; }),
+      pMe.catch(function () { return null; })
+    ]).then(function (pair) {
+      state.idToken = pair[0] || null;
+      state.me = pair[1] || null;
+    });
+  }
+
+  function handleSignIn() {
+    if (state.signingIn || !window.BP || typeof window.BP.signIn !== 'function') return;
+    state.signingIn = true;
+    state.regError = '';
+    renderTabBody();
+    window.BP.signIn().then(function () {
+      state.signingIn = false;
+      return refreshAuth();
+    }).then(function () {
+      renderAll();
+    }, function () {
+      state.signingIn = false;
+      state.regError = t('err_generic');
+      renderTabBody();
+    });
+  }
+
+  function handleRegisterSubmit() {
+    if (state.regSubmitting || !state.idToken || !state.regEventId) return;
+    var evs = (state.tourney && state.tourney.events) || [];
+    var ev = null;
+    for (var i = 0; i < evs.length; i++) {
+      if (evs[i].id === state.regEventId) { ev = evs[i]; break; }
+    }
+    if (!ev) return;
+
+    var payload = {
+      token: state.token,
+      idToken: state.idToken,
+      action: 'register',
+      displayName: (state.me && state.me.cardName) || '',
+      eventId: ev.id
+    };
+
+    if (isDoublesKind(ev.kind) && state.regPairMode === 'join') {
+      var code = String(state.regPartnerInput || '').trim().toUpperCase();
+      if (!PARTNER_RE.test(code)) {
+        state.regError = t('reg_partner_err');
+        renderTabBody();
+        return;
+      }
+      payload.partnerCode = code;
+    }
+
+    state.regSubmitting = true;
+    state.regError = '';
+    state.regResult = null;
+    renderTabBody();
+
+    api(payload).then(function (res) {
+      state.regSubmitting = false;
+      state.regResult = res;
+      state.regPartnerInput = '';
+      renderTabBody();
+    }, function (err) {
+      state.regSubmitting = false;
+      var code = (err && err.code) || '';
+      if (code === 'ALREADY_REGISTERED' || (err && err.status === 409)) {
+        state.regError = t('err_already_reg');
+      } else if (code === 'OVER_LIMIT' || (err && err.status === 403)) {
+        state.regError = (err && err.detail) ? String(err.detail) : t('err_over_limit');
+      } else if (code === 'REG_CLOSED' || (err && err.status === 410)) {
+        state.regError = t('err_reg_closed');
+        loadTournament(true);
+      } else {
+        state.regError = t('err_generic');
+      }
+      renderTabBody();
+    });
+  }
+
+  /* Tự động tải lại mỗi 30s khi giải đang "running" và trang đang hiện */
+  function syncPolling() {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+    if (state.view === 'ready' && state.tourney && state.tourney.status === 'running') {
+      pollTimer = setInterval(function () {
+        if (document.visibilityState === 'visible' && !state.refreshing) {
+          loadTournament(true);
+        }
+      }, REFRESH_MS);
+    }
+  }
+
+  function loadTournament(silent) {
+    if (silent && state.refreshing) return;
+    if (silent) {
+      state.refreshing = true;
+    } else {
+      state.view = 'loading';
+      renderAll();
+    }
+
+    var savedScrollY = window.scrollY;
+    var brEl = document.getElementById('bracket-scroll');
+    var savedBrLeft = brEl ? brEl.scrollLeft : 0;
+
+    api({ token: state.token }).then(function (res) {
+      var prevSeed = state.tourney && state.tourney.draw && state.tourney.draw.seed;
+      state.tourney = res.t;
+      state.lastFetchedAt = Date.now();
+      state.view = 'ready';
+
+      var newSeed = state.tourney && state.tourney.draw && state.tourney.draw.seed;
+      if (prevSeed !== newSeed) state.verifyResult = null;
+
+      if (state.tourney && state.tourney.name) {
+        document.title = state.tourney.name + ' — BadminPass';
+      }
+
+      renderAll();
+      if (silent) {
+        var brAfter = document.getElementById('bracket-scroll');
+        if (brAfter && savedBrLeft) brAfter.scrollLeft = savedBrLeft;
+        window.scrollTo(0, savedScrollY);
+      }
+      state.refreshing = false;
+      syncPolling();
+    }, function (err) {
+      state.refreshing = false;
+      if (silent) return; // Lỗi khi tự cập nhật ngầm: giữ nguyên màn hình hiện tại
+      if (err && (err.code === 'NOT_FOUND' || err.status === 404)) {
+        state.view = 'invalid';
+      } else {
+        state.view = 'netError';
+      }
+      renderAll();
+    });
+  }
+
+  function initFlow() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    // Link lời mời giải (máy chủ tạo dạng giai.html?t=<mã>): đổi sang #<mã> như link chia sẻ
+    if (!raw) {
+      var qt = '';
+      try { qt = new URLSearchParams(location.search || '').get('t') || ''; } catch (e) {}
+      if (TOKEN_RE.test(qt)) {
+        raw = qt;
+        try { history.replaceState(null, '', location.pathname + '#' + qt); } catch (e) {}
+      }
+    }
+    if (!raw && isMockMode()) {
+      raw = 'MockTourney2026BadminPas';
+    }
+    if (!TOKEN_RE.test(raw)) {
+      state.view = 'invalid';
+      renderAll();
+      return;
+    }
+    state.token = raw;
+    refreshAuth().then(function () {
+      loadTournament(false);
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && state.view === 'ready' && state.tourney && state.tourney.status === 'running') {
+      if (Date.now() - state.lastFetchedAt >= REFRESH_MS) {
+        loadTournament(true);
+      }
+    }
+  });
+
+  window.addEventListener('hashchange', initFlow);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.documentElement.lang = lang;
+    renderLangBar();
+    initFlow();
+  });
+})();
+</script>
+
+<!-- Đăng nhập thật: dùng chung phiên Firebase với trang Tài khoản; chưa đăng nhập → account.html rồi quay lại. -->
+<script id="bp-auth">
+(function () {
+  if (/[?&]mock=/.test(location.search)) return;
+  var CFG = { apiKey: 'AIzaSyD6pwjKcMohBIO0_sDUWbW7F-71ssd_Q7c', authDomain: (window.BPFailover ? BPFailover.authDomain('app.badminpass.com') : 'app.badminpass.com'), projectId: 'badminpass',
+    storageBucket: 'badminpass.firebasestorage.app', messagingSenderId: '265176121584', appId: '1:265176121584:web:2db950b7795111e32b8235' };
+  var SDK = 'https://www.gstatic.com/firebasejs/13.4.0/', ready = null, meCache = null;
+  function load() {
+    if (!ready) {
+      ready = Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]).then(function (m) {
+        var auth = m[1].getAuth(m[0].initializeApp(CFG));
+        return new Promise(function (res) { var done = false; m[1].onAuthStateChanged(auth, function () { if (!done) { done = true; res(auth); } }); });
+      });
+      ready.catch(function () { ready = null; });
+    }
+    return ready;
+  }
+  function tok() { return load().then(function (a) { return a.currentUser ? a.currentUser.getIdToken() : null; }); }
+  var token = function () { return (location.hash || '').replace(/^#/, ''); };
+  window.BP = {
+    getIdToken: tok,
+    me: function () {
+      if (meCache) return Promise.resolve(meCache);
+      return tok().then(function (id) {
+        if (!id) return null;
+        return fetch('https://api.badminpass.com/api/public/tournament', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token(), idToken: id, action: 'me' }) })
+          .then(function (r) { return r.json(); }).then(function (j) {
+            return load().then(function (a) {
+              var gName = a.currentUser && a.currentUser.displayName ? String(a.currentUser.displayName).slice(0, 40) : '';
+              meCache = j && j.ok ? { cardName: j.me.cardName || gName, rating: j.me.rating } : null; return meCache;
+            });
+          }, function () { return null; });
+      });
+    },
+    signIn: function () { location.href = 'account.html?next=giai&gt=' + encodeURIComponent(token()); return new Promise(function () {}); }
+  };
+})();
+</script>
+<!-- Bản giả xác thực để thử giao diện (chỉ khi URL có ?mock=…) -->
+<script id="bp-stub">
+(function () {
+  if (window.BP) return;
+  // Khi test ?mock=1&status=registration bắt đầu ở trạng thái chưa đăng nhập để thử nút Đăng nhập;
+  // ở trạng thái running mặc định đã có cardName để thử ngay bộ lọc "Chỉ trận của tôi".
+  var isRegMock = /[?&]status=registration\b/.test(location.search || '');
+  var signedIn = !isRegMock && /[?&]mock=1\b/.test(location.search || '');
+  window.BP = {
+    getIdToken: function () {
+      return Promise.resolve(signedIn ? 'test-token' : null);
+    },
+    me: function () {
+      return Promise.resolve(signedIn ? { cardName: 'An Smash' } : null);
+    },
+    signIn: function () {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          signedIn = true;
+          resolve();
+        }, 200);
+      });
+    }
+  };
+})();
+</script>
+</body>
+</html>

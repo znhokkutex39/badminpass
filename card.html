@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BadminPass · Thẻ trình độ</title>
+<meta name="description" content="Thẻ trình độ cầu lông: Elo tính từ trận có CLB chứng kiến, không phải tự khai.">
+<!-- Ảnh và chữ xem trước khi gửi link qua Zalo, Facebook, Messenger -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="Thẻ trình độ BadminPass">
+<meta property="og:description" content="Thẻ trình độ cầu lông: Elo tính từ trận có CLB chứng kiến, không phải tự khai.">
+<meta property="og:url" content="https://app.badminpass.com/card.html">
+<meta property="og:image" content="https://app.badminpass.com/og/card-none.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--bd:#d9e5dd;--dg:#c0392b;--dg-bg:#fdecea;--ok:#118a4a;--ok-bg:#e1f5e8;--warn:#92400e;--warn-bg:#fef3c7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--ok:#4ade80;--ok-bg:#1d3a29;--warn:#fbbf24;--warn-bg:#38280b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(28px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:480px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px}
+.brand{font-weight:800;color:var(--pri);text-decoration:none;font-size:17px}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:12px 0}
+.kicker{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0}
+h1{font-size:26px;margin:2px 0 10px;overflow-wrap:anywhere}
+.level{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier{font-size:30px;font-weight:800;color:var(--tc,var(--pri))}
+.card.hero{border-top:6px solid var(--tc,var(--pri))}
+.who{display:flex;align-items:center;gap:14px;margin-top:6px}
+.who h1{margin:0}
+.ava{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:var(--tc,var(--pri));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:.02em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts button,.acts a{flex:1 1 140px;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--pri);background:var(--card);color:var(--pri);border-radius:10px;padding:10px 12px;min-height:46px;cursor:pointer;text-align:center;text-decoration:none}
+.acts .main{background:var(--pri);color:#fff}
+#img-box{margin-top:12px}
+#img-box img{width:100%;border-radius:12px;border:1px solid var(--bd);display:block}
+#img-box p{margin:8px 0 0}
+.elo{font-size:16px;font-weight:700}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-top:8px}
+.chip.high{background:var(--ok-bg);color:var(--ok)}
+.chip.medium{background:var(--warn-bg);color:var(--warn)}
+.chip.low{background:var(--dg-bg);color:var(--dg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{color:var(--mut);font-size:13px}
+h2{font-size:16px;margin:0 0 8px}
+ul.recent{list-style:none;margin:0;padding:0}
+ul.recent li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:15px}
+ul.recent li:first-child{border-top:0}
+.w{color:var(--ok);font-weight:700}
+.l{color:var(--dg);font-weight:700}
+.mut{color:var(--mut);font-size:14px}
+p{margin:6px 0}
+a{color:var(--pri)}
+.msg{border-radius:12px;padding:14px;background:var(--dg-bg);color:var(--dg)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cta a{flex:1 1 180px;text-align:center;font-weight:700;text-decoration:none;border:1px solid var(--pri);border-radius:10px;padding:11px 12px;min-height:46px}
+.cta a.main{background:var(--pri);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./">🏸 BadminPass</a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div id="main"><div class="card"><p class="mut" id="loading">…</p></div></div>
+</div>
+<script>
+'use strict';
+const API_BASE = 'https://api.badminpass.com';
+const T = {
+  vi: {
+    title: 'Thẻ trình độ', kicker: 'Thẻ trình độ BadminPass', loading: 'Đang tải thẻ…',
+    tier: { weak: 'Yếu', avg: 'Trung bình', good: 'Khá', pro: 'Giỏi' }, noTier: 'Chưa có trình độ', place1: 'Vô địch', place2: 'Á quân', place3: 'Đồng hạng ba', global: 'Điểm BadminPass: {r} ± {pm} · độ chắc chắn {c}', cert_low: 'thấp', cert_medium: 'trung bình', cert_high: 'cao', calib: 'Đã đối chiếu thước đo với {k} CLB (qua người chơi chung, giao lưu, giải).', notCalib: 'Chưa đối chiếu: mới chỉ đánh trong một nhóm CLB khép kín, điểm chưa so được với nơi khác.', selfTier: '{t} (tự đánh giá)',
+    eloNote: 'Elo {e} · tạm tính', rel: { high: 'Độ tin cậy cao', medium: 'Độ tin cậy trung bình', low: 'Độ tin cậy thấp' },
+    played: 'trận đã ghi', won: 'thắng', winRate: 'tỉ lệ thắng', clubs: 'CLB có trận', last30: '30 ngày gần đây', last30v: 'thắng {w}',
+    lastPlayed: 'Đánh gần nhất: {d}', eloAt: 'Elo cập nhật: {d}', recent: 'Trận gần đây', win: 'Thắng', loss: 'Thua', none: 'Chưa có trận nào được ghi.',
+    note: 'Kết quả do người điều hành CLB ghi trong app BadminPass, không phải VĐV tự khai. Chỉ tính các CLB đủ điều kiện: có chủ CLB, ít nhất 8 VĐV và ít nhất 3 ngày có trận. Trình độ quy từ Elo cuối buổi gần nhất ở các CLB đó (Yếu dưới 950, Trung bình đến 1050, Khá đến 1150, Giỏi từ 1150) và chỉ để tham khảo. Độ tin cậy tăng theo số trận và số CLB.',
+    peak: 'Elo cao nhất 6 tháng: {e} · {t}', peakNote: 'Ban tổ chức giải nên xếp bậc theo Elo cao nhất 6 tháng, để không ai cố tình thua cho tụt bậc.',
+    other: '+ {n} trận ở {k} CLB chưa đủ điều kiện (chưa tính)', visits: '🤝 Làm khách có CLB chứng kiến: {s} buổi ở {k} CLB · {n} trận, thắng {w} (chưa tính vào trình độ)', selfH: 'Lịch sử thi đấu ngoài CLB', selfSum: '{n} trận tự ghi · {c} được đối thủ xác nhận', selfDisp: '{d} trận bị đối thủ báo sai',
+    selfNote: 'Chỉ là lịch sử thi đấu: VĐV tự nhập trận đánh ở nơi không dùng app, đối thủ xác nhận bằng link hoặc mã QR. Không tính điểm, không ảnh hưởng Elo hay trình độ.',
+    notFound: 'Thẻ này không tồn tại hoặc VĐV đã tắt thẻ. Hãy xin VĐV link mới.', netErr: 'Không tải được thẻ. Kiểm tra mạng rồi tải lại trang.',
+    saveImg: '📷 Lưu ảnh thẻ', shareLink: '📤 Chia sẻ thẻ', making: 'Đang tạo ảnh…', imgReady: 'Ảnh thẻ đã sẵn sàng. Trên iPhone: nhấn giữ ảnh rồi chọn Lưu.', download: '⬇️ Tải ảnh', shareImg: '📤 Gửi ảnh', imgErr: 'Máy này không tạo được ảnh. Hãy chụp màn hình thẻ.', copied: 'Đã sao chép link thẻ.', scan: 'Quét mã để xem thẻ', updated: 'Cập nhật {d}', imgElo: 'Elo {e}', imgPeak: 'Cao nhất 6 tháng: {e}', imgGlobal: 'Điểm BadminPass {r} ± {pm}', proof: 'Kết quả do CLB ghi, không phải tự khai',
+    ctaCard: 'Tạo thẻ của bạn', ctaApp: 'Dùng BadminPass cho CLB', ctaFind: '🔎 Tìm CLB dùng BadminPass'
+  },
+  en: {
+    title: 'Player level card', kicker: 'BadminPass level card', loading: 'Loading card…',
+    tier: { weak: 'Beginner', avg: 'Average', good: 'Good', pro: 'Pro' }, noTier: 'No level yet', place1: 'Champion', place2: 'Runner-up', place3: 'Semi-finalist', global: 'BadminPass rating: {r} ± {pm} · {c} certainty', cert_low: 'low', cert_medium: 'medium', cert_high: 'high', calib: 'Calibrated against {k} clubs (shared players, exchanges, tournaments).', notCalib: 'Not calibrated yet: played only within one closed group of clubs, so the rating cannot be compared with elsewhere.', selfTier: '{t} (self-rated)',
+    eloNote: 'Elo {e} · provisional', rel: { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' },
+    played: 'matches recorded', won: 'won', winRate: 'win rate', clubs: 'clubs played', last30: 'Last 30 days', last30v: '{w} won',
+    lastPlayed: 'Last played: {d}', eloAt: 'Elo updated: {d}', recent: 'Recent matches', win: 'Won', loss: 'Lost', none: 'No matches recorded yet.',
+    note: 'Results are recorded by club organizers in BadminPass, not entered by the player. Only qualifying clubs count: a club with an owner, at least 8 players and matches on at least 3 days. The level comes from the latest end-of-session Elo at those clubs (Beginner below 950, Average to 1050, Good to 1150, Pro from 1150) and is for reference only. Confidence grows with more matches and more clubs.',
+    peak: 'Highest Elo in 6 months: {e} · {t}', peakNote: 'Tournament organizers should seed by the highest Elo in 6 months, so nobody can lose on purpose to drop a level.',
+    other: '+ {n} matches at {k} clubs that do not qualify yet (not counted)', visits: '🤝 Guest visits seen by a club: {s} sessions at {k} clubs · {n} matches, {w} won (not counted in the level)', selfH: 'Match history outside clubs', selfSum: '{n} self-recorded · {c} confirmed by opponents', selfDisp: '{d} reported as wrong by opponents',
+    selfNote: 'History only: the player enters matches played somewhere that does not use the app, and opponents confirm them with a link or QR code. No points; they never affect Elo or the level.',
+    notFound: 'This card does not exist or the player turned it off. Ask the player for a new link.', netErr: 'Could not load the card. Check your connection and reload.',
+    saveImg: '📷 Save card image', shareLink: '📤 Share card', making: 'Making image…', imgReady: 'Your card image is ready. On iPhone: press and hold the image, then Save.', download: '⬇️ Download image', shareImg: '📤 Send image', imgErr: 'This device could not make the image. Take a screenshot instead.', copied: 'Card link copied.', scan: 'Scan to view the card', updated: 'Updated {d}', imgElo: 'Elo {e}', imgPeak: '6-month peak: {e}', imgGlobal: 'BadminPass rating {r} ± {pm}', proof: 'Results recorded by clubs, not self-reported',
+    ctaCard: 'Make your own card', ctaApp: 'Use BadminPass for your club', ctaFind: '🔎 Find a club using BadminPass'
+  },
+  ja: {
+    title: 'レベルカード', kicker: 'BadminPass レベルカード', loading: '読み込み中…',
+    tier: { weak: '初級', avg: '中級', good: '中上級', pro: '上級' }, noTier: 'レベル未判定', place1: '優勝', place2: '準優勝', place3: '3位', global: 'BadminPass レート：{r} ± {pm}・確からしさ {c}', cert_low: '低', cert_medium: '中', cert_high: '高', calib: '{k}サークルと物差しを照合済み（共通の選手、交流戦、大会）。', notCalib: '未照合：閉じたグループ内だけの試合のため、他の場所と比べられません。', selfTier: '{t}（自己申告）',
+    eloNote: 'Elo {e}・暫定', rel: { high: '信頼度 高', medium: '信頼度 中', low: '信頼度 低' },
+    played: '記録された試合', won: '勝ち', winRate: '勝率', clubs: '試合したサークル', last30: '直近30日', last30v: '{w}勝',
+    lastPlayed: '最終プレー: {d}', eloAt: 'Elo更新: {d}', recent: '最近の試合', win: '勝ち', loss: '負け', none: 'まだ試合の記録がありません。',
+    note: '結果はサークルの幹事が BadminPass に記録したもので、本人の自己申告ではありません。対象は条件を満たすサークルのみです（管理者がいる、選手8人以上、試合のある日が3日以上）。レベルはそれらのサークルの最新の練習会終了時 Elo から換算した目安です（初級 950未満、中級 1050まで、中上級 1150まで、上級 1150以上）。試合数とサークル数が増えるほど信頼度が上がります。',
+    peak: '直近6か月の最高 Elo: {e}・{t}', peakNote: '大会では直近6か月の最高 Elo でクラス分けすると、わざと負けてレベルを下げることを防げます。',
+    other: '+ 条件未達の{k}サークルで{n}試合（未集計）', visits: '🤝 サークルでのゲスト参加：{k}サークルで{s}回・{n}試合{w}勝（レベルには未集計）', selfH: 'サークル外の試合履歴', selfSum: '自己記録 {n}試合・相手の確認済み {c}試合', selfDisp: '相手から「正しくない」と報告 {d}試合',
+    selfNote: '試合履歴の記録のみです。アプリを使っていない場所での試合を本人が入力し、対戦相手がリンクやQRコードで確認します。ポイントはなく、Elo やレベルには一切影響しません。',
+    notFound: 'このカードは存在しないか、本人が非公開にしました。新しいリンクを本人に確認してください。', netErr: 'カードを読み込めませんでした。通信状況を確認して再読み込みしてください。',
+    saveImg: '📷 カード画像を保存', shareLink: '📤 カードを共有', making: '画像を作成中…', imgReady: 'カード画像ができました。iPhone では画像を長押しして保存してください。', download: '⬇️ 画像をダウンロード', shareImg: '📤 画像を送る', imgErr: 'この端末では画像を作れませんでした。スクリーンショットをお使いください。', copied: 'カードのリンクをコピーしました。', scan: '読み取ってカードを見る', updated: '{d} 更新', imgElo: 'Elo {e}', imgPeak: '6か月最高 {e}', imgGlobal: 'BadminPass レート {r} ± {pm}', proof: 'サークルが記録した結果（自己申告ではありません）',
+    ctaCard: '自分のカードを作る', ctaApp: 'サークルで BadminPass を使う', ctaFind: '🔎 BadminPass のサークルを探す'
+  }
+};
+const LOCALE = { vi: 'vi-VN', en: 'en-GB', ja: 'ja-JP' };
+let lang = (new URLSearchParams(location.search).get('lang') || (navigator.language || 'vi').slice(0, 2));
+if (!T[lang]) lang = 'vi';
+let state = { status: 'loading', card: null };
+let token = '';
+let img = { busy: false, url: '', blob: null, err: '', msg: '' };
+const TIER_COLOR = { weak: '#0284c7', avg: '#65a30d', good: '#d97706', pro: '#e11d48' };
+function tierKey(c) { return c.tier || c.selfTier || ''; }
+function tierText(c) { return c.tier ? T[lang].tier[c.tier] : (c.selfTier ? t('selfTier', { t: T[lang].tier[c.selfTier] }) : t('noTier')); }
+function initials(name) {
+  const w = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return '?';
+  const a = Array.from(w[0])[0] || '', b = w.length > 1 ? (Array.from(w[w.length - 1])[0] || '') : (Array.from(w[0])[1] || '');
+  return (a + b).toUpperCase();
+}
+/** Link ngắn của thẻ: gửi qua Zalo/Facebook hiện ảnh và tên, trình độ (Worker trang app trả phần xem trước). */
+function shortUrl() {
+  const base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + '/' : 'https://app.badminpass.com/';
+  return base + 'c/' + token;
+}
+
+function t(k, v) {
+  let s = T[lang][k];
+  if (v) Object.keys(v).forEach(x => { s = s.split('{' + x + '}').join(v[x]); });
+  return s;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmtDate(d) {
+  if (!d) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d));
+  const dt = m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])) : new Date(d);
+  try { return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short', year: 'numeric', timeZone: m ? 'UTC' : undefined }).format(dt); } catch (e) { return String(d); }
+}
+
+function renderLangs() {
+  document.getElementById('langs').innerHTML = ['vi', 'en', 'ja'].map(l =>
+    '<button type="button" data-l="' + l + '" aria-pressed="' + (l === lang) + '">' + { vi: 'VI', en: 'EN', ja: '日本語' }[l] + '</button>').join('');
+  document.querySelectorAll('#langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; clearImg(); render(); });
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = 'BadminPass · ' + t('title');
+  renderLangs();
+  const main = document.getElementById('main');
+  if (state.status === 'loading') { main.innerHTML = '<div class="card"><p class="mut">' + esc(t('loading')) + '</p></div>'; return; }
+  if (state.status !== 'ok') {
+    main.innerHTML = '<div class="card"><div class="msg" role="alert">' + esc(t(state.status === 'notfound' ? 'notFound' : 'netErr')) + '</div>' + cta() + '</div>';
+    return;
+  }
+  const c = state.card;
+  const rate = c.played ? Math.round(c.won * 100 / c.played) + '%' : '–';
+  const tc = TIER_COLOR[tierKey(c)];
+  let h = '<div class="card hero" id="hero"' + (tc ? ' style="--tc:' + tc + '"' : '') + '><p class="kicker">' + esc(t('kicker')) + '</p>' +
+    '<div class="who"><div class="ava" aria-hidden="true">' + (/^https:\/\/api\.badminpass\.com\/a\/[A-Za-z0-9_-]{24}\.(webp|jpg)$/.test(c.avatar || '') ? '<img src="' + esc(c.avatar) + '" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">' : esc(initials(c.name))) + '</div><h1>' + esc(c.name) + '</h1></div>' +
+    '<div class="level"><span class="tier">' + esc(tierText(c)) + '</span>' +
+    (c.elo != null ? '<span class="elo">' + esc(t('eloNote', { e: c.elo + (c.pm ? ' ±' + c.pm : '') })) + '</span>' : '') + '</div>' +
+    (c.achievements && c.achievements.length ? '<div id="ach" style="margin-top:8px">' + c.achievements.map(function (a) { return '<p style="margin:2px 0;font-weight:700">' + esc((a.place === 1 ? '🥇 ' : a.place === 2 ? '🥈 ' : '🥉 ') + t('place' + a.place) + ' · ' + a.event + ' · ' + a.tournament + (a.date ? ' (' + a.date + ')' : '')) + '</p>'; }).join('') + '</div>' : '') +
+    (c.global ? '<p id="global-line" style="margin:8px 0 0;font-weight:700">' + esc(t('global', { r: c.global.rating, pm: c.global.pm, c: t('cert_' + c.global.certainty) })) + '</p><p class="mut" style="margin:2px 0 0;font-size:13px">' + esc(c.global.calibrated ? t('calib', { k: c.global.linkedClubs }) : t('notCalib')) + '</p>' : '') +
+    (c.peak6m ? '<p id="peak-line" style="margin:8px 0 0;font-weight:700">' + esc(t('peak', { e: c.peak6m.elo, t: T[lang].tier[c.peak6m.tier] || '' })) + '</p><p class="mut" style="margin:2px 0 0;font-size:13px">' + esc(t('peakNote')) + '</p>' : '') +
+    '<span class="chip ' + esc(c.reliability) + '">' + esc(T[lang].rel[c.reliability] || '') + '</span>' +
+    '<div class="grid">' +
+      '<div class="stat"><b>' + c.played + '</b><span>' + esc(t('played')) + '</span></div>' +
+      '<div class="stat"><b>' + c.won + ' · ' + rate + '</b><span>' + esc(t('won')) + ' · ' + esc(t('winRate')) + '</span></div>' +
+      '<div class="stat"><b>' + c.clubs + '</b><span>' + esc(t('clubs')) + '</span></div>' +
+      '<div class="stat"><b>' + c.last30.played + '</b><span>' + esc(t('last30')) + ' · ' + esc(t('last30v', { w: c.last30.won })) + '</span></div>' +
+    '</div>' +
+    (c.lastPlayed ? '<p class="mut" style="margin-top:12px">' + esc(t('lastPlayed', { d: fmtDate(c.lastPlayed) })) + (c.eloAt ? ' · ' + esc(t('eloAt', { d: fmtDate(c.eloAt) })) : '') + '</p>' : '') +
+    (c.other && c.other.played ? '<p class="mut" id="other-line">' + esc(t('other', { n: c.other.played, k: c.other.clubs })) + '</p>' : '') +
+    (c.visits && c.visits.sessions ? '<p class="mut" id="visits-line">' + esc(t('visits', { s: c.visits.sessions, k: c.visits.clubs, n: c.visits.played, w: c.visits.won })) + '</p>' : '') +
+    '<div class="acts"><button type="button" class="main" id="save-img"' + (img.busy ? ' disabled' : '') + '>' + esc(img.busy ? t('making') : t('saveImg')) + '</button>' +
+    '<button type="button" id="share-link">' + esc(t('shareLink')) + '</button></div>' +
+    (img.msg ? '<p class="mut" id="img-msg" role="status" style="margin:8px 0 0">' + esc(img.msg) + '</p>' : '') +
+    (img.err ? '<div class="msg" role="alert" style="margin-top:10px">' + esc(img.err) + '</div>' : '') +
+    (img.url ? '<div id="img-box"><img id="card-img" src="' + img.url + '" alt="' + esc(c.name + ' · ' + tierText(c)) + '"><p class="mut">' + esc(t('imgReady')) + '</p>' +
+      '<div class="acts"><a class="main" id="img-dl" href="' + img.url + '" download="' + esc(fileName(c)) + '">' + esc(t('download')) + '</a>' +
+      (canShareFile() ? '<button type="button" id="img-share">' + esc(t('shareImg')) + '</button>' : '') + '</div></div>' : '') +
+    '</div>';
+  h += '<div class="card"><h2>' + esc(t('recent')) + '</h2>' + (c.recent.length ? '<ul class="recent">' + c.recent.map(m =>
+    '<li><span>' + esc(fmtDate(m.date)) + '</span><span><span class="' + (m.won ? 'w' : 'l') + '">' + esc(t(m.won ? 'win' : 'loss')) + '</span>' +
+    (m.ptsFor != null && m.ptsAgainst != null ? ' · ' + m.ptsFor + '–' + m.ptsAgainst : '') + '</span></li>').join('') + '</ul>' : '<p class="mut">' + esc(t('none')) + '</p>') + '</div>';
+  const sf = c.self || { recorded: 0 };
+  if (sf.recorded) {
+    h += '<div class="card" id="self-card"><h2>' + esc(t('selfH')) + '</h2><p>' + esc(t('selfSum', { n: sf.recorded, c: sf.confirmed })) + '</p>' +
+      (sf.disputed ? '<p class="l">' + esc(t('selfDisp', { d: sf.disputed })) + '</p>' : '') +
+      (sf.recent && sf.recent.length ? '<ul class="recent">' + sf.recent.map(m =>
+        '<li><span>' + esc(fmtDate(m.date)) + (m.place ? ' · ' + esc(m.place) : '') + '</span><span><span class="' + (m.won ? 'w' : 'l') + '">' + esc(t(m.won ? 'win' : 'loss')) + '</span> · ' + m.ptsFor + '–' + m.ptsAgainst + '</span></li>').join('') + '</ul>' : '') +
+      '<p class="mut">' + esc(t('selfNote')) + '</p></div>';
+  }
+  h += '<div class="card"><p class="mut">' + esc(t('note')) + '</p>' + cta() + '</div>';
+  main.innerHTML = h;
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  on('save-img', makeImage);
+  on('share-link', shareLink);
+  on('img-share', shareImage);
+}
+
+/* ---------- Ảnh thẻ: vẽ ngay trên máy người xem (canvas), không gửi lên máy chủ ---------- */
+function fileName(c) {
+  const n = String(c.name || 'the').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'the';
+  return 'badminpass-' + n + '.png';
+}
+function canShareFile() {
+  try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File([new Uint8Array(1)], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; }
+}
+function loadQrLib() {
+  if (window.BPQR) return Promise.resolve(window.BPQR);
+  return new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = 'qr.js';
+    sc.onload = () => window.BPQR ? ok(window.BPQR) : no(new Error('qr'));
+    sc.onerror = () => no(new Error('qr'));
+    document.head.appendChild(sc);
+  });
+}
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans", "Noto Sans JP", sans-serif';
+function fitText(ctx, text, weight, max, width) {
+  let size = max;
+  ctx.font = weight + ' ' + size + 'px ' + FONT;
+  while (ctx.measureText(text).width > width && size > 20) { size -= 2; ctx.font = weight + ' ' + size + 'px ' + FONT; }
+  return size;
+}
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+/** Vẽ ảnh 1080×1350 (khổ đăng Facebook/Zalo); trả về canvas. */
+function drawCard(c, Q) {
+  const W = 1080, H = 1350, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const tc = TIER_COLOR[tierKey(c)] || '#118a4a';
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#084a29'); g.addColorStop(1, '#118a4a');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // thương hiệu
+  x.fillStyle = '#fff'; rr(x, 60, 56, 56, 56, 14); x.fill();
+  x.fillStyle = '#118a4a'; x.font = '900 36px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('B', 88, 86);
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '800 38px ' + FONT; x.fillText('BadminPass', 132, 86);
+  x.textAlign = 'right'; x.fillStyle = '#d6f0e0'; x.font = '700 28px ' + FONT; x.fillText(t('title').toUpperCase(), W - 60, 86);
+  // khung trắng (bố cục từ trên xuống; mã QR neo ở đáy khung nên không bao giờ đè lên chữ)
+  const px = 60, py = 140, pw = W - 120, ph = 1110, L = px + 48, TW = pw - 96;
+  x.fillStyle = '#fff'; rr(x, px, py, pw, ph, 36); x.fill();
+  x.fillStyle = tc; rr(x, px, py, pw, 18, 9); x.fill(); x.fillRect(px, py + 9, pw, 9);
+  // ảnh đại diện chữ cái + tên
+  x.fillStyle = tc; x.beginPath(); x.arc(px + 108, py + 118, 60, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 44px ' + FONT; x.fillText(initials(c.name), px + 108, py + 120);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#14231a';
+  fitText(x, c.name, '800', 60, pw - 240); x.fillText(c.name, px + 196, py + 140);
+  // trình độ
+  const tt = tierText(c);
+  x.fillStyle = tc; fitText(x, tt, '900', 110, TW); x.fillText(tt, L, py + 300);
+  let y = py + 370;
+  const line1 = [c.elo != null ? t('imgElo', { e: c.elo + (c.pm ? ' ±' + c.pm : '') }) : '', c.peak6m ? t('imgPeak', { e: c.peak6m.elo }) : ''].filter(Boolean).join('  ·  ');
+  if (line1) { x.fillStyle = '#14231a'; fitText(x, line1, '700', 38, TW); x.fillText(line1, L, y); y += 50; }
+  if (c.global) { const g2 = t('imgGlobal', { r: c.global.rating, pm: c.global.pm }); x.fillStyle = '#5d7066'; fitText(x, g2, '600', 30, TW); x.fillText(g2, L, y); y += 46; }
+  // 4 ô số liệu
+  y += 4;
+  const rate = c.played ? Math.round(c.won * 100 / c.played) + '%' : '–';
+  const stats = [[String(c.played), t('played')], [c.won + ' · ' + rate, t('won') + ' · ' + t('winRate')], [String(c.clubs), t('clubs')], [String(c.last30 ? c.last30.played : 0), t('last30')]];
+  const bw = (TW - 20) / 2, bh = 112;
+  stats.forEach((st, i) => {
+    const bx = L + (i % 2) * (bw + 20), by = y + Math.floor(i / 2) * (bh + 16);
+    x.fillStyle = '#f3f7f4'; rr(x, bx, by, bw, bh, 18); x.fill();
+    x.fillStyle = '#14231a'; fitText(x, st[0], '800', 48, bw - 44); x.fillText(st[0], bx + 22, by + 58);
+    x.fillStyle = '#5d7066'; fitText(x, st[1], '600', 26, bw - 44); x.fillText(st[1], bx + 22, by + 96);
+  });
+  y += 2 * bh + 16 + 52;
+  // thành tích giải (tối đa 2)
+  (c.achievements || []).slice(0, 2).forEach(a => {
+    const st = (a.place === 1 ? '🥇 ' : a.place === 2 ? '🥈 ' : '🥉 ') + t('place' + a.place) + ' · ' + a.event + ' · ' + a.tournament;
+    x.fillStyle = '#14231a'; fitText(x, st, '700', 30, TW); x.fillText(st, L, y); y += 44;
+  });
+  // mã QR neo ở đáy khung, chữ bên trái
+  const mods = Q.modules(shortUrl()), n = mods.length, cell = Math.max(4, Math.floor(230 / (n + 4))), qs = cell * (n + 4);
+  const qx = px + pw - 48 - qs, qy = py + ph - 44 - qs;
+  x.fillStyle = '#fff'; x.fillRect(qx, qy, qs, qs);
+  x.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (mods[r][k]) x.fillRect(qx + (k + 2) * cell, qy + (r + 2) * cell, cell, cell);
+  x.strokeStyle = '#d9e5dd'; x.lineWidth = 3; x.strokeRect(qx, qy, qs, qs);
+  x.fillStyle = '#e3ece6'; x.fillRect(L, qy - 28, TW, 2);
+  const TX = qx - L - 32, short = shortUrl().replace(/^https?:\/\//, '').replace(/\/c\/.*/, '/c/…');
+  x.fillStyle = '#14231a'; fitText(x, t('scan'), '800', 34, TX); x.fillText(t('scan'), L, qy + 50);
+  x.fillStyle = '#118a4a'; fitText(x, short, '700', 28, TX); x.fillText(short, L, qy + 96);
+  x.fillStyle = '#5d7066'; fitText(x, t('proof'), '600', 26, TX); x.fillText(t('proof'), L, qy + 150);
+  const upd = c.eloAt || c.lastPlayed;
+  if (upd) { fitText(x, t('updated', { d: fmtDate(upd) }), '600', 26, TX); x.fillText(t('updated', { d: fmtDate(upd) }), L, qy + 192); }
+  // chân
+  x.fillStyle = '#d6f0e0'; x.font = '600 30px ' + FONT; x.textAlign = 'center';
+  x.fillText('app.badminpass.com', W / 2, H - 46);
+  return cv;
+}
+function clearImg() { if (img.url) URL.revokeObjectURL(img.url); img = { busy: false, url: '', blob: null, err: '', msg: '' }; }
+async function makeImage() {
+  if (img.busy || !state.card) return;
+  clearImg(); img.busy = true; render();
+  try {
+    const Q = await loadQrLib();
+    const cv = drawCard(state.card, Q);
+    const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/png'));
+    img.blob = blob; img.url = URL.createObjectURL(blob);
+  } catch (e) { img.err = t('imgErr'); }
+  img.busy = false; render();
+  const box = document.getElementById('img-box');
+  if (box && box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+async function shareImage() {
+  if (!img.blob || !state.card) return;
+  const file = new File([img.blob], fileName(state.card), { type: 'image/png' });
+  try { await navigator.share({ files: [file], title: 'BadminPass', text: state.card.name + ' · ' + tierText(state.card) + ' · ' + shortUrl() }); } catch (e) {}
+}
+async function shareLink() {
+  const url = shortUrl();
+  if (navigator.share) { try { await navigator.share({ title: 'BadminPass', text: state.card ? state.card.name + ' · ' + tierText(state.card) : '', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); img.msg = t('copied'); } catch (e) { img.msg = url; }
+  render();
+}
+function cta() {
+  return '<div class="cta"><a class="main" href="account.html?tab=up&lang=' + lang + '">' + esc(t('ctaCard')) + '</a><a href="./?lang=' + lang + '">' + esc(t('ctaApp')) + '</a><a href="clubs.html">' + esc(t('ctaFind')) + '</a></div>';
+}
+
+async function load() {
+  token = (location.hash.replace(/^#/, '') || new URLSearchParams(location.search).get('t') || '').trim();
+  clearImg();
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(token)) { state.status = 'notfound'; render(); return; }
+  try {
+    const res = await fetch(API_BASE + '/api/public/card', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+    const j = await res.json().catch(() => ({}));
+    if (res.ok && j.ok && j.card) { state = { status: 'ok', card: j.card }; }
+    else state.status = res.status === 404 ? 'notfound' : 'error';
+  } catch (e) { state.status = 'error'; }
+  render();
+}
+window.addEventListener('hashchange', load);
+render();
+load();
+</script>
+</body>
+</html>

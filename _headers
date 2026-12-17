@@ -1,0 +1,16 @@
+# Lớp bảo vệ cơ bản cho mọi trang và tệp (Cloudflare đọc tệp này khi deploy, không phục vụ ra ngoài).
+# Chưa đặt Content-Security-Policy: app có đăng nhập Google, mã viết trong trang, bộ đọc mã QR từ cdnjs; đặt sai sẽ chặn đăng nhập.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+
+# Ảnh xem trước và biểu tượng: ít khi đổi, cho lưu 7 ngày (tệp .js/.html vẫn lấy mới mỗi lần để sửa lỗi tới tay người dùng ngay)
+/og/*
+  Cache-Control: public, max-age=604800
+/icon-*
+  Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: public, max-age=604800

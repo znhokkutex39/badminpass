@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BadminPass · 使い方 · Hướng dẫn · Guide</title>
+<meta name="description" content="Cách dùng BadminPass cho CLB cầu lông và VĐV: xếp sân, Elo, thẻ trình độ, tìm CLB, giải đấu.">
+<!-- Ảnh và chữ xem trước khi gửi link qua Zalo, Facebook, Messenger -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="Hướng dẫn BadminPass">
+<meta property="og:description" content="Cách dùng BadminPass cho CLB cầu lông và VĐV: xếp sân, Elo, thẻ trình độ, tìm CLB, giải đấu.">
+<meta property="og:url" content="https://app.badminpass.com/guide.html">
+<meta property="og:image" content="https://app.badminpass.com/og/app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--bd:#d9e5dd;--win:#e1f5e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--win:#1d3a29}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--bd:#2a3d33;--win:#1d3a29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(32px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 6px;flex-wrap:wrap}
+.back{color:var(--pri);font-weight:700;text-decoration:none;font-size:15px;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin:12px 0}
+.hero{background:var(--win);border-color:var(--pri)}
+h1{font-size:23px;line-height:1.35;margin:4px 0 6px}
+h2{font-size:18px;margin:0 0 8px;color:var(--pri)}
+h3{font-size:15.5px;margin:12px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:1.3em}
+li{margin:4px 0}
+.mut{color:var(--mut);font-size:14px}
+a{color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.feat{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.feat b{display:block;margin-bottom:2px}
+.btn{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:11px 16px;margin-top:8px;min-height:44px}
+kbd,.k{font:inherit;font-size:14px;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:0 6px;white-space:nowrap}
+details{border-top:1px solid var(--bd);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+/* Hướng dẫn có hình (thử nghiệm, tiếng Việt): ảnh chụp từ CLB mẫu, nút cam có số = nút cần bấm */
+.steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+.steps>li{counter-increment:st;margin:0 0 18px;padding-left:38px;position:relative}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;text-align:center;line-height:28px;font-size:15px}
+.steps>li>b:first-child{display:block;font-size:16.5px}
+.shot{margin:8px 0 4px;max-width:390px}
+.shot img,.shot video{display:block;width:100%;height:auto;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.shot figcaption{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
+.n{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:#f08c00;color:#fff;font-weight:800;font-size:12.5px;line-height:20px;text-align:center;margin:0 2px;vertical-align:1px}
+@media (max-width:639px){.steps>li .shot{margin-left:-38px;width:calc(100% + 38px);max-width:none}}  /* điện thoại: ảnh rộng hết thẻ cho chữ trong ảnh dễ đọc */
+@media (min-width:640px){.steps>li{padding-left:42px}}
+[data-l]{display:none}
+html[data-lang="ja"] [data-l="ja"],html[data-lang="vi"] [data-l="vi"],html[data-lang="en"] [data-l="en"]{display:block}
+html[data-lang="ja"] span[data-l="ja"],html[data-lang="vi"] span[data-l="vi"],html[data-lang="en"] span[data-l="en"]{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./"><span data-l="ja">← アプリに戻る</span><span data-l="vi">← Về ứng dụng</span><span data-l="en">← Back to app</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="ja">日本語</button>
+      <button type="button" data-set="vi">Tiếng Việt</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+  </div>
+
+  <!-- ============================== 日本語 ============================== -->
+  <div data-l="ja">
+    <div class="card hero">
+      <h1>🏸 BadminPass 使い方ガイド</h1>
+      <p>練習会の<b>出欠・組み合わせ・試合結果・参加費</b>を、幹事のスマホ1台で管理できます。ホワイトボードや紙の名簿、電卓は要りません。</p>
+      <a class="btn" href="./">アプリを開く</a>
+    </div>
+
+    <div class="card">
+      <h2>幹事にとって何が楽になるか</h2>
+      <div class="grid">
+        <div class="feat"><b>🎲 組み合わせを自動で</b>試合数が少ない人・待ち時間が長い人を優先して公平に組みます。コートが空いたら次の試合を自動で入れられます。</div>
+        <div class="feat"><b>⚖️ レベルの近い試合</b>結果からレーティング（Elo）を計算し、実力の近い試合や同レベル同士の試合を組めます。ミックスダブルスにも対応。</div>
+        <div class="feat"><b>💴 参加費の計算</b>定額制（1人いくら）でも、コート代・シャトル代の実費割り勘でも。集金済みのチェックと、LINE に貼れる精算表のコピーができます。</div>
+        <div class="feat"><b>📊 成績表</b>日別・累計の勝敗、勝率、レーティング。1日に複数回の練習会があっても、時間帯ごとに分けて見られます。</div>
+        <div class="feat"><b>📱 複数のスマホで同時に</b>同じクラブIDでログインすれば、約10秒ごとに同期されます。コート担当と受付担当で分担できます。</div>
+        <div class="feat"><b>🎟️ ビジター（ゲスト）も簡単</b>呼び名・性別・レベルだけで追加。個人情報は不要で、最後の参加から14日後に自動で削除されます。ビジター料金も別に設定できます。</div>
+        <div class="feat"><b>📶 電波が弱くても</b>オフラインでも動き、つながったときに同期します。データは Google スプレッドシートにも自動でバックアップされます。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>はじめ方（最初の1回だけ）</h2>
+      <p>まず試したい場合は、最初の画面で<a href="./?demo=1"><span class="k">🎮 デモクラブで試す</span></a>を押してください。選手14人と過去の練習会が入ったクラブで、組み合わせ・会計・ランキングをすぐ試せます。デモのデータはこの端末内だけで、サーバーには送信しません。</p>
+      <ol>
+        <li><b>クラブを作る</b>：ログイン画面でクラブ名（日本語でも可。例：東京バドミントンクラブ）とパスワード（6文字以上）を入力。作成するか確認されるので<span class="k">確定</span>を押します。</li>
+        <li><b>メンバーを登録</b>：<span class="k">👥 メンバー</span>タブで、名前を1行に1人ずつ貼り付けて<span class="k">クラブ名簿に追加</span>。初期レベル（初級〜上級。わからなければ中級）を選びます。Eloの出発点なので、近いほど最初の数試合から組み合わせが整います。追加の前にアプリが確認します。</li>
+        <li><b>性別を設定</b>：ミックスを組む場合は、女子メンバーに<span class="k">♀</span>、男子に<span class="k">♂</span>を付けます。</li>
+        <li><b>ホーム画面に追加</b>：アプリのように1タップで開けます（下の「ホーム画面に追加」参照）。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>練習会の日の流れ</h2>
+      <ol>
+        <li><span class="k">👥 メンバー</span>：来た人にチェック（<span class="k">全選択</span>も可）。途中参加の人も来た時点でチェックします。早く帰る人は <span class="k">🎲 組み合わせ</span> の待機リストで名前の横の <span class="k">👋</span> を押すだけ（待機中の試合は自動で交代、10秒以内なら元に戻せます）。</li>
+        <li><span class="k">🎲 組み合わせ</span>：<span class="k">本日のコート数</span>を設定し、<span class="k">🎲 空きコートに配置</span>を押します。「コートが空いたら自動で次の試合を入れる」をオンにすると、以降は自動です。</li>
+        <li>試合が終わったら、勝ったペアの<span class="k">🏆 勝利</span>を押します。得点を記録したいときは −/+ で入力します。</li>
+        <li><span class="k">💰 会計</span>：定額か実費割り勘を選び、金額を入力。集金したら名前の横にチェック。<span class="k">📋 精算表をコピー (LINE等)</span>でグループに送れます。</li>
+        <li>終わったら、<span class="k">📊 成績表</span>タブの<span class="k">🏁 練習終了＆シート出力</span>。結果がスプレッドシートに保存され、次の練習会用にリセットされます。</li>
+      </ol>
+      <p class="mut">1日に午前・午後・夜など複数回ある場合は、回ごとに「練習終了」を押してください。成績表と会計で、時間帯ごと（例：09:00–11:00）と「終日」を切り替えて見られます。</p>
+    </div>
+
+    <div class="card">
+      <h2>参加用QRコード（メンバーとゲスト）</h2>
+      <ol>
+        <li>幹事が<span class="k">🎲 組み合わせ</span>タブ上部の<span class="k">📷 参加用QRコード</span>を押します（<span class="k">👥 メンバー</span>タブの<span class="k">ビジター</span>にある<span class="k">📷 ゲスト用QRコード</span>でも可）。</li>
+        <li>アカウント連携済みのメンバーが読み取ると<span class="k">✅ 出席します</span>ボタンが出ます。押すとクラブの端末で出席にチェックが付きます。間違えた場合は幹事が外せます。</li>
+        <li>ゲストがスマホのカメラで読み取り、BadminPass にログインします（初めての人は Google でアカウントを作成、約1分）。</li>
+        <li>内容を確認して<span class="k">練習に参加</span>を押します。</li>
+        <li>数秒で幹事の画面の参加者一覧に、カードのレベル付きで入ります。</li>
+      </ol>
+      <p class="mut">コードは本日中有効です。レベル未判定のゲストはおおよそのレベルを選び、「自己申告」と表示されます。共有されるのは表示名・性別・レベル・Elo・6か月最高 Elo・信頼度のみです。組み合わせには、現在の Elo と6か月最高 Elo の高いほうを使います。</p>
+    </div>
+
+    <div class="card" id="bills">
+      <h2>VietQR で参加費を集金</h2>
+      <ol>
+        <li>代表者が振込先口座を一度だけ登録します：<span class="k">💰 会計</span>タブの<span class="k">💸 練習参加費の請求・集金</span>で銀行・口座番号・名義を入力。</li>
+        <li>各自の金額は会計表から自動で入ります。送信前に個別に修正できます。会計表で「支払い済み」にした人は最初からチェックが外れています（二重請求防止）。</li>
+        <li><span class="k">📤 メンバーへ参加費を送信</span>を押すと、アカウントのあるメンバーは<span class="k">アカウント → 受信箱 → コート代</span>で VietQR（金額とメモ入力済み）を銀行アプリで読み取り、<span class="k">✅ 振込しました</span>を押します。</li>
+        <li>ゲスト：<span class="k">📱 ゲスト集金用QRを表示</span>でその場で読み取ってもらうか、<span class="k">リンク送信</span>で支払いページを送ります（アカウント不要）。</li>
+        <li>入金を確認したら幹事が<span class="k">振込確認</span>または<span class="k">現金</span>を押します。メンバー側は「確認済み ✓」になります。</li>
+      </ol>
+      <p class="mut">各請求には振込メモ用の固有コード <b>BPxxxxxx</b> が付き、明細と照合できます。通常、アプリは銀行口座を読み取りません：「振込しました」は報告のみで、確認はクラブが行います（下の「振込の自動確認」をオンにした場合を除く）。受領済みの請求はロックされ、取り消すには理由が必要です。最初は 1,000ドン で試し振込をおすすめします。精算済みの回は6か月、未払いが残る回は1年保存します。</p>
+    </div>
+
+    <div class="card">
+      <h2>スマホへの通知、プロフィール写真、振込の自動確認</h2>
+      <ol>
+        <li><b>通知</b>：<span class="k">アカウント → 自分 → 通知</span> → <span class="k">この端末で通知をオン</span>。新しい参加費、クラブの入金確認、大会への招待、クラブからのメッセージを通知します。代表者・運営者には、振込報告、メンバーからのメッセージ、参加申請も届きます。種類ごとに選べ、いつでもオフにできます。</li>
+        <li>iPhone：先にホーム画面に追加（Safari → 共有 → ホーム画面に追加）し、そのアイコンから開いて通知をオンにします（iOS 16.4 以上）。</li>
+        <li><b>プロフィール写真</b>：<span class="k">アカウント → 自分 → プロフィール写真</span> → 写真を選び、位置を合わせて保存。レベルカード、サークルの名簿・順位表に表示されます。代表者・運営者は不適切な写真を非表示にできます。</li>
+        <li><b>振込の自動確認（任意・代表者のみ）</b>：<span class="k">💰 会計</span>タブ → <span class="k">⚡ 銀行振込の自動確認</span> → <span class="k">有効にする</span>。表示される手順で my.sepay.vn に Webhook を作成します（SePay をクラブの受取口座に連携）。コードと金額が一致する入金は自動で「受領」になり、選手に通知します。金額違いは代表者に知らせます。</li>
+      </ol>
+      <p class="mut">SePay には月間の無料枠があり、超えた分はクラブが SePay に直接支払います。BadminPass は手数料を取らず、お金も預かりません。</p>
+    </div>
+
+    <div class="card" id="league">
+      <h2>月間リーグ、バックアップと表計算、大会へのメンバー招待</h2>
+      <ul>
+        <li><b>🏆 月間リーグ</b>（<span class="k">📊 成績表</span>タブ）：代表者が一度オンにし、勝ち・負けのポイントと規定試合数を設定します。その月の試合から自動集計され、追加入力は不要で Elo にも影響しません。月末に<span class="k">🔒 確定</span>すると🥇🥈🥉が付きます。メンバーは<span class="k">アカウント → 🏆 大会・リーグ</span>で見られます。</li>
+        <li><b>📒 年間レポート</b>（<span class="k">📊 成績表</span>タブ）：月ごとのコート活動時間（各回の最初の試合から最後の試合まで）、試合数、シャトル数、コート代、請求額と集金済み額、大会、異議のあった追加試合、クラブの活動期間。<i>まとめ買いがお得？</i>欄に1筒のまとめ買い価格と1箱の筒数を入れると、節約額と1箱が何か月もつかが分かります。各回の金額は<span class="k">🏁 練習終了</span>の後にレポートに入ります。アカウント連携済みの選手は<span class="k">アカウント → 自分</span>で自分の試合数・プレー時間・コート代を見られます。</li>
+        <li><b>📱 コートで振込QR</b>（<span class="k">💰 会計</span>タブ、ベトナムドン）：各人の金額の横の <span class="k">QR</span> → 金額とメモ入りの VietQR。入金を確認したら <span class="k">✓ 入金を確認</span> で集金済みになり、次の人に切り替わります。受取口座は代表者が <span class="k">💸 参加費の集金 → 🏦</span> で設定。一度読み込めばオフラインでも表示できます。</li>
+        <li><b>🏁 練習終了の押し忘れ</b>：日付が変わる（または同じ日で最後の試合から4時間以上）と、アプリがその回を自動で保存します（コート代・シャトル数・Googleシート・会計記録）。集金済みは自動では付きません。会計タブの <span class="k">🧾 未集金が残っている過去の回</span> から該当の回を開いてチェックします。</li>
+        <li><b>💾 バックアップ</b>（成績表 → 詳細設定・データ）：<span class="k">📝 メモにバックアップを保存</span>でスマホの共有画面が開き、メモや Google Keep に保存できます。.json ファイルの保存も引き続き使えます。</li>
+        <li><b>🔗 Google スプレッドシート / Excel 用データリンク</b>（代表者のみ）：リンクをオンにし<span class="k">数式をコピー</span>して Google スプレッドシートの A1 に貼り付けると自動更新されます。Excel はデータ → Web から → リンクを貼り付け。リンクを知っている人は誰でも見られるため公開しないでください。漏れた場合は<span class="k">🔄 リンクを変更</span>。</li>
+        <li><b>📣 大会へのメンバー招待</b>：大会運営ページで管理しているサークルを選び<span class="k">📣 サークルメンバーを招待</span>。連携済みメンバーはアカウントとサークルのお知らせで招待を確認し、<span class="k">✅ 参加する</span>（種目エントリーへ）か<span class="k">参加しない</span>を選びます。運営者は参加・未回答を確認できます。</li>
+      </ul>
+    </div>
+
+    <div class="card" id="link-player">
+      <h2>名簿の選手とアカウントを連携（履歴を引き継ぐ）</h2>
+      <ol>
+        <li>クラブの端末：<span class="k">👥</span> タブで名前の横の <span class="k">🔗</span> を押します。</li>
+        <li>本人が自分のスマホで読み取り、アカウントを作成します（Google またはメール）。</li>
+        <li><span class="k">✅ はい、…です</span> を押すと、その選手の試合履歴と Elo がすべてアカウントに引き継がれます。承認は不要です。</li>
+      </ol>
+      <p class="mut">連携済みの名前には <span class="k">✓ 連携</span> が付きます。コードは1回限り、7日間有効。もう一度 🔗 を押すと連携を解除できます。</p>
+    </div>
+
+    <div class="card" id="club-msgs">
+      <h2>個別メッセージとお知らせ</h2>
+      <ol>
+        <li>選手：アカウントページの <span class="k">受信箱 → メッセージ</span> からクラブに送信（欠席連絡、日程の質問など）。</li>
+        <li>管理者・運営者：アプリ上部に <span class="k">💬 新着メッセージ</span> が出るので、押して読んで返信します。</li>
+        <li>お知らせ：<span class="k">📊 成績表</span>→クラブ管理→<span class="k">📢 お知らせ</span>。連携済みのメンバーはアカウントページで見られます。</li>
+      </ol>
+    </div>
+
+    <div class="card" id="level-card">
+      <h2>レベルカード：画像とリンクのプレビュー</h2>
+      <ol>
+        <li>アカウントページの<span class="k">自分</span>タブ → <span class="k">レベルカードを公開</span>、<span class="k">カードを見る</span>を押します。</li>
+        <li><span class="k">📷 カード画像を保存</span>を押すと、端末上でカード画像（名前、レベル、Elo、試合数、QRコード）を作ります。iPhone では画像を長押しして保存します。</li>
+        <li><span class="k">📤 カードを共有</span>で短いリンク（/c/…）を送ると、LINE や Facebook に画像・名前・レベルが表示されます。</li>
+        <li><span class="k">自分 → カードの管理</span>の<span class="k">カードに表示中</span>で、Elo・試合数・最近の3試合と、サークルごとに集計されているか（足りない条件）を確認できます。<span class="k">📜 試合履歴を見る</span>で全履歴へ。サークル内Eloは試合が記録されるたびにすぐ更新されます（「練習終了＆シート出力」を待つ必要はありません）。</li>
+        <li><span class="k">試合</span>タブ：自分の試合履歴（サークル、大会、交流、追加試合、自己記録）。今日と昨日は開いた状態、他の日はタップで表示。サークル内Eloのグラフ、ハイライト（相性のいいパートナー、ライバル、苦手な相手、連勝）、プレーした日のカレンダー。本人だけが見られます。公開カードは条件を満たすサークルの試合だけを数えます。</li>
+      </ol>
+      <p class="mut">QRコードとカード画像は端末上で作られ、サーバーには送られません。練習会の結果（/s/…）とサークル（/clb/…）のリンクにもプレビュー画像が付きます。</p>
+    </div>
+
+    <div class="card" id="player-signup">
+      <h2>選手アカウントを作る</h2>
+      <ol>
+        <li>アプリを開き、<span class="k">👤 選手の方へ</span>の<span class="k">選手アカウントを作成</span>を押します（管理者のQRコードを読み取っても可）。</li>
+        <li><span class="k">Google で続ける</span>、またはメールとパスワードで登録し、規約に同意します。</li>
+        <li><span class="k">クラブに参加</span>でクラブでの名前を入れて送信します。管理者が承認して名簿の正しい選手を選ぶと、試合履歴と Elo がつながります。</li>
+      </ol>
+      <p class="mut">無料です。管理者は<span class="k">📊 成績表</span>→クラブ管理→<span class="k">📲 メンバーを招待</span>で招待用のQRコードを出せます。読み取るとクラブが入力済みになります。</p>
+    </div>
+
+    <div class="card">
+      <h2>サークルを探す</h2>
+      <ol>
+        <li><span class="k">🔎 サークルを探す</span>（ログイン画面・アカウント画面のリンク）を開きます。</li>
+        <li>名前や地域で検索（アクセントなしでも可）、曜日・レベル・ゲスト歓迎で絞り込み、<span class="k">📍 近くを探す</span>で距離順にできます。</li>
+        <li>サークルを開いて<span class="k">🙋 参加をリクエスト</span>、またはゲストで行く方法を確認します。</li>
+      </ol>
+      <p class="mut">管理者は<span class="k">📊 成績表</span>→クラブ管理→<span class="k">📍 サークル検索のプロフィール</span>で掲載します。会場の位置は約100 m単位、ログイン名は表示されません。</p>
+    </div>
+
+    <div class="card">
+      <h2>サークル交流戦</h2>
+      <ol>
+        <li>主催側の幹事が<span class="k">ビジター</span>の<span class="k">🤝 サークル交流戦</span>を押し、相手サークル名を入れてコードを作ります。</li>
+        <li>相手サークルのメンバーが読み取り、「…に所属しています」を選んで参加します。</li>
+        <li><span class="k">サークル対抗を優先</span>にすると、自サークル2人対相手2人を組みやすくなり、対抗スコアが表示されます。</li>
+        <li>終了後、相手サークルの管理者がクラブ管理の<span class="k">🤝 取り込み待ちの交流戦</span>で結果を取り込みます。</li>
+      </ol>
+      <p class="mut">各サークルは自分のメンバーだけ Elo を計算します（取り込んだ試合は半分）。</p>
+    </div>
+
+    <div class="card">
+      <h2>練習時間外の自主試合</h2>
+      <ol>
+        <li>アカウント画面の<span class="k">🏸 練習時間外の自主試合</span>でサークルを選び、試合を作ります。</li>
+        <li>一緒に打つ人に QRコード（30分有効）を読み取ってもらい、側を選んでもらいます。</li>
+        <li>試合後に作成者がスコアを入力し、負けた側の1人（入力者以外）が<span class="k">正しい</span>を押します。</li>
+        <li>管理者がクラブ管理の<span class="k">🏸 承認待ちの自主試合</span>で承認すると、履歴に入り Elo は半分反映されます。</li>
+      </ol>
+      <p class="mut">メンバー4人のダブルスのみ承認でき、1人7日で10試合まで。会計・順番待ち・練習集計には影響しません。シングルスやメンバー以外が入った試合は履歴のみです。</p>
+    </div>
+
+    <div class="card">
+      <h2>フリーの選手・自己申告のレベル</h2>
+      <ol>
+        <li>アカウントを作り、<span class="k">自分 → 自己申告レベル</span>を選びます（カードに「自己申告」と表示）。</li>
+        <li>BadminPass のサークルにゲスト参加したとき、大会に出たときに BadminPass レートがつきます。</li>
+        <li>いつも同じメンバーで打つなら、アプリでグループ（サークル）を作れます。</li>
+      </ol>
+      <p class="mut">管理者がいて、8人以上・3日以上の試合があるグループの試合が集計されます。自分で記録した試合は履歴のみです。</p>
+    </div>
+
+    <div class="card">
+      <h2>BadminPass レートと大会</h2>
+      <ol>
+        <li>BadminPass レートは、立会人のいる試合（条件を満たすサークルの練習会、ゲスト参加、大会）だけで計算する共通のレートで、確からしさが付きます。</li>
+        <li>複数のサークルで打つ人や交流戦・大会でサークル同士の物差しがつながります。閉じたグループだけの人は「未照合」と表示されます。</li>
+        <li>内部大会（クラブに紐づけ、全選手がメンバー）：終了するとダブルスの試合が通常の試合と同じくクラブの Elo に入ります。オープン大会（他クラブの選手あり）：結果は BadminPass レートに入ります。</li>
+        <li>大会を開くには<span class="k">🏆 大会を運営する</span>：種目とレベル上限を作り、リンク/QR で受付、受付終了で抽選ハッシュ公開、抽選、日程、審判リンクでスコア入力。</li>
+      </ol>
+      <p class="mut">参加レートは現在の Elo、6か月最高 Elo、BadminPass レートの最大値なので、わざと負けてもクラスは下がりません。順位決定は BWF の規定（勝数→直接対決→ゲーム差→得点差）です。</p>
+    </div>
+
+    <div class="card">
+      <h2>組み合わせのモード</h2>
+      <ul>
+        <li><b>🎲 ランダム</b>：試合数と待ち時間を公平にしつつ、毎回違う相手と組みます。</li>
+        <li><b>⚤ ミックス</b>：男女ペアを優先します（性別の設定が必要）。</li>
+        <li><b>⚖️ バランス</b>／<b>🔥 レベル別</b>：クラブで5試合以上の記録ができると使えます。実力の近い試合、同じレベル同士の試合を組みます。「判定中」（新規・試合数が少ない）の人が同じコートに2人以上入らないようにします。</li>
+        <li><b>手動</b>：待機ベンチで4人を選んで<span class="k">🎯 選択したメンバーで組む</span>。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>ホーム画面に追加</h2>
+      <h3>iPhone（Safari）</h3>
+      <p>アプリを開き、下の共有ボタン（□↑）→<span class="k">ホーム画面に追加</span>。</p>
+      <h3>Android（Chrome）</h3>
+      <p>アプリを開き、右上の︙ →<span class="k">ホーム画面に追加</span>または<span class="k">アプリをインストール</span>。</p>
+      <p class="mut">選手：アカウントページに<span class="k">📲 BadminPassをホーム画面に追加</span>カードが表示されます（Android はインストール、iPhone は3ステップ）。ページ上部の<span class="k">📷 QRコードを読み取る</span>で参加用・大会・連携のコードを読み取れます。</p>
+    </div>
+
+    <div class="card">
+      <h2>よくある質問</h2>
+      <details id="sheets-faq-ja"><summary>Googleシートへの自動バックアップは？「練習終了」を押し忘れたら？</summary><p>結果を入れて約1分後に、アプリが自動でGoogleシートへ送ります。アプリを隠す・閉じるとすぐ送ります。送れなかった試合（電波なし、シートのエラー、スマホがアプリを閉じた）は端末に記録され、次にアプリを開いたとき前日の試合も含めて送ります。さらにサーバーが毎晩（日本時間 2:30〜8:00）足りない試合を送ります。<span class="k">📊 成績表</span>タブの練習終了カードに、最後に送った時刻、またはエラーと<span class="k">再送信</span>ボタンが表示されます。1回の練習を確実にすべて出力するには、今まで通り「練習終了」を押してください。</p></details>
+      <details id="elo-faq-ja"><summary>サークル内Eloはどう計算されますか？</summary><p>勝ち負けだけを使います（スコアはEloに影響しません）。試合が追加されるたびに、これまでの全試合をパートナーと相手の<b>現在の</b>実力で再評価します。弱い相手に勝ってもあまり上がらず、強いパートナーに引っ張られた勝ちは強い側と同じには評価されません。新しく入った人（最初は中級と仮定）に勝った試合も、その人の本当の実力がわかると見直されます。古い試合ほど軽くなる（90日で半分）ため、試合をしなくてもEloが少し動くことがあります。新規の人は誤差が大きいので、成績表では<span class="k">判定中</span>と表示し、8〜10試合ほどになるまで実績のある人より下に並べます（Eloの数値はそのまま表示）。組み合わせ、レベルカード（Elo ±誤差と信頼度）、大会の参加レートは常にElo自体を使い、誤差を引いた値は使いません。出発点は、追加時に代表者が選ぶ初期レベル、またはアカウント連携済みで他所で10試合以上ある場合はBadminPassレートです。</p></details>
+      <details><summary>メンバーもアプリに登録・ログインが必要？</summary><p>いいえ。使うのは幹事・運営スタッフだけです。メンバーは名前を登録されるだけです。</p></details>
+      <details><summary>2台目のスマホで使うには？</summary><p>同じクラブ名とパスワードでログインするだけです。出欠や試合は自動で同期されます。</p></details>
+      <details><summary>体育館の電波が悪いときは？</summary><p>そのまま使えます。つながったときに自動で同期します。ただし「練習終了＆シート出力」は通信が必要です。</p></details>
+      <details><summary>パスワードを知っている人は何ができる？</summary><p>クラブのデータをすべて見る・編集する・削除することができます。パスワードは幹事だけで共有してください。</p></details>
+      <details><summary>パスワードを忘れた／変えたい</summary><p>アカウントでクラブを登録した管理者は、ログイン画面の<span class="k">👤 アカウントでログイン（管理者・運営者）</span>から古いパスワードなしで入れます。<span class="k">📊 成績表</span>タブの<span class="k">👑 管理者・運営者</span>で<span class="k">🔑 クラブパスワードを変更</span>を押してください。アカウントで登録していない場合は運営者にお問い合わせください（<a href="privacy.html">プライバシーポリシー</a>の連絡先）。</p></details>
+      <details><summary>クラブを別の人に引き継ぐには？</summary><p>管理者が、まず引き継ぐ相手を<span class="k">運営者</span>としてアカウントで招待します（<span class="k">📊 成績表</span> → <span class="k">＋ 運営者を招待</span>）。相手が参加したら、<span class="k">👥 運営者・デバイス</span>で相手の名前の横の<span class="k">👑 管理者を譲る</span>を押して確認します。あなたは運営者になり、自分で管理者に戻ることはできません（新しい管理者が譲り直せます）。クラブのデータ、試合、Elo はそのまま残ります。</p></details>
+      <details><summary>不具合を見つけた／意見を送りたい</summary><p>ログイン画面の下、<span class="k">📊 成績表</span>タブの下（サークルアプリ）、またはアカウントページの<span class="k">自分</span>タブにある<span class="k">💬 ご意見・不具合の報告</span>を押すと、運営者あてのメールが開きます。アプリのバージョンやサークルIDが自動で入るので、そのまま内容を書いて送ってください（スクリーンショットがあると助かります）。直接 <a href="mailto:touanfamu@gmail.com">touanfamu@gmail.com</a> に送ってもかまいません。</p></details>
+      <details><summary>データを削除したい</summary><p>メンバーは<span class="k">👥 メンバー</span>タブで削除できます。バックアップを含めて完全に削除したい場合、またはクラブごと削除したい場合は運営者にご連絡ください。</p></details>
+      <details><summary>個人情報の扱いは？</summary><p><a href="privacy.html">プライバシーポリシー</a>と<a href="terms.html?lang=ja">利用規約</a>をご覧ください。メンバーを登録する前に、内容をメンバーにお伝えください。</p></details>
+    </div>
+  </div>
+
+  <!-- ============================== Tiếng Việt ============================== -->
+  <div data-l="vi">
+    <div class="card hero">
+      <h1>🏸 BadminPass: Hướng dẫn sử dụng</h1>
+      <p>Quản lý <b>điểm danh, bốc thăm, kết quả và tiền đóng</b> của buổi đánh chỉ bằng một chiếc điện thoại của người điều hành. Không cần bảng trắng, sổ tay hay máy tính.</p>
+      <a class="btn" href="./">Mở ứng dụng</a>
+    </div>
+
+    <div class="card">
+      <h2>App giúp người điều hành những gì</h2>
+      <div class="grid">
+        <div class="feat"><b>🎲 Bốc thăm tự động</b>Ưu tiên người đánh ít trận và chờ lâu, chia đều cho mọi người. Sân trống là tự xếp trận kế tiếp.</div>
+        <div class="feat"><b>⚖️ Trận cân sức</b>Tính điểm Elo từ kết quả để ghép trận cân kèo hoặc cùng trình độ. Có chế độ Mix đôi.</div>
+        <div class="feat"><b>💵 Tính tiền</b>Thu cố định mỗi người, hoặc chia chi tiết tiền sân, cầu, nước. Đánh dấu ai đã đóng và sao chép danh sách gửi nhóm Zalo.</div>
+        <div class="feat"><b>📊 Bảng tổng kết</b>Thắng thua, tỷ lệ thắng, Elo theo ngày và cộng dồn. Ngày có nhiều ca thì xem riêng từng ca theo giờ.</div>
+        <div class="feat"><b>📱 Nhiều máy cùng lúc</b>Đăng nhập cùng mã CLB là đồng bộ khoảng 10 giây một lần. Người lo sân, người lo tiền, mỗi người một máy.</div>
+        <div class="feat"><b>🎟️ Khách vãng lai</b>Thêm khách chỉ với biệt danh, giới tính, trình độ ước lượng. Không cần thông tin cá nhân, tự xoá sau 14 ngày. Có giá khách riêng.</div>
+        <div class="feat"><b>📶 Sóng yếu vẫn dùng được</b>Mất mạng vẫn chạy, có mạng lại tự đồng bộ. Dữ liệu còn được sao lưu sang Google Sheets.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Bắt đầu (chỉ làm một lần)</h2>
+      <p>Muốn xem trước? Ở màn hình đầu bấm <a href="./?demo=1"><span class="k">🎮 Dùng thử với CLB mẫu</span></a>: vào ngay một CLB có sẵn 14 VĐV và vài buổi đã đánh, thử bốc thăm, tính tiền, xem xếp hạng. Dữ liệu mẫu chỉ ở trên máy, không gửi lên máy chủ.</p>
+      <ol>
+        <li><b>Tạo CLB</b>: ở màn hình đăng nhập, nhập tên CLB và mật khẩu (ít nhất 6 ký tự). App hỏi có tạo CLB mới không, bấm <span class="k">Xác nhận</span>.</li>
+        <li><b>Thêm thành viên</b>: tab <span class="k">👥 VĐV</span>, dán danh sách tên, mỗi dòng một người, bấm <span class="k">Thêm vào danh sách CLB</span>. Chọn trình độ ban đầu (Yếu đến Giỏi; chưa rõ thì chọn TB): đây là điểm xuất phát Elo, chọn sát thì vài trận đầu đã cân. App nhắc chọn trước khi thêm.</li>
+        <li><b>Gắn giới tính</b>: muốn ghép Mix thì gắn <span class="k">♀</span> cho nữ, <span class="k">♂</span> cho nam.</li>
+        <li><b>Thêm ra màn hình chính</b> để mở như một ứng dụng (xem phần bên dưới).</li>
+      </ol>
+    </div>
+
+    <div class="card" id="buoi-danh">
+      <h2>Một buổi đánh</h2>
+      <p class="mut">Ảnh chụp từ CLB mẫu (<a href="./?demo=1">🎮 Dùng thử</a>). Nút có vòng cam và số <span class="n">1</span> <span class="n">2</span> là nút cần bấm.</p>
+      <ol class="steps">
+        <li><b>Điểm danh</b>
+          Tab <span class="k">👥 VĐV</span>: bấm <span class="n">1</span> <span class="k">Chọn tất cả</span>, hoặc tích <span class="n">2</span> từng người có mặt. Ai đến muộn thì tích lúc họ đến. Ai về sớm: ở tab <span class="k">🎲 Bốc thăm</span>, bấm <span class="k">👋</span> cạnh tên trong danh sách đang chờ (trận chờ có người đó tự thay người khác; bấm nhầm thì có nút Hoàn tác trong 10 giây).
+          <figure class="shot"><img src="guide-img/vi-1-diem-danh.webp" width="390" height="420" loading="lazy" decoding="async" alt="Tab VĐV: nút Chọn tất cả và ô tích có mặt cạnh từng người"></figure>
+        </li>
+        <li><b>Bốc thăm</b>
+          Tab <span class="k">🎲 Bốc thăm</span>: chỉnh <span class="n">1</span> <span class="k">Số sân hôm nay</span>, rồi bấm <span class="n">2</span> <span class="k">🎲 Bốc thăm cho sân trống</span>. Bật "Tự động xếp trận khi sân trống" thì sân nào xong, app tự xếp trận mới.
+          <figure class="shot"><img src="guide-img/vi-2-boc-tham.webp" width="390" height="400" loading="lazy" decoding="async" alt="Tab Bốc thăm: nút cộng trừ số sân và nút Bốc thăm cho sân trống"></figure>
+          <figure class="shot"><video class="auto-clip" src="guide-img/vi-boc-tham.mp4" poster="guide-img/vi-boc-tham-poster.webp" width="390" height="560" muted loop playsinline preload="none" aria-label="Đoạn quay: bấm Bốc thăm, các sân có người ngay"></video>
+            <figcaption>Bấm một lần: app chọn người chờ lâu, đánh ít, chia cặp cân trình độ.</figcaption></figure>
+        </li>
+        <li><b>Xong trận</b>
+          Bấm <span class="n">1</span> <span class="k">🏆 Thắng</span> ở cặp thắng. Muốn ghi tỷ số thì dùng <span class="n">2</span> ô điểm và nút −/+.
+          <figure class="shot"><img src="guide-img/vi-3-thang.webp" width="390" height="380" loading="lazy" decoding="async" alt="Sân đang đánh: nút Thắng và ô tỷ số"></figure>
+        </li>
+        <li><b>Giờ đông người: xếp sẵn lượt sau</b>
+          Các sân đều đang đánh mà còn nhiều người chờ: bấm <span class="n">1</span> <span class="k">⏭️ Xếp sẵn lượt sau</span>. App xếp sẵn mỗi sân một trận (ai chờ lâu, đánh ít được ưu tiên).
+          <figure class="shot"><img src="guide-img/vi-4-xep-san.webp" width="390" height="330" loading="lazy" decoding="async" alt="Nút Xếp sẵn lượt sau: 2 trận (8 người)"></figure>
+          Bấm <span class="n">1</span> <span class="k">📋 Sao chép để thông báo</span> rồi dán vào nhóm Zalo hoặc đọc to. Trận có nhãn <span class="n">2</span> <span class="k">📌 Xếp sẵn</span> giữ nguyên người; sân nào trống thì trận đầu tiên vào.
+          <figure class="shot"><img src="guide-img/vi-5-thong-bao.webp" width="390" height="420" loading="lazy" decoding="async" alt="Hàng chờ: nút Sao chép để thông báo và nhãn Xếp sẵn trên từng trận"></figure>
+        </li>
+        <li><b>Tính tiền</b>
+          Tab <span class="k">💰 Tính tiền</span>: chọn <span class="n">1</span> <span class="k">⚖️ Cùng giá mỗi trận</span> (ai đánh nhiều trả nhiều; trận đơn tính 2 suất; có mặt chưa đánh không thu) hoặc <span class="k">🤝 Chia đều</span>, nhập tiền sân, cầu, nước.
+          <figure class="shot"><img src="guide-img/vi-6-tinh-tien.webp" width="390" height="360" loading="lazy" decoding="async" alt="Tab Tính tiền: nút Cùng giá mỗi trận"></figure>
+          Tích người đã đóng, rồi bấm <span class="n">1</span> <span class="k">📋 Sao chép gửi nhóm</span>.
+          <figure class="shot"><img src="guide-img/vi-7-gui-nhom.webp" width="390" height="340" loading="lazy" decoding="async" alt="Bảng tiền từng người và nút Sao chép gửi nhóm"></figure>
+        </li>
+        <li><b>Kết thúc buổi</b>
+          Tab <span class="k">📊 Tổng kết</span>: bấm <span class="n">1</span> <span class="k">🏁 Kết thúc buổi đánh &amp; Xuất file</span>. Kết quả được lưu lên Google Sheets và app làm mới cho buổi sau.
+          <figure class="shot"><img src="guide-img/vi-8-ket-thuc.webp" width="390" height="320" loading="lazy" decoding="async" alt="Tab Tổng kết: nút Kết thúc buổi đánh và Xuất file"></figure>
+        </li>
+      </ol>
+      <p class="mut">Ngày có nhiều ca (sáng, chiều, tối): mỗi ca bấm "Kết thúc buổi" một lần. Tab Tổng kết và Tính tiền có nút chọn từng ca theo giờ (ví dụ 09:00–11:00) và "Cả ngày".</p>
+    </div>
+
+    <div class="card">
+      <h2>Mã QR vào buổi (thành viên và khách)</h2>
+      <ol>
+        <li>Người điều hành bấm <span class="k">📷 Mã QR vào buổi</span> ở đầu tab <span class="k">🎲 Bốc thăm</span> (hoặc <span class="k">📷 Mã QR cho khách</span> ở tab <span class="k">👥 VĐV</span>, phần <span class="k">Khách vãng lai</span>).</li>
+        <li>Thành viên đã nối tài khoản quét mã sẽ thấy nút <span class="k">✅ Tôi có mặt</span>: bấm là tên mình được tích có mặt trên máy CLB. Người điều hành vẫn bỏ tích được nếu bấm nhầm.</li>
+        <li>Khách quét mã bằng camera điện thoại rồi đăng nhập BadminPass (người mới tạo tài khoản bằng Google, khoảng 1 phút).</li>
+        <li>Khách kiểm tra thông tin và bấm <span class="k">Vào buổi</span>.</li>
+        <li>Vài giây sau, khách hiện trong danh sách có mặt trên máy người điều hành, kèm trình độ lấy từ thẻ.</li>
+      </ol>
+      <p class="mut">Mã dùng đến hết hôm nay. Khách chưa có trình độ thì chọn mức ước lượng, CLB thấy ghi "tự đánh giá". Chỉ chia sẻ tên hiện, giới tính, trình độ, Elo, Elo cao nhất 6 tháng và độ tin cậy. Khi xếp cặp, app dùng số cao hơn giữa Elo hiện tại và Elo cao nhất 6 tháng.</p>
+    </div>
+
+    <div class="card" id="bills">
+      <h2>Thu tiền buổi bằng mã VietQR</h2>
+      <ol>
+        <li>Chủ CLB nhập tài khoản nhận tiền một lần: tab <span class="k">💰 Tính tiền</span>, khung <span class="k">💸 Thu tiền buổi đánh</span> → chọn ngân hàng, số tài khoản, tên chủ tài khoản.</li>
+        <li>Số tiền từng người lấy sẵn từ bảng Tính tiền. Có thể sửa tay từng người trước khi gửi. Người đã đánh dấu "đã thu" trong bảng thì không được tích sẵn (tránh đòi 2 lần).</li>
+        <li>Bấm <span class="k">📤 Gửi tiền buổi cho thành viên</span>. Thành viên có tài khoản mở <span class="k">Tài khoản → Hộp thư → Tiền sân</span>, quét mã VietQR (đã điền sẵn số tiền và nội dung) bằng app ngân hàng rồi bấm <span class="k">✅ Tôi đã chuyển</span>.</li>
+        <li>Khách: bấm <span class="k">📱 Hiện QR thu tiền khách</span> cho khách quét ngay tại sân, hoặc <span class="k">Gửi link</span> trang trả tiền (không cần tài khoản).</li>
+        <li>Khi thấy tiền về tài khoản, người điều hành bấm <span class="k">Đã nhận CK</span> hoặc <span class="k">Tiền mặt</span>. Thành viên thấy "Đã nhận ✓".</li>
+      </ol>
+      <p class="mut">Mỗi khoản có mã riêng dạng <b>BPxxxxxx</b> trong nội dung chuyển khoản để đối chiếu sao kê. Bình thường app không đọc tài khoản ngân hàng: "Tôi đã chuyển" chỉ là lời báo, CLB vẫn tự xác nhận (trừ khi chủ CLB bật "Tự xác nhận chuyển khoản" bên dưới). Khoản đã nhận bị khoá, muốn hoàn tác phải ghi lý do. Lần đầu nên chuyển thử 1.000đ để chắc chắn mã QR về đúng tài khoản. Buổi đã thu xong giữ 6 tháng, buổi còn nợ giữ 1 năm.</p>
+    </div>
+
+    <div class="card">
+      <h2>Thông báo trên điện thoại, ảnh đại diện, tự xác nhận chuyển khoản</h2>
+      <ol>
+        <li><b>Thông báo</b>: <span class="k">Tài khoản → Tôi → Thông báo</span> → <span class="k">Bật thông báo trên máy này</span>. Nhận báo khi có khoản tiền sân mới, khi CLB xác nhận đã nhận tiền, khi được mời dự giải, khi CLB nhắn tin. Chủ CLB và người điều hành nhận thêm: VĐV báo đã chuyển, tin nhắn của thành viên, người xin vào CLB. Chọn được từng loại, tắt lúc nào cũng được.</li>
+        <li>iPhone: phải thêm BadminPass ra màn hình chính trước (Safari → Chia sẻ → Thêm vào MH chính), mở app từ biểu tượng đó rồi mới bật thông báo được (cần iOS 16.4 trở lên).</li>
+        <li><b>Ảnh đại diện</b>: <span class="k">Tài khoản → Tôi → Ảnh đại diện</span> → chọn ảnh, kéo để căn giữa, lưu. Ảnh hiện ở thẻ trình độ, danh sách VĐV và bảng xếp hạng của CLB. Chủ CLB/người điều hành ẩn được ảnh không phù hợp.</li>
+        <li><b>Tự xác nhận chuyển khoản (tuỳ chọn, chỉ chủ CLB)</b>: tab <span class="k">💰 Tính tiền</span> → <span class="k">⚡ Tự xác nhận chuyển khoản</span> → <span class="k">Bật</span>, rồi làm theo các bước để tạo webhook trên my.sepay.vn (SePay nối với tài khoản nhận tiền của CLB, ví dụ MB Bank). Tiền về đúng mã và đúng số tiền thì app tự bấm "Đã nhận" và báo cho VĐV; sai số tiền thì app báo chủ CLB kiểm tay.</li>
+      </ol>
+      <p class="mut">SePay có gói miễn phí giới hạn số giao dịch mỗi tháng; nhiều hơn thì CLB trả phí trực tiếp cho SePay. BadminPass không thu gì và không giữ tiền.</p>
+    </div>
+
+    <div class="card" id="league">
+      <h2>Giải tháng, sao lưu và bảng tính, mời thành viên dự giải</h2>
+      <ul>
+        <li><b>🏆 Giải tháng</b> (tab <span class="k">📊 Tổng kết</span>): chủ CLB bật một lần, chọn điểm thắng/thua và số trận tối thiểu. Bảng tự tính từ các trận đã đánh trong tháng, không nhập thêm, không đổi Elo. Hết tháng bấm <span class="k">🔒 Chốt tháng</span> để trao 🥇🥈🥉. Thành viên xem ở <span class="k">Tài khoản → 🏆 Giải đấu</span>.</li>
+        <li><b>📒 Báo cáo năm</b> (tab <span class="k">📊 Tổng kết</span>): giờ hoạt động của sân (từ trận đầu tới trận cuối mỗi buổi), số trận, số cầu, tiền sân, đã tính thu và đã thu theo từng tháng; giải đấu, trận đánh thêm bị báo sai; CLB hoạt động từ bao giờ. Ô <i>Mua sỉ hay mua lẻ</i>: nhập giá sỉ mỗi ống và số ống mỗi thùng để xem tiết kiệm bao nhiêu và 1 thùng dùng hết trong bao lâu. Số tiền của một buổi vào báo cáo sau khi bấm <span class="k">🏁 Kết thúc buổi đánh</span>. VĐV đã nối tài khoản xem số trận, giờ thi đấu và tiền sân của riêng mình ở <span class="k">Tài khoản → Tôi</span>.</li>
+        <li><b>📱 QR chuyển khoản tại sân</b> (tab <span class="k">💰 Tính tiền</span>, tiền đồng): bấm <span class="k">QR</span> cạnh số tiền của từng người → mã VietQR có sẵn số tiền và nội dung, người chơi quét bằng app ngân hàng. Thấy tiền về bấm <span class="k">✓ Đã nhận tiền</span>: tự tích Đã thu và chuyển sang người kế tiếp. Tài khoản nhận tiền do chủ CLB cài ở <span class="k">💸 Thu tiền buổi → 🏦</span>; máy đã mở một lần thì mất mạng vẫn hiện được mã.</li>
+        <li><b>🏁 Quên bấm Kết thúc buổi</b>: qua ngày (hoặc cùng ngày mà buổi đã xong hơn 4 giờ), app tự lưu buổi đó: tiền sân, số cầu, gửi Google Sheets, sổ thu tiền. "Đã thu" không tự tích: thẻ <span class="k">🧾 Buổi trước còn chưa thu</span> ở tab Tính tiền dẫn tới đúng buổi để anh tích.</li>
+        <li><b>💾 Sao lưu</b> (Tổng kết → Cài đặt nâng cao &amp; dữ liệu): <span class="k">📝 Lưu bản sao vào Ghi chú</span> mở bảng chia sẻ của điện thoại để lưu vào Ghi chú, Google Keep hoặc Zalo "Cloud của tôi". Vẫn tải được file .json đầy đủ.</li>
+        <li><b>🔗 Link dữ liệu cho Google Sheets / Excel</b> (chỉ chủ CLB): bật link, bấm <span class="k">Sao chép công thức</span> rồi dán vào ô A1 của Google Sheets (tự cập nhật). Excel: Dữ liệu → Từ web → dán link. Ai có link đều xem được, đừng đăng công khai; lộ link thì bấm <span class="k">🔄 Đổi link</span>.</li>
+        <li><b>📣 Mời thành viên dự giải</b>: ở trang tổ chức giải, chọn CLB mình quản lý → <span class="k">📣 Mời thành viên CLB</span>. Thành viên đã nối tài khoản thấy lời mời ở Tài khoản và bảng thông báo CLB, bấm <span class="k">✅ Tham gia</span> để vào trang đăng ký nội dung, hoặc <span class="k">Không tham gia</span>. Ban tổ chức thấy ai tham gia, ai chưa trả lời.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="link-player">
+      <h2>Nối tài khoản với VĐV có sẵn trong CLB (giữ lịch sử)</h2>
+      <ol>
+        <li>Máy CLB: tab <span class="k">👥 VĐV</span> → bấm <span class="k">🔗</span> cạnh tên (ví dụ Đậu).</li>
+        <li>Đậu quét mã bằng điện thoại của mình, tạo tài khoản (Google hoặc email).</li>
+        <li>Bấm <span class="k">✅ Đúng, tôi là Đậu</span>: tài khoản nhận luôn toàn bộ lịch sử trận và Elo của Đậu ở CLB. Không cần chờ duyệt.</li>
+      </ol>
+      <p class="mut">Tên đã nối có dấu <span class="k">✓ TK</span>. Mã dùng 1 lần, hạn 7 ngày; có thể gửi link qua Zalo nếu Đậu không có mặt. Bấm lại 🔗 để gỡ nối khi nối nhầm.</p>
+    </div>
+
+    <div class="card" id="club-msgs">
+      <h2>Tin nhắn riêng và bảng thông báo CLB</h2>
+      <ol>
+        <li>VĐV: trang Tài khoản → <span class="k">Hộp thư → Tin nhắn</span> → viết cho CLB (báo nghỉ, hỏi lịch, xin vào CLB…).</li>
+        <li>Chủ CLB, người điều hành: đầu app hiện dải <span class="k">💬 1 tin nhắn mới</span>; bấm vào để đọc và trả lời.</li>
+        <li>Đăng thông báo cho cả CLB: tab <span class="k">📊 Tổng kết</span> → Quản lý CLB → <span class="k">📢 Bảng thông báo</span>. Thành viên đã nối tài khoản thấy ở trang Tài khoản.</li>
+      </ol>
+    </div>
+
+    <div class="card" id="level-card">
+      <h2>Thẻ trình độ: ảnh và link có hình</h2>
+      <ol>
+        <li>Trang Tài khoản → tab <span class="k">Tôi</span> → <span class="k">Bật thẻ trình độ</span>, rồi bấm <span class="k">Xem thẻ</span>.</li>
+        <li>Bấm <span class="k">📷 Lưu ảnh thẻ</span>: điện thoại tự vẽ ảnh thẻ (tên, trình độ, Elo, số trận, mã QR) để đăng Facebook, Zalo. Trên iPhone, nhấn giữ ảnh rồi chọn Lưu.</li>
+        <li>Hoặc bấm <span class="k">📤 Chia sẻ thẻ</span> để gửi link dạng <span class="k">app.badminpass.com/c/…</span>: Zalo, Facebook hiện sẵn ảnh, tên và trình độ.</li>
+        <li>Trong <span class="k">Tôi → Quản lý thẻ</span>, phần <span class="k">Thẻ đang hiện</span> cho biết Elo, số trận, 3 trận gần nhất và từng CLB đã được tính vào thẻ chưa (thiếu điều kiện gì). Bấm <span class="k">📜 Xem lịch sử trận</span> để mở tab Trận đấu. Elo nội bộ CLB cập nhật ngay sau mỗi trận CLB ghi xong, không cần đợi "Kết thúc buổi đánh &amp; Xuất file".</li>
+        <li>Tab <span class="k">Trận đấu</span>: lịch sử đấu của bạn (trận CLB, giải, giao lưu, đánh thêm, tự ghi), hôm nay và hôm qua mở sẵn, ngày khác bấm để xem; biểu đồ Elo nội bộ, điểm nhấn (đồng đội ăn ý, kỳ phùng địch thủ, khắc tinh, chuỗi thắng) và lịch ngày ra sân. Chỉ bạn xem; thẻ công khai vẫn chỉ tính trận CLB đủ điều kiện.</li>
+      </ol>
+      <p class="mut">Mã QR và ảnh thẻ được tạo ngay trên điện thoại, không gửi lên máy chủ. Link kết quả buổi (<span class="k">/s/…</span>) và trang CLB (<span class="k">/clb/…</span>) cũng có ảnh xem trước.</p>
+    </div>
+
+    <div class="card" id="player-signup">
+      <h2>Tạo tài khoản VĐV</h2>
+      <ol>
+        <li>Mở app, bấm <span class="k">Tạo tài khoản VĐV</span> ở phần <span class="k">👤 Bạn là vận động viên?</span> (hoặc quét mã QR chủ CLB đưa).</li>
+        <li>Chọn <span class="k">Tiếp tục với Google</span> hoặc dùng email và mật khẩu, rồi đồng ý điều khoản.</li>
+        <li>Ở phần <span class="k">Xin vào CLB</span>, nhập tên bạn dùng ở CLB rồi gửi. Chủ CLB duyệt và chọn đúng tên bạn trong danh sách, lịch sử trận và Elo sẽ nối vào tài khoản.</li>
+      </ol>
+      <p class="mut">Miễn phí. Chủ CLB có thể đưa mã QR mời ở tab <span class="k">📊 Tổng kết</span> → Quản lý CLB → <span class="k">📲 Mời thành viên tạo tài khoản</span>; quét mã thì CLB đã được điền sẵn.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tìm CLB dùng BadminPass</h2>
+      <ol>
+        <li>Mở <span class="k">🔎 Tìm CLB dùng BadminPass gần bạn</span> (ở màn hình đăng nhập app hoặc trang Tài khoản).</li>
+        <li>Tìm theo tên, khu vực (gõ không dấu cũng được), lọc theo ngày đánh, trình độ, CLB nhận khách; bấm <span class="k">📍 Gần tôi</span> để xếp theo khoảng cách.</li>
+        <li>Mở CLB để <span class="k">🙋 Xin vào CLB</span> hoặc xem cách đến chơi làm khách.</li>
+      </ol>
+      <p class="mut">Chủ CLB bật hồ sơ ở tab <span class="k">📊 Tổng kết</span> → Quản lý CLB → <span class="k">📍 Hồ sơ trên Tìm CLB</span>. Vị trí sân làm tròn khoảng 100 m; mã đăng nhập CLB không hiện ra.</p>
+    </div>
+
+    <div class="card">
+      <h2>Giao lưu 2 CLB</h2>
+      <ol>
+        <li>Người điều hành CLB chủ nhà mở phần <span class="k">Khách vãng lai</span>, bấm <span class="k">🤝 Giao lưu CLB</span>, nhập tên CLB khách để tạo mã.</li>
+        <li>Thành viên CLB khách quét mã, chọn "Tôi thuộc …" rồi vào buổi.</li>
+        <li>Bật <span class="k">Ưu tiên xếp CLB đấu CLB</span> để app xếp 2 người CLB mình gặp 2 người CLB khách; tỉ số đội hiện trong hộp mã và tab Tổng kết.</li>
+        <li>Sau buổi, chủ CLB khách vào Quản lý CLB → <span class="k">🤝 Kết quả giao lưu chờ nhập</span> để nhập kết quả về CLB mình.</li>
+      </ol>
+      <p class="mut">Mỗi CLB chỉ tính Elo cho thành viên của mình; trận nhập về tính nửa Elo, không tính tiền, không ảnh hưởng xếp lượt.</p>
+    </div>
+
+    <div class="card">
+      <h2>Trận đánh thêm ngoài giờ CLB</h2>
+      <ol>
+        <li>Vào trang Tài khoản → tab <span class="k">Trận đấu</span> → <span class="k">Đánh thêm</span>, chọn CLB rồi tạo trận.</li>
+        <li>Cho người chơi cùng quét mã QR (dùng trong 30 phút) và chọn bên.</li>
+        <li>Đánh xong, người tạo nhập tỉ số; một người bên thua (không phải người nhập) bấm <span class="k">Đúng, xác nhận</span>.</li>
+        <li>Chủ CLB duyệt ở Quản lý CLB → <span class="k">🏸 Trận đánh thêm chờ duyệt</span>: trận vào lịch sử CLB, tính nửa Elo.</li>
+      </ol>
+      <p class="mut">Chỉ duyệt được trận đôi giữa 4 thành viên CLB, mỗi người tối đa 10 trận trong 7 ngày. Không ảnh hưởng tính tiền, xếp lượt, tổng kết buổi. Trận đơn hoặc có người ngoài CLB chỉ là lịch sử.</p>
+    </div>
+
+    <div class="card">
+      <h2>VĐV tự do, trình độ tự đánh giá</h2>
+      <ol>
+        <li>Tạo tài khoản, chọn <span class="k">Tôi → Trình độ tự đánh giá</span> ở trang Tài khoản (thẻ ghi rõ "tự đánh giá").</li>
+        <li>Điểm BadminPass có khi bạn làm khách ở CLB dùng app (quét mã khách) hoặc đánh giải.</li>
+        <li>Nhóm hay đánh cố định có thể lập nhóm (CLB) trên app.</li>
+      </ol>
+      <p class="mut">Nhóm được tính khi có chủ nhóm, ít nhất 8 người và ít nhất 3 ngày có trận. Trận tự ghi chỉ là lịch sử.</p>
+    </div>
+
+    <div class="card">
+      <h2>Điểm BadminPass và giải đấu</h2>
+      <ol>
+        <li>Điểm BadminPass là điểm chung giữa các CLB, chỉ tính từ trận có người chứng kiến (buổi ở CLB đủ điều kiện, làm khách quét mã, trận giải), kèm độ chắc chắn.</li>
+        <li>Thước đo các CLB được nối qua người chơi ở nhiều CLB, giao lưu và giải. Ai chỉ đánh trong một nhóm khép kín sẽ ghi "chưa đối chiếu".</li>
+        <li>Giải nội bộ (gắn với CLB, mọi VĐV là thành viên CLB): khi kết thúc giải, trận đôi cộng vào Elo của CLB như trận thường. Giải mở (có VĐV CLB khác): kết quả vào Điểm BadminPass.</li>
+        <li>Tổ chức giải: mở <span class="k">🏆 Tổ chức giải đấu</span>, tạo nội dung và giới hạn trình độ, gửi link/QR đăng ký, đóng đăng ký (công bố mã băm), bốc thăm, xếp lịch, gửi link trọng tài để nhập tỉ số.</li>
+      </ol>
+      <p class="mut">Điểm xét giải là số cao nhất giữa Elo hiện tại, Elo cao nhất 6 tháng và Điểm BadminPass, nên cố tình thua không làm tụt hạng. Xếp hạng bảng theo luật BWF: số trận thắng → đối đầu → hiệu số game → hiệu số điểm.</p>
+    </div>
+
+    <div class="card">
+      <h2>Các chế độ bốc thăm</h2>
+      <ul>
+        <li><b>🎲 Ngẫu nhiên</b>: chia đều số trận và thời gian chờ, đổi bạn đánh liên tục.</li>
+        <li><b>⚤ Mix đôi</b>: ưu tiên cặp nam nữ (cần gắn giới tính).</li>
+        <li><b>⚖️ Cân kèo</b> / <b>🔥 Cùng đẳng cấp</b>: mở khi CLB đã có từ 5 trận. Ghép trận cân sức hoặc người cùng trình độ. App tránh xếp hai người còn "Đang đánh giá" (mới, ít trận) vào cùng một sân khi có thể.</li>
+        <li><b>Ghép tay</b>: chọn 4 người ở danh sách chờ rồi bấm <span class="k">🎯 Ghép người đã chọn</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thêm ra màn hình chính</h2>
+      <h3>iPhone (Safari)</h3>
+      <p>Mở app, bấm nút Chia sẻ (□↑) ở dưới → <span class="k">Thêm vào MH chính</span>.</p>
+      <h3>Android (Chrome)</h3>
+      <p>Mở app, bấm ︙ góc trên → <span class="k">Thêm vào màn hình chính</span> hoặc <span class="k">Cài đặt ứng dụng</span>.</p>
+      <p class="mut">VĐV: trang Tài khoản tự hiện thẻ <span class="k">📲 Thêm BadminPass vào màn hình chính</span> (Android bấm Cài đặt, iPhone làm theo 3 bước). Nút <span class="k">📷 Quét mã QR</span> ở đầu trang Tài khoản dùng để quét mã vào buổi, mã giải đấu, mã nối tài khoản.</p>
+    </div>
+
+    <div class="card">
+      <h2>Câu hỏi thường gặp</h2>
+      <details id="sheets-faq-vi"><summary>Google Sheets tự sao lưu thế nào? Quên bấm "Kết thúc buổi" thì sao?</summary><p>Trận có kết quả thì khoảng 1 phút sau app tự gửi lên Google Sheets; ẩn hay tắt app thì gửi ngay. Trận chưa gửi được (mất mạng, Sheets lỗi, điện thoại tắt app) được nhớ trên máy và tự gửi bù khi mở lại app, kể cả trận của hôm trước. Ngoài ra máy chủ tự gửi bù trận còn thiếu mỗi đêm (0h30–6h giờ Việt Nam). Tab <span class="k">📊 Tổng kết</span>, ở phần Kết thúc buổi, ghi lần gửi gần nhất, hoặc lỗi kèm nút <span class="k">Gửi lại</span>. Bấm "Kết thúc buổi" vẫn là cách chắc nhất để xuất đủ cả buổi.</p></details>
+      <details id="elo-faq-vi"><summary>Elo nội bộ của CLB được tính thế nào?</summary><p>Chỉ tính thắng/thua (tỷ số không vào Elo). Mỗi khi có trận mới, app chấm lại toàn bộ các trận đã biết theo trình độ <b>hiện tại</b> của đồng đội và đối thủ: thắng người yếu được ít điểm, được người mạnh gánh không được cộng như người gánh, thắng một người mới (lúc đó app còn tưởng là trung bình) sẽ được chấm lại khi trình độ thật của họ lộ ra. Trận cũ nhẹ dần (sau 90 ngày còn một nửa), nên Elo có thể đổi nhẹ dù bạn không đánh. Người mới có sai số lớn: bảng tổng kết ghi <span class="k">Đang đánh giá</span> và xếp họ sau người đã chứng minh qua nhiều trận cho đến khi đủ khoảng 8–10 trận; số Elo vẫn hiện đúng. Ghép trận, thẻ trình độ (Elo ± sai số kèm độ tin cậy) và xét hạng giải luôn dùng Elo, không trừ sai số. Điểm xuất phát: trình độ chủ CLB chọn khi thêm người, hoặc Điểm BadminPass nếu VĐV đã nối tài khoản và có từ 10 trận ở nơi khác.</p></details>
+      <details><summary>Thành viên có phải đăng nhập không?</summary><p>Không. Chỉ người điều hành dùng app; thành viên chỉ có tên trong danh sách.</p></details>
+      <details><summary>Dùng trên máy thứ hai thế nào?</summary><p>Đăng nhập cùng tên CLB và mật khẩu. Điểm danh và trận đấu tự đồng bộ.</p></details>
+      <details><summary>Sân yếu sóng thì sao?</summary><p>Vẫn dùng bình thường, có mạng lại sẽ tự đồng bộ. Riêng "Kết thúc buổi đánh &amp; Xuất file" cần có mạng.</p></details>
+      <details><summary>Người biết mật khẩu làm được gì?</summary><p>Xem, sửa và xoá được toàn bộ dữ liệu CLB. Chỉ chia sẻ mật khẩu cho người điều hành.</p></details>
+      <details><summary>Quên hoặc muốn đổi mật khẩu?</summary><p>Chủ CLB đã nhận CLB bằng tài khoản thì vào được mà không cần mật khẩu cũ: ở màn hình đăng nhập bấm <span class="k">👤 Đăng nhập bằng tài khoản (chủ CLB, người điều hành)</span>, rồi vào tab <span class="k">📊 Tổng kết</span> → <span class="k">👑 Chủ CLB &amp; người điều hành</span> → <span class="k">🔑 Đổi mật khẩu CLB</span>. CLB chưa nhận bằng tài khoản thì liên hệ người vận hành (địa chỉ ở <a href="privacy.html">Chính sách quyền riêng tư</a>).</p></details>
+      <details><summary>Bàn giao CLB cho người khác thế nào?</summary><p>Chủ CLB mời người nhận làm <span class="k">người điều hành</span> bằng tài khoản trước (tab <span class="k">📊 Tổng kết</span> → <span class="k">＋ Mời người điều hành</span>). Khi họ đã vào, mở <span class="k">👥 Người điều hành &amp; máy</span>, bấm <span class="k">👑 Chuyển quyền chủ</span> cạnh tên họ rồi xác nhận. Bạn thành người điều hành và không tự lấy lại quyền chủ được (chủ mới có thể chuyển lại). Dữ liệu CLB, trận đấu, Elo giữ nguyên.</p></details>
+      <details><summary>Gặp lỗi hoặc muốn góp ý?</summary><p>Bấm <span class="k">💬 Góp ý / Báo lỗi</span> ở cuối màn hình đăng nhập, cuối tab <span class="k">📊 Tổng kết</span> (app CLB) hoặc tab <span class="k">Tôi</span> (trang Tài khoản). App mở thư gửi người vận hành, tự kèm phiên bản app và mã CLB; anh chị chỉ cần viết lỗi gặp phải (kèm ảnh chụp màn hình càng tốt) rồi gửi. Hoặc gửi thẳng tới <a href="mailto:touanfamu@gmail.com">touanfamu@gmail.com</a>.</p></details>
+      <details><summary>Muốn xoá dữ liệu?</summary><p>Xoá thành viên ở tab <span class="k">👥 VĐV</span>. Muốn xoá hẳn cả bản sao lưu, hoặc xoá cả CLB, hãy liên hệ người vận hành.</p></details>
+      <details><summary>Dữ liệu cá nhân được xử lý thế nào?</summary><p>Xem <a href="privacy.html">Chính sách quyền riêng tư</a> và <a href="terms.html?lang=vi">Điều khoản sử dụng</a>. Hãy báo cho thành viên trước khi nhập thông tin của họ.</p></details>
+    </div>
+  </div>
+
+  <!-- ============================== English ============================== -->
+  <div data-l="en">
+    <div class="card hero">
+      <h1>🏸 BadminPass: User Guide</h1>
+      <p>Run your club night's <b>attendance, pairing, results and fees</b> from one organizer's phone. No whiteboard, paper list or calculator needed.</p>
+      <a class="btn" href="./">Open the app</a>
+    </div>
+
+    <div class="card">
+      <h2>What it does for organizers</h2>
+      <div class="grid">
+        <div class="feat"><b>🎲 Automatic pairing</b>Players with fewer matches and longer waits go first, so everyone plays fairly. New matches can start automatically when a court frees up.</div>
+        <div class="feat"><b>⚖️ Even matches</b>Elo ratings from results let you pair evenly matched games or same-level groups. Mixed doubles supported.</div>
+        <div class="feat"><b>💵 Fees</b>Flat fee per person, or split court, shuttle and water costs. Tick who has paid and copy the list to your group chat.</div>
+        <div class="feat"><b>📊 Standings</b>Wins, losses, win rate and Elo by day or cumulative. Days with several sessions can be viewed by time slot.</div>
+        <div class="feat"><b>📱 Several phones at once</b>Log in with the same club ID and data syncs about every 10 seconds. Split court duty and fee collection.</div>
+        <div class="feat"><b>🎟️ Walk-in guests</b>Add a guest with just a nickname, gender and rough level. No personal details; removed after 14 days. Separate guest fee.</div>
+        <div class="feat"><b>📶 Weak signal is fine</b>Works offline and syncs when back online. Data is also backed up to Google Sheets.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Getting started (once)</h2>
+      <p>Want a look first? On the first screen tap <a href="./?demo=1"><span class="k">🎮 Try a demo club</span></a>: a ready-made club with 14 players and a few past sessions, so you can try pairing, fees and rankings right away. Demo data stays on your device and is never sent to the server.</p>
+      <ol>
+        <li><b>Create your club</b>: on the login screen enter a club name and a password (6+ characters). When asked whether to create a new club, tap <span class="k">Confirm</span>.</li>
+        <li><b>Add members</b>: in <span class="k">👥 Players</span>, paste names one per line and tap <span class="k">Add to Club Roster</span>. Pick a starting level (Beginner to Pro; not sure? pick Avg): it is the Elo starting point, so a close guess balances the first few matches. The app asks for it before adding.</li>
+        <li><b>Set gender</b>: for mixed doubles, mark women <span class="k">♀</span> and men <span class="k">♂</span>.</li>
+        <li><b>Add to home screen</b> so it opens like an app (see below).</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>On club night</h2>
+      <ol>
+        <li><span class="k">👥 Players</span>: tick who is present (or <span class="k">Select All</span>). Tick late arrivals when they arrive. Someone leaving early: on <span class="k">🎲 Draw</span>, tap <span class="k">👋</span> next to their name in the waiting list (a queued match with them gets a replacement; Undo for 10 seconds).</li>
+        <li><span class="k">🎲 Draw</span>: set <span class="k">Active Courts</span> and tap <span class="k">🎲 Assign Free Courts</span>. Turn on "Auto-assign matches when court is free" and it runs itself.</li>
+        <li>When a game ends, tap <span class="k">🏆 Win</span> on the winning pair. Use −/+ if you want to record scores.</li>
+        <li><span class="k">💰 Split Bill</span>: choose flat fee or itemized, enter amounts, tick who has paid, and tap <span class="k">📋 Copy Payment List</span>.</li>
+        <li>To finish: in <span class="k">📊 Rankings</span> tap <span class="k">🏁 End Session &amp; Export</span>. Results are saved to Google Sheets and the app resets for next time.</li>
+      </ol>
+      <p class="mut">Several sessions in one day (morning, afternoon, evening)? Tap End Session after each one. Rankings and Split Bill let you switch between time slots (e.g. 09:00–11:00) and "Whole day".</p>
+    </div>
+
+    <div class="card">
+      <h2>Session QR code (members and guests)</h2>
+      <ol>
+        <li>The organizer taps <span class="k">📷 Session QR code</span> at the top of the <span class="k">🎲 Draw</span> tab (or <span class="k">📷 Guest QR code</span> in the <span class="k">👥 Players</span> tab, <span class="k">Walk-in guests</span> section).</li>
+        <li>Members with a linked account who scan it see <span class="k">✅ I am here</span>: one tap ticks them present on the club device. The organizer can still untick a mistake.</li>
+        <li>The guest scans it with their phone camera and signs in to BadminPass (new players create an account with Google, about a minute).</li>
+        <li>The guest checks the details and taps <span class="k">Join session</span>.</li>
+        <li>A few seconds later they appear in the organizer's attendance list with the level from their card.</li>
+      </ol>
+      <p class="mut">The code works until the end of the day. Guests without a level pick an estimate, shown as "self-rated". Only the display name, gender, level, Elo, 6-month peak Elo and reliability are shared. For pairing, the app uses the higher of current Elo and 6-month peak.</p>
+    </div>
+
+    <div class="card" id="bills">
+      <h2>Collect session fees with VietQR</h2>
+      <ol>
+        <li>The owner enters the receiving bank account once: <span class="k">💰 Split Bill</span> tab, <span class="k">💸 Session fee collection</span> → bank, account number, account holder.</li>
+        <li>Each person's amount comes from the bill table. You can edit any amount before sending. People already marked paid in the table start unticked (no double charge).</li>
+        <li>Tap <span class="k">📤 Send session fees to members</span>. Members with an account open <span class="k">Account → Inbox → Court fees</span>, scan the VietQR (amount and memo pre-filled) in their banking app and tap <span class="k">✅ I have transferred</span>.</li>
+        <li>Guests: tap <span class="k">📱 Show guest payment QR</span> to let them scan on the spot, or <span class="k">Send link</span> to a payment page (no account needed).</li>
+        <li>When the money arrives, the organizer taps <span class="k">Bank received</span> or <span class="k">Cash</span>. The member sees "Received ✓".</li>
+      </ol>
+      <p class="mut">Each item has its own <b>BPxxxxxx</b> code in the transfer memo to match against the bank statement. Normally the app does not read the bank account: "I have transferred" is only a report and the club still confirms (unless the owner turns on "Auto-confirm transfers" below). Received items are locked; undoing needs a reason. For the first time, send a test transfer of 1,000 VND. Settled sessions are kept 6 months, sessions with unpaid items 1 year.</p>
+    </div>
+
+    <div class="card">
+      <h2>Phone notifications, profile photo, auto-confirm transfers</h2>
+      <ol>
+        <li><b>Notifications</b>: <span class="k">Account → Me → Notifications</span> → <span class="k">Turn on notifications on this device</span>. Get notified of new court fees, when the club confirms your payment, tournament invitations and club messages. Owners and organizers also get: a player reported a transfer, member messages, join requests. Choose each kind; turn off any time.</li>
+        <li>iPhone: add BadminPass to the home screen first (Safari → Share → Add to Home Screen), open it from that icon, then turn notifications on (iOS 16.4 or later).</li>
+        <li><b>Profile photo</b>: <span class="k">Account → Me → Profile photo</span> → choose a photo, drag to center, save. It shows on your level card, club player lists and rankings. Owners/organizers can hide unsuitable photos.</li>
+        <li><b>Auto-confirm transfers (optional, owner only)</b>: <span class="k">💰 Split Bill</span> tab → <span class="k">⚡ Auto-confirm bank transfers</span> → <span class="k">Enable</span>, then follow the steps to create a webhook on my.sepay.vn (SePay connected to the club's receiving account, e.g. MB Bank). When money arrives with the right code and exact amount, the app marks it "Received" and notifies the player; a wrong amount is flagged for the owner to check.</li>
+      </ol>
+      <p class="mut">SePay has a free plan with a monthly transaction limit; above it the club pays SePay directly. BadminPass charges nothing and never holds money.</p>
+    </div>
+
+    <div class="card" id="league">
+      <h2>Monthly league, backups and spreadsheets, inviting members to a tournament</h2>
+      <ul>
+        <li><b>🏆 Monthly league</b> (<span class="k">📊 Rankings</span> tab): the owner turns it on once and sets points for a win/loss and the minimum matches. The table is built from the month's matches, nothing extra to enter, Elo unchanged. After the month, tap <span class="k">🔒 Close</span> to award 🥇🥈🥉. Members see it under <span class="k">Account → 🏆 Tournaments</span>.</li>
+        <li><b>📒 Yearly report</b> (<span class="k">📊 Rankings</span> tab): court active hours (first to last match of each session), matches, shuttles, court costs, money charged and collected, month by month; tournaments and disputed extra matches; how long the club has been active. The <i>wholesale or retail</i> box: enter a wholesale price per tube and tubes per carton to see the savings and how long one carton lasts. A session's money joins the report after <span class="k">🏁 End Session</span>. Players with a linked account see their own matches, play time and court fees under <span class="k">Account → Me</span>.</li>
+        <li><b>📱 Payment QR at the court</b> (<span class="k">💰 Split Bill</span> tab, VND): tap <span class="k">QR</span> next to a person's amount → a VietQR code with the amount and memo filled in. When the money arrives, tap <span class="k">✓ Money received</span>: Paid is ticked and the next person shows. The owner sets the receiving account under <span class="k">💸 Session payments → 🏦</span>; once loaded, codes still show offline.</li>
+        <li><b>🏁 Forgot to end the session</b>: after the day ends (or the same day, 4+ hours after the last match) the app saves that session itself: court cost, shuttles, Google Sheets, money ledger. Paid is not ticked automatically: the <span class="k">🧾 Earlier sessions not fully paid</span> card in the Split Bill tab opens the right session.</li>
+        <li><b>💾 Backup</b> (Rankings → Advanced settings &amp; data): <span class="k">📝 Save backup to Notes</span> opens the phone's share sheet (Notes, Google Keep, Zalo). The full .json file download is still there.</li>
+        <li><b>🔗 Data link for Google Sheets / Excel</b> (owner only): turn the link on, tap <span class="k">Copy formula</span> and paste it in cell A1 of Google Sheets (updates by itself). Excel: Data → From Web → paste the link. Anyone with the link can see the data; if it leaks, tap <span class="k">🔄 Rotate link</span>.</li>
+        <li><b>📣 Invite members to a tournament</b>: on the organizer page, pick a club you manage → <span class="k">📣 Invite club members</span>. Members with a linked account see the invitation in Account and on the club notice board, and tap <span class="k">✅ Join</span> (opens event registration) or <span class="k">Decline</span>. The organizer sees who joined and who has not answered.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="link-player">
+      <h2>Link an account to a player already in the club (keep history)</h2>
+      <ol>
+        <li>On the club device: <span class="k">👥 Players</span> tab → tap <span class="k">🔗</span> next to the name (for example Đậu).</li>
+        <li>Đậu scans the code with their own phone and creates an account (Google or email).</li>
+        <li>Tap <span class="k">✅ Yes, I am Đậu</span>: the account gets all of Đậu's match history and Elo at the club. No approval needed.</li>
+      </ol>
+      <p class="mut">Linked names show <span class="k">✓ acct</span>. One use, valid 7 days; you can also send the link through Zalo. Tap 🔗 again to unlink a mistake.</p>
+    </div>
+
+    <div class="card" id="club-msgs">
+      <h2>Private messages and the club notice board</h2>
+      <ol>
+        <li>Players: Account page → <span class="k">Inbox → Messages</span> → write to the club (missing a session, schedule questions, asking to join…).</li>
+        <li>Owners and organizers: a <span class="k">💬 1 new message</span> bar appears at the top of the app; tap it to read and reply.</li>
+        <li>Post a notice for everyone: <span class="k">📊 Rankings</span> → Club management → <span class="k">📢 Notice board</span>. Members with linked accounts see it on their Account page.</li>
+      </ol>
+    </div>
+
+    <div class="card" id="level-card">
+      <h2>Level card: image and link previews</h2>
+      <ol>
+        <li>On the Account page, open the <span class="k">Me</span> tab → <span class="k">Turn on level card</span>, then tap <span class="k">View card</span>.</li>
+        <li>Tap <span class="k">📷 Save card image</span>: your phone draws a card image (name, level, Elo, matches, QR code) to post on Facebook or Zalo. On iPhone, press and hold the image, then Save.</li>
+        <li>Or tap <span class="k">📤 Share card</span> to send a short link (<span class="k">app.badminpass.com/c/…</span>): Zalo and Facebook show the image, name and level.</li>
+        <li>In <span class="k">Me → Manage card</span>, <span class="k">Your card shows</span> lists your Elo, matches, last 3 matches and whether each club counts toward your card (and what is missing). Tap <span class="k">📜 See match history</span> to open the Matches tab. Club Elo updates right after each match the club records, no need to wait for "End Session &amp; Export".</li>
+        <li><span class="k">Matches</span> tab: your match history (club, tournaments, visits, extra and self-recorded matches); today and yesterday open, tap other days to see them; club Elo chart, highlights (best partner, rival, nemesis, win streak) and days on court. Only you see it; the public card still counts qualifying club matches only.</li>
+      </ol>
+      <p class="mut">The QR code and card image are made on your phone and never sent to the server. Session result links (<span class="k">/s/…</span>) and club pages (<span class="k">/clb/…</span>) get preview images too.</p>
+    </div>
+
+    <div class="card" id="player-signup">
+      <h2>Create a player account</h2>
+      <ol>
+        <li>Open the app and tap <span class="k">Create player account</span> under <span class="k">👤 Are you a player?</span> (or scan the QR code your club owner shows).</li>
+        <li>Choose <span class="k">Continue with Google</span> or use email and password, then accept the terms.</li>
+        <li>Under <span class="k">Join a club</span>, enter the name you use at the club and send. Once the owner approves and picks your name from the roster, your match history and Elo are linked to your account.</li>
+      </ol>
+      <p class="mut">Free. Club owners can show an invite QR code under <span class="k">📊 Rankings</span> → Club management → <span class="k">📲 Invite members to sign up</span>; scanning it fills in the club for you.</p>
+    </div>
+
+    <div class="card">
+      <h2>Find a club using BadminPass</h2>
+      <ol>
+        <li>Open <span class="k">🔎 Find clubs using BadminPass near you</span> (app sign-in screen or Account page).</li>
+        <li>Search by name or area, filter by day, level and clubs taking guests; tap <span class="k">📍 Near me</span> to sort by distance.</li>
+        <li>Open a club to <span class="k">🙋 Ask to join</span> or see how to visit as a guest.</li>
+      </ol>
+      <p class="mut">Owners list their club under <span class="k">📊 Rankings</span> → Club management → <span class="k">📍 Profile in Find a club</span>. Venue location is rounded to about 100 m; the club login is never shown.</p>
+    </div>
+
+    <div class="card">
+      <h2>Club exchange</h2>
+      <ol>
+        <li>The host organizer opens <span class="k">Walk-in guests</span>, taps <span class="k">🤝 Club exchange</span> and enters the visiting club's name.</li>
+        <li>Visiting members scan the code, choose "I am with …" and join.</li>
+        <li>Turn on <span class="k">Prefer club vs club</span> to pair 2 of yours against 2 of theirs; the team score shows in the code box and the Stats tab.</li>
+        <li>Afterwards the visiting club's owner imports the results under Club management → <span class="k">🤝 Exchange results to import</span>.</li>
+      </ol>
+      <p class="mut">Each club rates only its own members; imported matches count at half Elo, with no billing or rotation impact.</p>
+    </div>
+
+    <div class="card">
+      <h2>Extra matches outside club hours</h2>
+      <ol>
+        <li>On the Account page, open the <span class="k">Matches</span> tab → <span class="k">Extra match</span>, pick the club and create a match.</li>
+        <li>The other players scan the QR code (valid 30 minutes) and pick a side.</li>
+        <li>After playing, the creator enters the score; a player on the losing side (not the one who entered it) taps <span class="k">Right, confirm</span>.</li>
+        <li>The owner approves under Club management → <span class="k">🏸 Extra matches to approve</span>: the match enters club history at half Elo.</li>
+      </ol>
+      <p class="mut">Only doubles between 4 club members can be approved, at most 10 per player in 7 days. No effect on billing, rotation or session totals. Singles or matches with non-members are history only.</p>
+    </div>
+
+    <div class="card">
+      <h2>Independent players, self-rated level</h2>
+      <ol>
+        <li>Create an account and set <span class="k">Me → Self-rated level</span> on the Account page (shown as "self-rated").</li>
+        <li>You get a BadminPass rating by playing as a guest at a BadminPass club (guest QR) or in tournaments.</li>
+        <li>A regular group can be set up as a club in the app.</li>
+      </ol>
+      <p class="mut">A group counts once it has an owner, at least 8 players and matches on at least 3 days. Self-recorded matches are history only.</p>
+    </div>
+
+    <div class="card">
+      <h2>BadminPass rating and tournaments</h2>
+      <ol>
+        <li>The BadminPass rating is shared across clubs and uses only witnessed matches (sessions at qualifying clubs, guest visits by QR, tournament matches), with a certainty.</li>
+        <li>Clubs are calibrated through players in several clubs, exchanges and tournaments; anyone who only plays in one closed group shows "not calibrated".</li>
+        <li>Internal tournament (attached to a club, every player a member): when it finishes, its doubles matches count toward the club Elo like regular matches. Open tournament (players from other clubs): results go to the BadminPass rating.</li>
+        <li>To run a tournament open <span class="k">🏆 Run a tournament</span>: create events and level limits, share the registration link/QR, close registration (publishes the draw hash), draw, schedule, and give referees the score link.</li>
+      </ol>
+      <p class="mut">The entry rating is the highest of current Elo, 6-month peak Elo and BadminPass rating, so losing on purpose does not drop a level. Group standings follow BWF rules: wins → head-to-head → game difference → point difference.</p>
+    </div>
+
+    <div class="card">
+      <h2>Pairing modes</h2>
+      <ul>
+        <li><b>🎲 Random</b>: fair match counts and waiting time, with changing partners.</li>
+        <li><b>⚤ Mixed Doubles</b>: prefers man–woman pairs (gender must be set).</li>
+        <li><b>⚖️ Balanced</b> / <b>🔥 Same Tier</b>: unlocked once the club has 5+ recorded matches. Builds evenly matched or same-level games. The app avoids putting two "Provisional" players (new, few matches) on the same court when it can.</li>
+        <li><b>Manual</b>: pick 4 players on the bench and tap <span class="k">🎯 Pair Selected Players</span>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Add to home screen</h2>
+      <h3>iPhone (Safari)</h3>
+      <p>Open the app, tap Share (□↑) → <span class="k">Add to Home Screen</span>.</p>
+      <h3>Android (Chrome)</h3>
+      <p>Open the app, tap ︙ → <span class="k">Add to Home screen</span> or <span class="k">Install app</span>.</p>
+      <p class="mut">Players: the Account page shows an <span class="k">📲 Add BadminPass to Home Screen</span> card (Install on Android, 3 steps on iPhone). The <span class="k">📷 Scan QR code</span> button at the top of the Account page scans session, tournament and link codes.</p>
+    </div>
+
+    <div class="card">
+      <h2>FAQ</h2>
+      <details id="sheets-faq-en"><summary>How does the Google Sheets backup work? What if nobody taps "End Session"?</summary><p>About 1 minute after a result, the app sends it to Google Sheets; hiding or closing the app sends it right away. Matches that could not be sent (no signal, Sheets error, phone closed the app) are remembered on the phone and sent when the app opens again, including the previous day's matches. The server also sends any missing matches every night (00:30–06:00 Vietnam time). In the <span class="k">📊 Rankings</span> tab, the End Session card shows the last send time, or the error with a <span class="k">Retry</span> button. Tapping "End Session" is still the surest way to export a whole session.</p></details>
+      <details id="elo-faq-en"><summary>How is the club Elo calculated?</summary><p>Only wins and losses count (scores do not affect Elo). Every time a match is added, the app re-rates all known matches using the <b>current</b> level of partners and opponents: beating weak players earns little, being carried by a strong partner does not earn what the strong partner earns, and a win over a newcomer (whom the app first assumed to be average) is re-rated once their real level shows. Older matches weigh less (half after 90 days), so Elo can shift slightly even when you do not play. Newcomers have a wide margin of error: the standings mark them <span class="k">Provisional</span> and rank them below proven players until they have about 8–10 matches; their Elo number is still shown as is. Pairing, the level card (Elo ± margin with a confidence label) and tournament entry always use Elo itself, never Elo minus the margin. Starting point: the level the owner picks when adding a player, or the BadminPass rating if the player has linked an account and has 10+ matches elsewhere.</p></details>
+      <details><summary>Do members need to log in?</summary><p>No. Only organizers use the app; members are just names on the list.</p></details>
+      <details><summary>How do I use a second phone?</summary><p>Log in with the same club name and password. Attendance and matches sync automatically.</p></details>
+      <details><summary>What if the gym has poor signal?</summary><p>Keep using it; it syncs when the connection returns. "End Session &amp; Export" needs a connection.</p></details>
+      <details><summary>What can someone with the password do?</summary><p>View, edit and delete all of the club's data. Share it only with organizers.</p></details>
+      <details><summary>Forgot or want to change the password?</summary><p>If the owner claimed the club with an account, no old password is needed: on the sign-in screen tap <span class="k">👤 Sign in with an account (owner, organizer)</span>, then go to the <span class="k">📊 Rankings</span> tab → <span class="k">👑 Owner &amp; organizers</span> → <span class="k">🔑 Change club password</span>. If the club was never claimed with an account, contact the operator (see the <a href="privacy.html">Privacy Policy</a>).</p></details>
+      <details><summary>How do I hand the club over to someone else?</summary><p>The owner first invites the new person as an <span class="k">organizer</span> with their account (<span class="k">📊 Rankings</span> tab → <span class="k">+ Invite an organizer</span>). Once they have joined, open <span class="k">👥 Organizers &amp; devices</span>, tap <span class="k">👑 Make owner</span> next to their name and confirm. You become an organizer and cannot take ownership back yourself (the new owner can transfer it back). Club data, matches and Elo stay as they are.</p></details>
+      <details><summary>Found a problem or have a suggestion?</summary><p>Tap <span class="k">💬 Feedback / report a problem</span> at the bottom of the sign-in screen, at the bottom of the <span class="k">📊 Rankings</span> tab (club app) or on the <span class="k">Me</span> tab (account page). It opens an email to the operator with the app version and club ID already filled in; just describe the problem (a screenshot helps) and send. Or email <a href="mailto:touanfamu@gmail.com">touanfamu@gmail.com</a> directly.</p></details>
+      <details><summary>How do I delete data?</summary><p>Delete members in <span class="k">👥 Players</span>. For complete deletion including backups, or to delete the whole club, contact the operator.</p></details>
+      <details><summary>How is personal data handled?</summary><p>See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html?lang=en">Terms of Use</a>. Please tell members before entering their details.</p></details>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function pick(){
+    var q = (location.search.match(/[?&]lang=(ja|vi|en)/) || [])[1];
+    if(q) return q;
+    try{ var s = localStorage.getItem('cl_ui_lang'); if(s === 'ja' || s === 'vi' || s === 'en') return s; }catch(e){}
+    var n = (navigator.language || 'ja').toLowerCase();
+    return n.indexOf('vi') === 0 ? 'vi' : (n.indexOf('en') === 0 ? 'en' : (n.indexOf('ja') === 0 ? 'ja' : 'en'));
+  }
+  function set(lg, remember){
+    document.documentElement.setAttribute('data-lang', lg);
+    document.documentElement.lang = lg;
+    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === lg ? 'true' : 'false'); });
+    if(remember){ try{ localStorage.setItem('cl_ui_lang', lg); }catch(e){} }
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){
+    b.addEventListener('click', function(){ set(b.getAttribute('data-set'), true); });
+  });
+  set(pick(), false);
+})();
+(function(){
+  var vids = document.querySelectorAll('video.auto-clip');
+  if(!vids.length) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still || !('IntersectionObserver' in window)){
+    vids.forEach(function(v){ v.controls = true; v.preload = 'metadata'; });
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if(e.isIntersecting){ if(v.preload === 'none') v.preload = 'auto'; var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ v.controls = true; }); }
+      else v.pause();
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2332 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script src="/bp-failover.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BadminPass · Tài khoản</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BadminPass">
+<meta property="og:title" content="Tài khoản VĐV BadminPass">
+<meta property="og:description" content="Tạo tài khoản VĐV miễn phí: thẻ trình độ, lịch sử trận, tin nhắn và thông báo CLB, giải đấu.">
+<meta property="og:image" content="https://app.badminpass.com/og/app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#118a4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest-vdv.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BadminPass">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#14231a;--mut:#5d7066;--pri:#118a4a;--pri2:#0b6b38;--bd:#d9e5dd;--dg:#c0392b;--dg-bg:#fdecea;--ok-bg:#e1f5e8;--warn:#92400e;--warn-bg:#fef3c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--pri2:#23925a;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--ok-bg:#1d3a29;--warn:#fbbf24;--warn-bg:#38280b}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#182620;--tx:#e8f2ec;--mut:#92a89b;--pri:#2fb26a;--pri2:#23925a;--bd:#2a3d33;--dg:#ef6b5c;--dg-bg:#3a1d1a;--ok-bg:#1d3a29;--warn:#fbbf24;--warn-bg:#38280b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 16px calc(32px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:480px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 4px;flex-wrap:wrap}
+.back{color:var(--pri);font-weight:700;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+h1{font-size:22px;margin:10px 0 2px}
+h2{font-size:17px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}
+.pl-intro{border:2px solid var(--pri)}
+/* Trang tài khoản gọn: các mục gập/mở, mỗi lúc mở một mục */
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 0;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:none;border:0;color:var(--tx);padding:13px 14px;min-height:52px;cursor:pointer}
+.sec-h .t{font-weight:800;font-size:16px;flex:1}
+.sec-h .sum{color:var(--mut);font-size:13px;font-weight:600;max-width:46%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec-h .sum.hot{color:#fff;background:var(--dg);border-radius:999px;padding:1px 9px}
+.sec-h .chev{color:var(--mut);transition:transform .15s}
+.sec.open .sec-h .chev{transform:rotate(180deg)}
+.sec-b{padding:0 14px 12px;border-top:1px solid var(--bd)}
+.sec-b > .card{border:0;margin:0;padding:8px 0 0;border-radius:0}
+.sec-b > .card + .card{border-top:1px dashed var(--bd);margin-top:10px;padding-top:10px}
+.sec-b > .card > h2:first-child{display:none}
+.sec-b > .card.keep-h > h2:first-child{display:block;font-size:15px;margin:4px 0 6px}
+.sec-b button.big{min-height:42px;padding:8px 12px;margin-top:8px;font-size:15px}
+.acts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.quick{display:flex;gap:8px;margin:10px 0 0}
+/* Mục Tiền sân đã có tiêu đề + số chưa nộp ở đầu mục: bỏ khung và tiêu đề lặp của module */
+#bp-bills .bpbp-card{border:0;padding:0;margin:0;background:transparent}
+#bp-bills .bpbp-title{display:none}
+#bp-bills .bpbp-head{justify-content:flex-end;margin-bottom:4px}
+.quick .mini{flex:1 1 auto;white-space:nowrap;min-height:44px;font-size:15px}
+.acts3 > *{flex:1 1 auto;margin-top:0 !important;white-space:nowrap}
+.mini{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--pri);background:var(--card);color:var(--pri);border-radius:9px;padding:6px 10px;min-height:38px;cursor:pointer}
+.mini.dg{border-color:var(--dg);color:var(--dg)}
+.lk-card{border:2px solid var(--pri)}
+.how{margin:6px 0 0;padding-left:20px;font-size:14px}.how li{margin:3px 0}
+.mclub{border-top:1px solid var(--bd);padding:10px 0}.mclub:first-child{border-top:0}
+.nt{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.nt small,.bub small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.bubs{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-height:50vh;overflow:auto}
+.bub{max-width:85%;padding:7px 10px;border-radius:12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--bd);align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--ok-bg);border-color:var(--pri)}
+textarea.msg-in{width:100%;min-height:64px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.unr{background:var(--dg);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;margin-left:6px}
+.pl-intro h2{margin-top:0}
+.pl-intro ul{margin:6px 0 0;padding-left:20px}
+.pl-intro li{margin:3px 0}
+p{margin:6px 0}
+a{color:var(--pri)}
+label.f{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input[type=email],input[type=password],input[type=text],input[type=date],input[type=number]{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:2px}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute;right:4px;top:4px;bottom:4px;border:0;background:transparent;color:var(--pri);font:inherit;font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
+button.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:700;border-radius:10px;padding:11px 14px;min-height:48px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;margin-top:12px}
+button.big:disabled{opacity:.5;cursor:default}
+button.big.sec{background:var(--card);color:var(--pri)}
+button.big.dg{background:var(--dg);border-color:var(--dg)}
+button.big.dg-out{background:transparent;color:var(--dg);border-color:var(--dg)}
+button.gbtn{background:#fff;color:#1f1f1f;border:1px solid #747775;font-family:Roboto,"Segoe UI",-apple-system,sans-serif;font-weight:500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.gbtn{background:#131314;color:#e3e3e3;border-color:#8e918f}}
+button.gbtn svg{width:20px;height:20px;flex:none}
+button.link{border:0;background:none;color:var(--pri);font:inherit;font-size:14px;font-weight:600;padding:10px 0;cursor:pointer;min-height:44px;text-align:left}
+button.link.mut{color:var(--mut);font-weight:500;text-decoration:underline}
+#signin-note{margin-top:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:16px 0 4px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--bd)}
+.tabs{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-top:8px}
+.tabs button{flex:1;font:inherit;font-size:15px;font-weight:700;border:0;background:var(--card);color:var(--mut);padding:9px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--pri);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--pri)}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.msg.err{background:var(--dg-bg);color:var(--dg)}
+.msg.ok{background:var(--ok-bg);color:var(--tx)}
+.msg:empty{display:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0}
+dt{color:var(--mut);font-size:14px}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.row2{display:flex;gap:10px}
+.row2 button{flex:1}
+#ts{margin-top:10px;min-height:0}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.club{border-top:1px solid var(--bd);padding:10px 0 4px}
+.club:first-of-type{border-top:0}
+.mlist{list-style:none;padding:0;margin:4px 0}
+.mlist li{padding:6px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.mlist b.w{color:var(--pri)}.mlist b.l{color:var(--dg)}
+.mlist b.st-confirmed{color:var(--pri)}.mlist b.st-disputed{color:var(--dg)}.mlist b.st-pending,.mlist b.st-expired{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* ===== Bố cục mới: 4 tab ở đáy, thẻ thông tin, lịch sử đấu ===== */
+body.has-nav{padding-bottom:calc(92px + env(safe-area-inset-bottom,0))}
+body.has-nav #h1{display:none}
+.ic{flex:none;vertical-align:middle}
+.h1x{font-size:24px;font-weight:800;margin:6px 0 12px}
+.h2{font-size:17px;font-weight:800;margin:18px 0 10px}
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.h2row .h2{margin-bottom:10px}
+.h1row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.h1row .acts{display:flex;gap:8px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.empty{margin:4px 0}
+.lnk{font:inherit;font-size:14px;font-weight:700;color:var(--pri2);background:none;border:0;min-height:44px;cursor:pointer;padding:0 4px}
+.btn-p,.btn-l{font:inherit;font-size:14px;font-weight:700;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn-p{background:var(--pri);color:#fff;border:0}
+.btn-l{background:var(--card);color:var(--pri2);border:1px solid var(--bd)}
+.btn-l.small{font-size:13.5px;padding:0 12px}
+.btn-l.center{display:flex;margin:12px auto 0}
+/* Đầu trang tổng quan */
+.hero{background:#0b5c31;color:#fff;border-radius:22px;padding:18px 18px 12px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.hero-top{display:flex;align-items:center;gap:14px}
+.hero-id{flex:1;min-width:0}
+.hero-name{font-size:22px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-sub{font-size:13.5px;color:#cfe9da}
+.av{border-radius:50%;background:#d7efe0;color:#0b5c31;font-weight:800;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;border:3px solid #2fb26a;box-sizing:border-box}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.tierp{background:#2fb26a;color:#062f19;font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero-elo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero .lbl{font-size:12.5px;color:#cfe9da;font-weight:700;letter-spacing:.03em}
+.big-n{font-size:46px;font-weight:800;line-height:1}
+.hero-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.delta{background:#e1f5e8;color:#0b5c31;font-weight:800;font-size:14px;border-radius:8px;padding:3px 8px}
+.lbl2{font-size:12.5px;color:#cfe9da;text-align:right}
+.spark{display:block}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-size:24px;font-weight:800;display:flex;align-items:center;gap:4px}
+.tile span{font-size:13px;color:var(--mut)}
+.tile.warm{background:#fff4e6;border-color:#f6d5ae}.tile.warm b{color:#9a3412}.tile.warm span{color:#7c2d12}
+.todo,.lastm{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px}
+.todo .tx,.lastm .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.todo .tx b{font-size:15px}.todo .tx span,.lastm .tx span{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibox{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ibox.warm,.ibox.o{background:#fff4e6;color:#c2410c}.ibox.blue,.ibox.b{background:#e6f0fb;color:#1d4ed8}.ibox.purple,.ibox.p{background:#f3e8ff;color:#7e22ce}
+.ibox.gray{background:#eef2ef;color:var(--mut)}.ibox.g{background:#e1f5e8;color:var(--pri2)}
+.lastm .score{font-size:20px;font-weight:800}
+.lastm .when{font-size:13px;text-align:right}
+.res{width:30px;height:30px;border-radius:9px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+.res.w{background:var(--pri);color:#fff}.res.l{background:var(--card);color:#9a3412;border:2px solid #ea580c}
+.res.big{width:auto;min-width:56px;height:46px;border-radius:12px;font-size:13px;padding:0 6px}
+.clubc{font:inherit;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;color:var(--tx);cursor:pointer;min-height:96px}
+.clubc b{font-size:15px}.clubc span{font-size:13px}
+.clubc.add{border:2px dashed #b9cdbf;align-items:center;justify-content:center;color:var(--pri2);font-weight:700;background:transparent}
+/* Thanh lọc */
+.seg{display:flex;gap:4px;background:#e4ece7;border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{font:inherit;font-size:13.5px;font-weight:600;flex:1 0 auto;border:0;border-radius:10px;min-height:40px;padding:0 10px;cursor:pointer;background:transparent;color:var(--mut);white-space:nowrap}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--pri2);font-weight:800;box-shadow:0 1px 3px rgba(20,35,26,.15)}
+.seg .cnt{background:#c2410c;color:#fff;border-radius:999px;font-size:11.5px;padding:0 6px;margin-left:2px}
+.msum{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;font-size:14px;margin:12px 0}
+.msum{flex-wrap:wrap}
+.pst{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
+.pst b{display:block;font-size:14.5px}
+.pst .pst-l{margin-top:3px}
+.pst .pst-due{color:var(--warn,#b45309);font-weight:600}
+.pst-y .pst-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--bd);font-size:13.5px}
+.pst-y .pst-row:first-of-type{border-top:0}
+.pst-y .pst-row span:last-child{text-align:right;color:var(--mut)}
+.pst-y .pst-tot{font-weight:700;margin:4px 0 6px}
+.ed{font-weight:800;font-size:13.5px;margin-left:auto;white-space:nowrap}.ed.up{color:var(--pri2)}.ed.dn{color:#9a3412}
+.pcard{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lbl3{font-size:12.5px;font-weight:700;color:var(--mut)}
+.lbl3.c-g{color:var(--pri2)}.lbl3.c-b{color:#1d4ed8}.lbl3.c-o{color:#9a3412}.lbl3.c-p{color:#7e22ce}
+.big-m{font-size:34px;font-weight:800;line-height:1.1}
+.pers{display:flex;gap:4px;flex-wrap:wrap}
+.pers button{font:inherit;font-size:12.5px;font-weight:700;border-radius:8px;min-width:40px;height:34px;padding:0 8px;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.pers button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.clubsw{margin-top:10px}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart .gl{stroke:var(--bd)}.chart .gt{font-size:11px;fill:var(--mut);font-family:inherit}.chart .v2l{stroke:var(--mut);stroke-dasharray:3 3}
+.big-m .pm{font-size:.45em;font-weight:700;opacity:.8;margin-left:2px}.lv-elo .pm{font-size:14px;font-weight:700;opacity:.85;margin-left:-4px}
+.chart .area{fill:var(--pri);fill-opacity:.1}.chart .ln{fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{fill:var(--pri);stroke:var(--card);stroke-width:2}
+.hl{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.hl b{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl .mut{font-size:13px}
+.heat{display:flex;gap:6px;margin:10px 0 8px;overflow-x:auto}
+.hwd{display:grid;grid-template-rows:repeat(7,18px);gap:4px;font-size:10.5px;color:var(--mut);width:24px;flex:none}
+.hgrid{display:grid;grid-template-columns:repeat(13,18px);grid-template-rows:repeat(7,18px);grid-auto-flow:column;gap:4px}
+.hc{width:18px;height:18px;border-radius:5px;display:inline-block}
+.hc.q0{background:#e4ece7}.hc.q1{background:#a7dcbc}.hc.q2{background:#4fbf80}.hc.q3{background:#0b6b38}.hc.qf{background:transparent}
+.hleg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);justify-content:flex-end}
+.hleg .hc{width:14px;height:14px;border-radius:4px}
+.dayc{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.dayh{font:inherit;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:11px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;cursor:pointer;min-height:52px}
+.dayc.open .dayh{background:#f7faf8;border-bottom:1px solid #e4ece7}
+.dayh .dt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;grid-column:1}
+.dayh .dt b{font-size:15px}
+.dayh .ds{font-size:13px;color:var(--mut);grid-column:1}
+.dayh .chv{grid-column:2;grid-row:1/span 2;align-self:center;color:var(--mut)}
+.ktag{font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.k-tour{color:#6b21a8;background:#f3e8ff}.k-visit{color:#1d4ed8;background:#e6f0fb}.k-extra{color:#9a3412;background:#fff4e6}.k-self{color:#4d5f55;background:#eef2ef}
+.mrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #eef3f0}
+.dayh + .mrow{border-top:0}
+.mrow .score{font-weight:800;font-size:15.5px;min-width:62px}
+.mrow .who{font-size:13px;color:var(--mut);flex:1;min-width:0}
+/* Hộp thư */
+.ibg{margin:14px 0}
+.ibh{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ibh .t{font-size:17px;font-weight:800;flex:1}
+.ibh .sum{color:var(--mut);font-size:13px;font-weight:700}
+.ibh .sum.hot{color:#fff;background:var(--dg);border-radius:999px;padding:1px 9px}
+.ibg > .card,.subp > .card{margin:8px 0}
+.subp > .card > h2:first-child,.ibg > .card > h2:first-child{display:none}
+.subp > .card.keep-h > h2:first-child{display:block;font-size:15px;margin:4px 0 6px}
+.rowlink{font:inherit;width:100%;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:0 14px;min-height:52px;color:var(--tx);cursor:pointer;margin-top:10px;text-align:left}
+.rowlink span{flex:1;font-weight:600}
+/* Tôi */
+.lvcard{background:#0b5c31;color:#fff;border-radius:22px;padding:18px;display:flex;gap:14px;position:relative;overflow:hidden}
+.lv-ring{position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid #11703d}
+.lv-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.lv-brand{font-size:12px;font-weight:700;letter-spacing:.06em;color:#cfe9da}
+.lv-id{display:flex;align-items:center;gap:10px}.lv-id b{font-size:22px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-av{border-width:2px}
+.lv-elo{display:flex;align-items:center;gap:8px}.lv-elo b{font-size:34px;font-weight:800;line-height:1}
+.lv-sub{font-size:13px;color:#cfe9da}
+.lv-state{font-size:12px;color:#cfe9da;font-weight:700}
+.lv-qr{width:104px;height:104px;background:#fff;border-radius:12px;padding:4px;box-sizing:border-box;position:relative;align-self:center;flex:none}
+.lv-qr svg{width:100%;height:100%;display:block}
+.tbtn{font:inherit;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--bd);border-radius:14px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx);cursor:pointer;text-decoration:none;text-align:center;padding:4px}
+.tbtn .ic{color:var(--pri2)}
+.tbtn.wide{grid-column:span 2}
+.note{font:inherit;width:100%;display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:10px 14px;font-size:13.5px;margin-top:10px;cursor:pointer;text-align:left;min-height:48px}
+.note span{flex:1}
+.note.ok{background:var(--ok-bg);color:var(--pri2)}.note.wait{background:var(--warn-bg);color:var(--warn)}
+.stile{font:inherit;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;min-height:96px;display:flex;flex-direction:column;gap:6px;color:var(--tx);cursor:pointer}
+.stile .ibox{width:36px;height:36px;border-radius:10px}
+.stile b{font-size:14.5px;line-height:1.25}.stile .mut{font-size:12.5px}
+.acctw{margin-top:8px}
+.doclinks{text-align:center;font-size:14px;margin:14px 0 4px;line-height:1.4}
+.doclinks a{color:var(--pri);font-weight:700;text-decoration:none;display:inline-block;padding:8px 6px}
+.doclinks a.fb-link{color:var(--mut)}
+/* Trang con */
+.subhead{display:flex;flex-direction:column;gap:0}
+.backb{font:inherit;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--pri2);font-weight:700;font-size:15px;min-height:44px;padding:0;cursor:pointer}
+/* Thanh điều hướng đáy */
+.navb{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);z-index:20;padding-bottom:env(safe-area-inset-bottom,0)}
+.navi{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px 8px}
+.nb{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--mut);font-size:12px;font-weight:600;min-height:54px;cursor:pointer}
+.nb.on{color:var(--pri2);font-weight:800}
+.nb .badge{position:absolute;top:2px;left:54%;min-width:18px;height:18px;border-radius:9px;background:#c2410c;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile.warm{background:#38280b;border-color:#5b4212}:root:not([data-theme="light"]) .tile.warm b,:root:not([data-theme="light"]) .tile.warm span{color:#fbbf24}
+:root:not([data-theme="light"]) .seg{background:#22332a}:root:not([data-theme="light"]) .hc.q0{background:#22332a}:root:not([data-theme="light"]) .dayc.open .dayh{background:#1d2e25;border-color:#2a3d33}
+:root:not([data-theme="light"]) .mrow{border-color:#22332a}:root:not([data-theme="light"]) .res.l{color:#fdba74}
+:root:not([data-theme="light"]) .lbl3.c-b{color:#93c5fd}:root:not([data-theme="light"]) .lbl3.c-o{color:#fdba74}:root:not([data-theme="light"]) .lbl3.c-p{color:#d8b4fe}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" id="back" href="./"></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="vi">Tiếng Việt</button>
+      <button type="button" data-set="ja">日本語</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+  </div>
+  <h1 id="h1"></h1>
+  <div id="view" aria-live="polite"></div>
+</div>
+
+<script>
+// Địa chỉ cũ (workers.dev) → chuyển sang tên miền chính, vì đăng nhập Google chỉ cài cho app.badminpass.com
+if (/\.workers\.dev$/.test(location.hostname)) location.replace('https://app.badminpass.com/account.html' + location.search);
+</script>
+<script src="install.js" defer></script>
+<script type="module">
+/* =====================================================================
+ * Cấu hình. FIREBASE_CONFIG lấy từ Firebase → Project settings → Your apps (công khai được).
+ * authDomain = tên miền app: /__/auth/… được app-worker.js chuyển tiếp sang Firebase.
+ * TURNSTILE_SITE_KEY: để trống = chưa bật chống bot (máy chủ cũng chưa đặt TURNSTILE_SECRET).
+ * ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyD6pwjKcMohBIO0_sDUWbW7F-71ssd_Q7c',
+  authDomain: (window.BPFailover ? BPFailover.authDomain('app.badminpass.com') : 'app.badminpass.com'),
+  projectId: 'badminpass',
+  storageBucket: 'badminpass.firebasestorage.app',
+  messagingSenderId: '265176121584',
+  appId: '1:265176121584:web:2db950b7795111e32b8235'
+};
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
+const API_BASE = 'https://api.badminpass.com';
+// Đang dùng máy chủ dự phòng: bỏ Turnstile (dịch vụ của Cloudflare, có thể cũng không vào được; máy dự phòng không kiểm tra)
+const TURNSTILE_SITE_KEY = (window.BPFailover && (BPFailover.active() || BPFailover.onBackup)) ? '' : '0x4AAAAAAGfNsECy9O-fyHJT';
+const CONSENT_VERSION = '2026-12-10';
+const PW_MIN = 8;
+
+const T = {
+  vi: {
+    title: 'Tài khoản BadminPass', doc_title: 'BadminPass · Tài khoản', back: '← Về ứng dụng',
+    loading: 'Đang tải…', load_fail: 'Không tải được phần đăng nhập. Kiểm tra mạng rồi thử lại.', retry: 'Thử lại',
+    signin_h: 'Đăng nhập hoặc tạo tài khoản', google: 'Tiếp tục với Google', or: 'hoặc dùng email',
+    ph_email: 'tenban@example.com', signin_note: 'Việc đăng nhập do Firebase của Google xử lý. Tài khoản BadminPass chỉ được tạo sau khi bạn đồng ý với {link} và {terms}.',
+    decline: 'Không đồng ý: xoá thông tin đăng nhập vừa tạo',
+    my_clubs: 'CLB của tôi', no_clubs: 'Chưa nối với CLB nào. Gửi yêu cầu vào CLB bên dưới; chủ CLB hoặc người điều hành sẽ duyệt.',
+    elo_at: 'Elo nội bộ {e} (cập nhật {d})', elo_none: 'Elo nội bộ: chưa có (hiện sau khi CLB ghi xong trận đầu tiên của bạn)', played_won: '{n} trận · thắng {w}',
+    recent: 'Trận gần đây', win: 'Thắng', lose: 'Thua', with: 'cùng {names}', vs: 'gặp {names}',
+    leave: 'Rời CLB', leave_confirm: 'Bấm lần nữa để rời CLB này. Lịch sử trận vẫn ở lại CLB.',
+    find_clubs: '🔎 Tìm CLB dùng BadminPass gần bạn',
+    pl_h: 'Tài khoản VĐV miễn phí', pl_b: ['Thẻ trình độ và Elo theo từng CLB, có mã QR để khoe', 'Lưu lịch sử trận, cả trận đánh thêm ngoài giờ CLB', 'Tìm CLB gần bạn và gửi yêu cầu vào CLB', 'Đăng ký giải đấu, có Điểm BadminPass dùng chung'], pl_join_after: 'Tạo tài khoản xong, bạn gửi yêu cầu vào CLB {club} ngay trên trang này.',
+    st_h: '🎚️ Trình độ tự đánh giá', st_intro: 'Dùng khi bạn chưa có trình độ từ CLB (ví dụ chơi tự do): điền sẵn khi quét mã khách, thẻ ghi rõ "tự đánh giá". Khi có trình độ từ CLB thì thẻ dùng trình độ đó.', st_none: '— Chưa chọn —', st_saved: 'Đã lưu.',
+    ex_h: '🏸 Trận đánh thêm ngoài giờ CLB', ex_intro: 'Thành viên cùng CLB đánh thêm ngày khác: tạo trận, cho mọi người quét mã QR (30 phút), đánh xong nhập tỉ số, một người bên thua bấm "Đúng", rồi chủ CLB duyệt. Được duyệt thì trận vào lịch sử CLB và tính nửa Elo. Trận đơn hoặc có người ngoài CLB chỉ là lịch sử.',
+    ex_club: 'CLB', ex_size: 'Kiểu trận', ex_doubles: 'Đánh đôi', ex_singles: 'Đánh đơn (chỉ lịch sử)', ex_create: 'Tạo trận và hiện mã QR', ex_qr_hint: 'Người chơi cùng quét mã này bằng camera điện thoại để chọn bên.',
+    ex_show_qr: 'Mã QR', ex_cancel: 'Huỷ trận', ex_refresh: '↻ Cập nhật', ex_save_score: 'Lưu tỉ số', ex_confirm: 'Đúng, xác nhận', ex_dispute: 'Không đúng', ex_vs: 'gặp',
+    ex_st_open: 'Đang chờ người chơi quét mã', ex_st_scored: 'Chờ một người bên thua xác nhận', ex_st_confirmed: 'Đã xác nhận, chờ chủ CLB duyệt', ex_st_history: 'Đã xác nhận, chỉ là lịch sử (trận đơn hoặc có người ngoài CLB)',
+    ex_st_disputed: 'Bị báo sai tỉ số: người tạo nhập lại', ex_st_approved: 'Chủ CLB đã duyệt: tính nửa Elo', ex_st_rejected: 'Chủ CLB không duyệt',
+    err_NOT_MEMBER: 'Bạn chưa được nối với CLB này.', err_CANNOT_SCORE: 'Chưa nhập được tỉ số (cần đủ người hai bên, trong 24 giờ).', err_CANNOT_CONFIRM: 'Chỉ người bên thua (không phải người nhập tỉ số) mới xác nhận được.', err_CANNOT_CANCEL: 'Không huỷ được trận này nữa.', join_h: 'Xin vào CLB', join_club: 'Mã CLB (tên CLB dùng để đăng nhập app)', join_name: 'Tên bạn dùng ở CLB', join_btn: 'Gửi yêu cầu',
+    join_sent: 'Đã gửi yêu cầu tới {club}. Chờ chủ CLB hoặc người điều hành duyệt.', req_pending: 'Đang chờ duyệt', req_rejected: 'Bị từ chối',
+    back_app: 'Đang quay về app…',
+    err_CLUB_NOT_FOUND: 'Không có CLB với mã này.', err_NAME_REQUIRED: 'Nhập tên bạn dùng ở CLB.', err_ALREADY_MEMBER: 'Bạn đã là thành viên CLB này.',
+    err_TOO_MANY_REQUESTS: 'Gửi quá nhiều yêu cầu hôm nay. Thử lại ngày mai.', declined: 'Đã xoá thông tin đăng nhập. Không có tài khoản nào được tạo.',
+    email: 'Email', password: 'Mật khẩu', pw_hint: 'Ít nhất 8 ký tự', show: 'Hiện', hide: 'Ẩn',
+    tab_in: 'Đăng nhập', tab_up: 'Tạo tài khoản', do_in: 'Đăng nhập', do_up: 'Tạo tài khoản',
+    forgot: 'Quên mật khẩu?', need_email: 'Nhập email trước.',
+    reset_sent: 'Nếu email này đã có tài khoản, email đặt lại mật khẩu vừa được gửi tới. Xem cả hộp thư rác.',
+    verify_h: 'Xác minh email',
+    verify_p: 'Đã gửi email xác minh tới {email}. Mở email, bấm link trong đó, rồi quay lại đây bấm "Tôi đã xác minh". Xem cả hộp thư rác.',
+    verify_done: 'Tôi đã xác minh', verify_resend: 'Gửi lại email', verify_wait: 'Gửi lại sau {s} giây', verify_sent: 'Đã gửi lại email.',
+    verify_not_yet: 'Email chưa được xác minh. Bấm link trong email rồi thử lại.',
+    consent_h: 'Tạo tài khoản BadminPass', consent_p: 'Bạn đang đăng nhập bằng {email}. Trước khi tạo tài khoản:',
+    age16: 'Tôi đủ 16 tuổi trở lên.', age16_note: 'Dưới 16 tuổi: tham gia dạng khách qua CLB, không cần tài khoản.',
+    agree: 'Tôi đã đọc và đồng ý với {link} và {terms}.', privacy_link: 'Chính sách quyền riêng tư', terms_link: 'Điều khoản sử dụng', create: 'Tạo tài khoản',
+    consent_upd_h: 'Chính sách và điều khoản đã thay đổi', consent_upd_p: 'Chính sách quyền riêng tư vừa được cập nhật (thêm thông báo, ảnh đại diện, tin nhắn, thu tiền sân) và Điều khoản sử dụng có hiệu lực từ 10/12/2026. Đọc và đồng ý để tiếp tục dùng tài khoản.',
+    agree_btn: 'Đồng ý và tiếp tục', ts_wait: 'Đang kiểm tra chống bot…',
+    acc_h: 'Tài khoản của bạn', acc_email: 'Email', acc_method: 'Đăng nhập bằng', m_google: 'Google', m_password: 'Email và mật khẩu',
+    acc_created: 'Tạo ngày',
+    acc_store: 'Máy chủ BadminPass chỉ lưu mã tài khoản, cách đăng nhập và ngày bạn đồng ý chính sách; chủ CLB và người điều hành thêm email để chủ CLB biết ai có quyền. Email do Firebase của Google giữ.',
+    signout: 'Đăng xuất', del: 'Xoá tài khoản', del_h: 'Xoá vĩnh viễn tài khoản?',
+    del_p: 'Tài khoản bị xoá khỏi máy chủ BadminPass và khỏi Firebase. Không khôi phục được.', del_yes: 'Xoá vĩnh viễn', cancel: 'Huỷ',
+    deleted: 'Đã xoá tài khoản.', reauth: 'Vì an toàn, hãy đăng nhập lại rồi bấm "Xoá tài khoản" lần nữa.',
+    err_network: 'Không kết nối được. Kiểm tra mạng (Wi-Fi/4G) rồi thử lại.', err_bad_login: 'Sai email hoặc mật khẩu.',
+    err_email_invalid: 'Email không đúng dạng.',
+    err_email_used: 'Email này đã có tài khoản. Hãy đăng nhập; nếu trước đây bạn dùng Google thì bấm "Tiếp tục với Google".',
+    err_weak: 'Mật khẩu cần ít nhất 8 ký tự.', err_too_many: 'Thử quá nhiều lần. Đợi vài phút rồi thử lại.',
+    err_too_many_min: 'Thử sai quá nhiều lần. Thử lại sau {m} phút.',
+    err_too_many_accounts: 'Mạng này đã tạo quá nhiều tài khoản hôm nay. Thử lại ngày mai hoặc dùng 4G.',
+    err_turnstile: 'Chưa qua bước chống bot. Tải lại trang rồi thử lại.', err_unavailable: 'Máy chủ đăng nhập đang bận. Thử lại sau ít phút.',
+    err_disabled: 'Tài khoản này đã bị khoá.',
+    err_other_method: 'Email này đã đăng ký bằng cách khác. Thử "Tiếp tục với Google" hoặc đăng nhập bằng email.',
+    err_config: 'Đăng nhập chưa cài đặt xong ({code}). Báo người vận hành.', err_generic: 'Có lỗi ({code}). Thử lại.'
+  },
+  ja: {
+    title: 'BadminPass アカウント', doc_title: 'BadminPass · アカウント', back: '← アプリに戻る',
+    loading: '読み込み中…', load_fail: 'ログイン機能を読み込めませんでした。通信状況を確認して、もう一度お試しください。', retry: '再試行',
+    signin_h: 'ログイン・アカウント作成', google: 'Google で続ける', or: 'またはメールアドレスで',
+    ph_email: 'you@example.com', signin_note: 'ログインの処理は Google の Firebase が行います。BadminPass アカウントは、{link}と{terms}に同意したあとに作成されます。',
+    decline: '同意しない：作成したログイン情報を削除する',
+    my_clubs: '所属クラブ', no_clubs: 'まだクラブとつながっていません。下からクラブに参加リクエストを送ってください。管理者・運営者が承認します。',
+    elo_at: 'サークル内Elo {e}（{d} 更新）', elo_none: 'サークル内Elo：まだありません（最初の試合が記録されると表示されます）', played_won: '{n}試合・{w}勝',
+    recent: '最近の試合', win: '勝ち', lose: '負け', with: 'ペア：{names}', vs: '相手：{names}',
+    leave: 'クラブを抜ける', leave_confirm: 'もう一度押すとこのクラブから抜けます。試合履歴はクラブに残ります。',
+    find_clubs: '🔎 BadminPass を使っている近くのサークルを探す',
+    pl_h: '無料の選手アカウント', pl_b: ['サークルごとのレベルカードとElo（QRコードで共有）', '試合履歴を保存（練習日以外の追加試合も）', '近くのサークルを探して参加リクエスト', '大会にエントリー、共通の BadminPass ポイント'], pl_join_after: 'アカウントを作成したら、このページで {club} に参加リクエストを送れます。',
+    st_h: '🎚️ 自己申告のレベル', st_intro: 'サークルでのレベルがまだない場合（フリーで打つ人など）に使います。ゲスト用QRで参加するときに自動で入り、カードには「自己申告」と表示されます。サークルのレベルがつくとそちらを使います。', st_none: '— 未選択 —', st_saved: '保存しました。',
+    ex_h: '🏸 練習時間外の自主試合', ex_intro: '同じサークルのメンバーで別の日に打つとき：試合を作り、QRコードを読み取ってもらい（30分有効）、終わったらスコアを入力。負けた側の1人が「正しい」を押し、管理者が承認するとサークルの履歴に入り、Elo は半分だけ反映されます。シングルスやメンバー以外が入った試合は履歴のみです。',
+    ex_club: 'サークル', ex_size: '種目', ex_doubles: 'ダブルス', ex_singles: 'シングルス（履歴のみ）', ex_create: '試合を作ってQRコードを表示', ex_qr_hint: '一緒に打つ人はスマホのカメラでこのコードを読み取り、側を選びます。',
+    ex_show_qr: 'QRコード', ex_cancel: '取り消す', ex_refresh: '↻ 更新', ex_save_score: 'スコアを保存', ex_confirm: '正しい（確認）', ex_dispute: '正しくない', ex_vs: '対',
+    ex_st_open: 'QRコードの読み取り待ち', ex_st_scored: '負けた側の確認待ち', ex_st_confirmed: '確認済み・管理者の承認待ち', ex_st_history: '確認済み・履歴のみ（シングルスまたはメンバー以外が参加）',
+    ex_st_disputed: 'スコアに異議あり：作成者が入力し直してください', ex_st_approved: '管理者が承認：Elo に半分反映', ex_st_rejected: '管理者が承認しませんでした',
+    err_NOT_MEMBER: 'このサークルとまだつながっていません。', err_CANNOT_SCORE: 'まだスコアを入力できません（両側がそろい、24時間以内）。', err_CANNOT_CONFIRM: '確認できるのは負けた側（スコア入力者以外）だけです。', err_CANNOT_CANCEL: 'この試合はもう取り消せません。', join_h: 'クラブに参加', join_club: 'クラブID（アプリのログインに使うクラブ名）', join_name: 'クラブで使っている名前', join_btn: 'リクエストを送る',
+    join_sent: '{club} にリクエストを送りました。管理者・運営者の承認をお待ちください。', req_pending: '承認待ち', req_rejected: '承認されませんでした',
+    back_app: 'アプリに戻っています…',
+    err_CLUB_NOT_FOUND: 'このIDのクラブはありません。', err_NAME_REQUIRED: 'クラブで使っている名前を入力してください。', err_ALREADY_MEMBER: 'すでにこのクラブのメンバーです。',
+    err_TOO_MANY_REQUESTS: '本日のリクエストが多すぎます。明日お試しください。', declined: 'ログイン情報を削除しました。アカウントは作成されていません。',
+    email: 'メールアドレス', password: 'パスワード', pw_hint: '8文字以上', show: '表示', hide: '隠す',
+    tab_in: 'ログイン', tab_up: '新規作成', do_in: 'ログイン', do_up: 'アカウントを作成',
+    forgot: 'パスワードをお忘れですか？', need_email: 'メールアドレスを入力してください。',
+    reset_sent: 'このメールアドレスのアカウントがある場合、パスワード再設定メールを送りました。迷惑メールフォルダもご確認ください。',
+    verify_h: 'メールアドレスの確認',
+    verify_p: '{email} に確認メールを送りました。メール内のリンクを押してから、ここに戻って「確認しました」を押してください。迷惑メールフォルダもご確認ください。',
+    verify_done: '確認しました', verify_resend: 'メールを再送', verify_wait: '{s}秒後に再送できます', verify_sent: 'メールを再送しました。',
+    verify_not_yet: 'まだ確認が完了していません。メール内のリンクを押してから、もう一度お試しください。',
+    consent_h: 'BadminPass アカウントの作成', consent_p: '{email} でログインしています。作成の前にご確認ください。',
+    age16: '16歳以上です。', age16_note: '16歳未満の方は、アカウントなしでクラブのゲストとして参加できます。',
+    agree: '{link}と{terms}を読み、同意します。', privacy_link: 'プライバシーポリシー', terms_link: '利用規約', create: 'アカウントを作成',
+    consent_upd_h: 'プライバシーポリシーと利用規約が変わりました', consent_upd_p: 'プライバシーポリシーを更新し（通知、プロフィール写真、メッセージ、コート代の集金）、利用規約が2026年12月10日から施行されます。内容を確認して同意すると、引き続きご利用いただけます。',
+    agree_btn: '同意して続ける', ts_wait: 'ボット対策を確認中…',
+    acc_h: 'あなたのアカウント', acc_email: 'メールアドレス', acc_method: 'ログイン方法', m_google: 'Google', m_password: 'メールアドレスとパスワード',
+    acc_created: '作成日',
+    acc_store: 'BadminPass のサーバーには、アカウント番号、ログイン方法、ポリシーへの同意日だけを保存しています（クラブの管理者・運営者は、権限の確認のためメールアドレスも保存）。メールアドレスは Google の Firebase が保管します。',
+    signout: 'ログアウト', del: 'アカウントを削除', del_h: 'アカウントを完全に削除しますか？',
+    del_p: 'BadminPass のサーバーと Firebase の両方から削除されます。元に戻せません。', del_yes: '完全に削除', cancel: 'キャンセル',
+    deleted: 'アカウントを削除しました。', reauth: '安全のため、もう一度ログインしてから「アカウントを削除」を押してください。',
+    err_network: '接続できませんでした。Wi-Fi やモバイル通信を確認して、もう一度お試しください。',
+    err_bad_login: 'メールアドレスまたはパスワードが違います。', err_email_invalid: 'メールアドレスの形式が正しくありません。',
+    err_email_used: 'このメールアドレスはすでに登録されています。ログインしてください。以前 Google を使った場合は「Google で続ける」を押してください。',
+    err_weak: 'パスワードは8文字以上にしてください。', err_too_many: '試行回数が多すぎます。数分待ってからお試しください。',
+    err_too_many_min: '失敗が多すぎます。{m}分後にお試しください。',
+    err_too_many_accounts: 'このネットワークから今日作成できるアカウント数の上限に達しました。明日、またはモバイル通信でお試しください。',
+    err_turnstile: 'ボット対策の確認ができませんでした。ページを再読み込みしてお試しください。',
+    err_unavailable: 'ログインサーバーが混み合っています。数分後にお試しください。', err_disabled: 'このアカウントは停止されています。',
+    err_other_method: 'このメールアドレスは別の方法で登録されています。「Google で続ける」か、メールアドレスでログインしてください。',
+    err_config: 'ログインの設定が完了していません（{code}）。運営者にお知らせください。', err_generic: 'エラーが発生しました（{code}）。もう一度お試しください。'
+  },
+  en: {
+    title: 'BadminPass account', doc_title: 'BadminPass · Account', back: '← Back to app',
+    loading: 'Loading…', load_fail: 'Could not load sign-in. Check your connection and try again.', retry: 'Try again',
+    signin_h: 'Sign in or create an account', google: 'Continue with Google', or: 'or use email',
+    ph_email: 'you@example.com', signin_note: 'Sign-in is handled by Google Firebase. Your BadminPass account is created only after you agree to the {link} and {terms}.',
+    decline: 'I do not agree: delete the sign-in I just created',
+    my_clubs: 'My clubs', no_clubs: 'Not linked to any club yet. Send a join request below; the club owner or an organizer will approve it.',
+    elo_at: 'Club Elo {e} (updated {d})', elo_none: 'Club Elo: not yet (shows after the club records your first match)', played_won: '{n} matches · {w} wins',
+    recent: 'Recent matches', win: 'Win', lose: 'Loss', with: 'with {names}', vs: 'vs {names}',
+    leave: 'Leave club', leave_confirm: 'Tap again to leave this club. Match history stays with the club.',
+    find_clubs: '🔎 Find clubs using BadminPass near you',
+    pl_h: 'Free player account', pl_b: ['Level card and Elo for each club, with a QR code to share', 'Keep your match history, including extra matches outside club hours', 'Find clubs near you and send a join request', 'Enter tournaments with a shared BadminPass rating'], pl_join_after: 'Once your account is created, send your join request to {club} right on this page.',
+    st_h: '🎚️ Self-rated level', st_intro: 'Used when you have no level from a club yet (for example if you play independently): filled in when you scan a guest code, and your card shows it as "self-rated". Once a club gives you a level, the card uses that.', st_none: '— Not set —', st_saved: 'Saved.',
+    ex_h: '🏸 Extra matches outside club hours', ex_intro: 'Members of the same club playing on another day: create a match, let everyone scan the QR code (30 minutes), enter the score afterwards, a player on the losing side taps "Right", then the club owner approves. Approved matches enter club history at half Elo. Singles or matches with non-members are history only.',
+    ex_club: 'Club', ex_size: 'Type', ex_doubles: 'Doubles', ex_singles: 'Singles (history only)', ex_create: 'Create match and show QR code', ex_qr_hint: 'The other players scan this with their phone camera and pick a side.',
+    ex_show_qr: 'QR code', ex_cancel: 'Cancel match', ex_refresh: '↻ Refresh', ex_save_score: 'Save score', ex_confirm: 'Right, confirm', ex_dispute: 'Not right', ex_vs: 'vs',
+    ex_st_open: 'Waiting for players to scan', ex_st_scored: 'Waiting for a player on the losing side to confirm', ex_st_confirmed: 'Confirmed, waiting for the club owner', ex_st_history: 'Confirmed, history only (singles or a non-member played)',
+    ex_st_disputed: 'Score reported wrong: the creator enters it again', ex_st_approved: 'Approved by the owner: half Elo', ex_st_rejected: 'Not approved by the owner',
+    err_NOT_MEMBER: 'You are not linked to this club yet.', err_CANNOT_SCORE: 'You cannot enter the score yet (both sides full, within 24 hours).', err_CANNOT_CONFIRM: 'Only a player on the losing side (not the one who entered the score) can confirm.', err_CANNOT_CANCEL: 'This match can no longer be cancelled.', join_h: 'Join a club', join_club: 'Club ID (the club name used to sign in to the app)', join_name: 'Your name at the club', join_btn: 'Send request',
+    join_sent: 'Request sent to {club}. Wait for the owner or an organizer to approve it.', req_pending: 'Waiting for approval', req_rejected: 'Declined',
+    back_app: 'Going back to the app…',
+    err_CLUB_NOT_FOUND: 'No club with this ID.', err_NAME_REQUIRED: 'Enter the name you use at the club.', err_ALREADY_MEMBER: 'You are already a member of this club.',
+    err_TOO_MANY_REQUESTS: 'Too many requests today. Try again tomorrow.', declined: 'Your sign-in details were deleted. No account was created.',
+    email: 'Email', password: 'Password', pw_hint: 'At least 8 characters', show: 'Show', hide: 'Hide',
+    tab_in: 'Sign in', tab_up: 'Create account', do_in: 'Sign in', do_up: 'Create account',
+    forgot: 'Forgot password?', need_email: 'Enter your email first.',
+    reset_sent: 'If this email has an account, a password reset email is on its way. Check your spam folder too.',
+    verify_h: 'Verify your email',
+    verify_p: 'We sent a verification email to {email}. Open it, tap the link, then come back and tap "I have verified". Check your spam folder too.',
+    verify_done: 'I have verified', verify_resend: 'Resend email', verify_wait: 'Resend in {s}s', verify_sent: 'Email sent again.',
+    verify_not_yet: 'Your email is not verified yet. Tap the link in the email, then try again.',
+    consent_h: 'Create your BadminPass account', consent_p: 'You are signed in as {email}. Before we create your account:',
+    age16: 'I am 16 or older.', age16_note: 'Under 16: join as a guest through your club, no account needed.',
+    agree: 'I have read and agree to the {link} and {terms}.', privacy_link: 'Privacy Policy', terms_link: 'Terms of Use', create: 'Create account',
+    consent_upd_h: 'Our policy and terms have changed', consent_upd_p: 'We updated the Privacy Policy (notifications, profile photos, messages, court-fee payments), and the Terms of Use take effect on 10 December 2026. Read them and agree to keep using your account.',
+    agree_btn: 'Agree and continue', ts_wait: 'Checking you are not a bot…',
+    acc_h: 'Your account', acc_email: 'Email', acc_method: 'Signed in with', m_google: 'Google', m_password: 'Email and password',
+    acc_created: 'Created',
+    acc_store: 'The BadminPass server keeps only your account ID, sign-in method and the date you accepted the policy (club owners and organizers: also their email, so the owner can see who has access). Your email is kept by Google Firebase.',
+    signout: 'Sign out', del: 'Delete account', del_h: 'Delete your account for good?',
+    del_p: 'Your account is removed from the BadminPass server and from Firebase. This cannot be undone.', del_yes: 'Delete for good', cancel: 'Cancel',
+    deleted: 'Your account was deleted.', reauth: 'For your safety, sign in again, then tap "Delete account" once more.',
+    err_network: 'Could not connect. Check Wi-Fi or mobile data and try again.', err_bad_login: 'Wrong email or password.',
+    err_email_invalid: 'That email does not look right.',
+    err_email_used: 'This email already has an account. Sign in instead; if you used Google before, tap "Continue with Google".',
+    err_weak: 'Use at least 8 characters.', err_too_many: 'Too many tries. Wait a few minutes and try again.',
+    err_too_many_min: 'Too many failed tries. Try again in {m} min.',
+    err_too_many_accounts: 'Too many new accounts from this network today. Try tomorrow or use mobile data.',
+    err_turnstile: 'The bot check did not pass. Reload the page and try again.', err_unavailable: 'The sign-in server is busy. Try again in a few minutes.',
+    err_disabled: 'This account has been disabled.',
+    err_other_method: 'This email is registered with another method. Try "Continue with Google" or sign in with email.',
+    err_config: 'Sign-in is not fully set up ({code}). Please tell the operator.', err_generic: 'Something went wrong ({code}). Try again.'
+  }
+};
+Object.assign(T.vi, {
+  nav_label: 'Điều hướng tài khoản', nav_home: 'Tổng quan', nav_matches: 'Trận đấu', nav_inbox: 'Hộp thư', nav_me: 'Tôi',
+  h_elo: 'ELO NỘI BỘ', h_rank: 'hạng {r} / {n} trong CLB', h_up: '▲ {n} tháng này', h_down: '▼ {n} tháng này', h_same: 'giữ nguyên tháng này',
+  h_since: 'đánh từ {d}', h_noelo: 'chưa có Elo nội bộ', t_played: 'trận đã đánh', t_win: 'trận thắng', t_streak: 'thắng liền',
+  todo_h: 'Cần làm', todo_none: 'Không có việc cần làm.', todo_bills: 'Tiền sân', todo_msgs: '{n} tin nhắn mới', todo_tour: '{n} lời mời dự giải',
+  todo_self: '{n} trận chờ xác nhận', todo_req: 'Đang chờ CLB duyệt', btn_pay: 'Trả QR', btn_view: 'Xem', btn_answer: 'Trả lời',
+  last_h: 'Trận gần nhất', hist_link: 'Lịch sử đấu →', today: 'Hôm nay', yest: 'Hôm qua', win_u: 'THẮNG', lose_u: 'THUA', win1: 'T', lose1: 'B', guest: 'Khách',
+  myclubs_h: 'CLB của tôi', club_more: 'Vào CLB khác', club_first: 'Vào CLB', club_elo: 'Elo {e}', club_rank: 'hạng {r}/{n}', club_noelo: 'Chưa có Elo',
+  m_h: 'Trận đấu', m_self: 'Ghi trận', m_extra: 'Đánh thêm', hf_all: 'Tất cả', hk_club: 'CLB', hk_visit: 'Giao lưu', hk_tour: 'Giải', hk_extra: 'Đánh thêm', hk_self: 'Tự ghi',
+  pst_h: 'Tháng {m} ở CLB', pst_play: '{n} trận · {d} thi đấu', pst_money: 'Tiền sân {a}', pst_paid: 'đã trả {p}', pst_due: 'còn {d}',
+  pst_dur_hm: '{h} giờ {m} phút', pst_dur_m: '{m} phút', pst_dur_h: '{h} giờ', pst_year_h: '📅 Năm {y}', pst_year_sum: '{n} trận · {d} thi đấu ở CLB',
+  pst_year_money: 'Tiền sân cả năm {a} · đã trả {p}', pst_none: 'Chưa có trận nào ở CLB trong năm.', pst_no_money: 'chưa có tiền sân',
+  pst_note: 'Giờ thi đấu: từ lúc trận lên sân tới lúc có kết quả (trận cũ ước theo sân). Tiền sân: số CLB đã tính cho bạn sau mỗi buổi kết thúc. Chỉ mình bạn thấy.',
+  pst_mon: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'],
+  month_h: 'Tháng {m}:', day_sub: '{n} trận · thắng {w}', day_n: '{n} trận', elo_up: 'Elo ▲ {n}', elo_dn: 'Elo ▼ {n}',
+  chart_h: 'Elo nội bộ · {club}', chart_v2: 'Cách tính mới', chart_v2_note: 'Từ {d} CLB dùng cách tính Elo mới (chấm lại theo trình độ hiện tại của đối thủ); cao nhất chỉ tính từ mốc này.', conf_high: 'độ tin cậy cao', conf_medium: 'độ tin cậy trung bình', conf_low: 'độ tin cậy thấp · đang đánh giá', chart_peak: 'Cao nhất {e} · {d}', chart_few: 'Đánh thêm vài ngày nữa để có biểu đồ Elo.', chart_aria: 'Biểu đồ Elo nội bộ theo ngày',
+  per_1T: '1T', per_3T: '3T', per_6T: '6T',
+  hl_h: 'Điểm nhấn', hl_partner: 'ĐỒNG ĐỘI ĂN Ý', hl_partner_v: '{n} trận cùng nhau · thắng {w}', hl_rival: 'KỲ PHÙNG ĐỊCH THỦ', hl_rival_v: 'gặp {n} lần · {w} thắng – {l} thua',
+  hl_nemesis: 'KHẮC TINH', hl_nemesis_v: 'thua {l} trong {n} lần gặp', hl_streak: 'CHUỖI THẮNG DÀI NHẤT', hl_streak_v: '{n} trận', hl_streak_s: 'ngày {d} · hiện tại {c}',
+  hl_none: 'Đánh thêm vài trận để có điểm nhấn (đồng đội, đối thủ hay gặp).',
+  heat_h: 'Ngày ra sân', heat_sub: '{n} ngày · 13 tuần', heat_less: 'ít', heat_more: 'nhiều trận', wd_short: 'T2,,T4,,T6,,CN',
+  days_h: 'Lịch sử đấu', day_none_recent: 'Hôm nay và hôm qua chưa có trận.', older_h: 'Ngày khác (bấm để xem)', more_days: 'Xem ngày cũ hơn ({n})',
+  hist_empty: 'Chưa có trận nào. Khi CLB ghi trận có bạn (tài khoản đã nối với tên bạn trong CLB), trận sẽ hiện ở đây.', hist_err: 'Chưa tải được lịch sử đấu.',
+  ib_h: 'Hộp thư', ib_all: 'Tất cả', ib_bills: 'Tiền sân', ib_msgs: 'Tin nhắn', ib_tour: 'Giải đấu', ib_notify: 'Cài thông báo trên điện thoại',
+  me_h: 'Tôi', doc_guide: '📖 Hướng dẫn', fb_link: '💬 Góp ý / Báo lỗi', fb_subject: 'BadminPass: góp ý / báo lỗi', fb_body: 'Mô tả lỗi hoặc góp ý ở đây (kèm ảnh chụp màn hình nếu có):', fb_info: 'Thông tin để xử lý nhanh (xoá bớt nếu không muốn gửi)', fb_page: 'Trang', fb_ver: 'Phiên bản app', fb_dev: 'Máy', fb_lang: 'Ngôn ngữ', fb_net: 'Mạng', fb_on: 'có', fb_off: 'mất mạng', lv_brand: 'BADMINPASS · THẺ TRÌNH ĐỘ', lv_noelo: 'Thẻ chưa có Elo (CLB chưa đủ điều kiện)', lv_line: '{n} trận · thắng {p}%', lv_peak: ' · cao nhất 6 tháng {e}',
+  lv_on: 'Đang bật · ai có link đều xem được', lv_off: 'Thẻ đang tắt', lv_manage: 'Quản lý thẻ', lv_enable: 'Bật thẻ trình độ', lv_view: 'Xem thẻ', lv_share: 'Chia sẻ',
+  lv_counted: '{clubs} đang được tính vào thẻ', lv_notcounted: 'CLB chưa đủ điều kiện tính vào thẻ: xem lý do',
+  set_h: 'Cài đặt', tile_card: 'Thẻ trình độ', tile_photo: 'Ảnh đại diện', tile_notify: 'Thông báo', tile_clubs: 'CLB & xin vào CLB', tile_extra: 'Trận đánh thêm',
+  tile_self: 'Ghi trận ngoài app', tile_tier: 'Trình độ tự đánh giá', v_photo_on: 'Đã có ảnh', v_photo_off: 'Chưa có ảnh', v_notify: 'Bật trên từng máy',
+  v_clubs: '{n} CLB', v_extra: 'Tạo trận + mã QR', v_self_p: '{n} chờ xác nhận', v_self: 'Đánh ở nơi không dùng app', v_tier_none: 'Chưa chọn'
+});
+Object.assign(T.en, {
+  nav_label: 'Account navigation', nav_home: 'Home', nav_matches: 'Matches', nav_inbox: 'Inbox', nav_me: 'Me',
+  h_elo: 'CLUB ELO', h_rank: 'rank {r} / {n} in club', h_up: '▲ {n} this month', h_down: '▼ {n} this month', h_same: 'unchanged this month',
+  h_since: 'playing since {d}', h_noelo: 'no club Elo yet', t_played: 'matches played', t_win: 'won', t_streak: 'win streak',
+  todo_h: 'To do', todo_none: 'Nothing to do right now.', todo_bills: 'Court fees', todo_msgs: '{n} new messages', todo_tour: '{n} tournament invites',
+  todo_self: '{n} matches to confirm', todo_req: 'Waiting for club approval', btn_pay: 'Pay QR', btn_view: 'View', btn_answer: 'Reply',
+  last_h: 'Last match', hist_link: 'Match history →', today: 'Today', yest: 'Yesterday', win_u: 'WIN', lose_u: 'LOSS', win1: 'W', lose1: 'L', guest: 'Guest',
+  myclubs_h: 'My clubs', club_more: 'Join another club', club_first: 'Join a club', club_elo: 'Elo {e}', club_rank: 'rank {r}/{n}', club_noelo: 'No Elo yet',
+  m_h: 'Matches', m_self: 'Record', m_extra: 'Extra match', hf_all: 'All', hk_club: 'Club', hk_visit: 'Visit', hk_tour: 'Tournament', hk_extra: 'Extra', hk_self: 'Self-recorded',
+  pst_h: 'Month {m} at clubs', pst_play: '{n} matches · {d} played', pst_money: 'Court fees {a}', pst_paid: 'paid {p}', pst_due: '{d} due',
+  pst_dur_hm: '{h} h {m} min', pst_dur_m: '{m} min', pst_dur_h: '{h} h', pst_year_h: '📅 Year {y}', pst_year_sum: '{n} matches · {d} played at clubs',
+  pst_year_money: 'Court fees this year {a} · paid {p}', pst_none: 'No club matches this year yet.', pst_no_money: 'no court fees yet',
+  pst_note: 'Play time: from a match going on court to its result (older matches estimated per court). Court fees: what your club charged you after each finished session. Only you can see this.',
+  pst_mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  month_h: 'Month {m}:', day_sub: '{n} matches · {w} won', day_n: '{n} matches', elo_up: 'Elo ▲ {n}', elo_dn: 'Elo ▼ {n}',
+  chart_h: 'Club Elo · {club}', chart_v2: 'New method', chart_v2_note: "Since {d} the club uses the new Elo method (matches re-rated by opponents' current level); the peak counts from this date.", conf_high: 'high confidence', conf_medium: 'medium confidence', conf_low: 'low confidence · provisional', chart_peak: 'Peak {e} · {d}', chart_few: 'Play a few more days to see your Elo chart.', chart_aria: 'Club Elo by day',
+  per_1T: '1M', per_3T: '3M', per_6T: '6M',
+  hl_h: 'Highlights', hl_partner: 'BEST PARTNER', hl_partner_v: '{n} matches together · {w} won', hl_rival: 'RIVAL', hl_rival_v: 'met {n} times · {w} won – {l} lost',
+  hl_nemesis: 'NEMESIS', hl_nemesis_v: 'lost {l} of {n} meetings', hl_streak: 'LONGEST WIN STREAK', hl_streak_v: '{n} matches', hl_streak_s: 'on {d} · now {c}',
+  hl_none: 'Play a few more matches to unlock highlights (partners, rivals).',
+  heat_h: 'Days on court', heat_sub: '{n} days · 13 weeks', heat_less: 'fewer', heat_more: 'more matches', wd_short: 'Mon,,Wed,,Fri,,Sun',
+  days_h: 'Match history', day_none_recent: 'No matches today or yesterday.', older_h: 'Earlier days (tap to open)', more_days: 'Show earlier days ({n})',
+  hist_empty: 'No matches yet. When your club records matches with you (account linked to your name in the club), they show here.', hist_err: 'Could not load match history.',
+  ib_h: 'Inbox', ib_all: 'All', ib_bills: 'Court fees', ib_msgs: 'Messages', ib_tour: 'Tournaments', ib_notify: 'Phone notification settings',
+  me_h: 'Me', doc_guide: '📖 User guide', fb_link: '💬 Feedback / report a problem', fb_subject: 'BadminPass: feedback / problem report', fb_body: 'Describe the problem or your suggestion here (attach a screenshot if you can):', fb_info: 'Info to help us fix it faster (delete anything you prefer not to send)', fb_page: 'Page', fb_ver: 'App version', fb_dev: 'Device', fb_lang: 'Language', fb_net: 'Network', fb_on: 'online', fb_off: 'offline', lv_brand: 'BADMINPASS · LEVEL CARD', lv_noelo: 'No Elo on the card yet (club does not qualify)', lv_line: '{n} matches · {p}% won', lv_peak: ' · 6-month peak {e}',
+  lv_on: 'On · anyone with the link can view', lv_off: 'Card is off', lv_manage: 'Manage card', lv_enable: 'Turn on level card', lv_view: 'View card', lv_share: 'Share',
+  lv_counted: '{clubs} counts toward your card', lv_notcounted: 'Your club does not count toward the card yet: see why',
+  set_h: 'Settings', tile_card: 'Level card', tile_photo: 'Profile photo', tile_notify: 'Notifications', tile_clubs: 'Clubs & join a club', tile_extra: 'Extra matches',
+  tile_self: 'Record a match', tile_tier: 'Self-rated level', v_photo_on: 'Photo set', v_photo_off: 'No photo', v_notify: 'Turn on per device',
+  v_clubs: '{n} clubs', v_extra: 'Create match + QR code', v_self_p: '{n} to confirm', v_self: 'Played without the app', v_tier_none: 'Not set'
+});
+Object.assign(T.ja, {
+  nav_label: 'アカウントのメニュー', nav_home: 'ホーム', nav_matches: '試合', nav_inbox: '受信箱', nav_me: '自分',
+  h_elo: 'サークル内ELO', h_rank: 'サークル内 {r} 位 / {n}人', h_up: '今月 ▲ {n}', h_down: '今月 ▼ {n}', h_same: '今月は変動なし',
+  h_since: '{d} から参加', h_noelo: 'サークル内Eloなし', t_played: '試合', t_win: '勝率', t_streak: '連勝中',
+  todo_h: 'やること', todo_none: '今やることはありません。', todo_bills: 'コート代', todo_msgs: '新着メッセージ {n}件', todo_tour: '大会の招待 {n}件',
+  todo_self: '確認待ちの試合 {n}件', todo_req: 'サークルの承認待ち', btn_pay: 'QRで払う', btn_view: '見る', btn_answer: '返事する',
+  last_h: '最新の試合', hist_link: '試合履歴 →', today: '今日', yest: '昨日', win_u: '勝ち', lose_u: '負け', win1: '勝', lose1: '負', guest: 'ゲスト',
+  myclubs_h: 'マイサークル', club_more: '他のサークルに参加', club_first: 'サークルに参加', club_elo: 'Elo {e}', club_rank: '{r}位/{n}人', club_noelo: 'Eloなし',
+  m_h: '試合', m_self: '試合を記録', m_extra: '追加試合', hf_all: 'すべて', hk_club: 'サークル', hk_visit: '交流', hk_tour: '大会', hk_extra: '追加試合', hk_self: '自己記録',
+  pst_h: '{m}月のクラブ活動', pst_play: '{n}試合 · プレー{d}', pst_money: 'コート代 {a}', pst_paid: '支払済み {p}', pst_due: '未払い {d}',
+  pst_dur_hm: '{h}時間{m}分', pst_dur_m: '{m}分', pst_dur_h: '{h}時間', pst_year_h: '📅 {y}年', pst_year_sum: '{n}試合 · クラブでプレー{d}',
+  pst_year_money: '年間コート代 {a} · 支払済み {p}', pst_none: '今年のクラブでの試合はまだありません。', pst_no_money: 'コート代なし',
+  pst_note: 'プレー時間：試合がコートに入ってから結果が出るまで（古い試合はコートごとに推定）。コート代：各回の終了後にクラブが計算したあなたの金額。あなただけが見られます。',
+  pst_mon: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  month_h: '{m}月：', day_sub: '{n}試合・{w}勝', day_n: '{n}試合', elo_up: 'Elo ▲ {n}', elo_dn: 'Elo ▼ {n}',
+  chart_h: 'サークル内Elo・{club}', chart_v2: '新方式', chart_v2_note: '{d}からサークルは新しいElo計算（相手の現在の実力で再評価）を使っています。最高値はこの日以降で計算します。', conf_high: '信頼度 高', conf_medium: '信頼度 中', conf_low: '信頼度 低・判定中', chart_peak: '最高 {e}・{d}', chart_few: 'あと数日プレーするとEloのグラフが表示されます。', chart_aria: '日ごとのサークル内Elo',
+  per_1T: '1か月', per_3T: '3か月', per_6T: '6か月',
+  hl_h: 'ハイライト', hl_partner: '相性のいいパートナー', hl_partner_v: '一緒に{n}試合・{w}勝', hl_rival: 'ライバル', hl_rival_v: '{n}回対戦・{w}勝{l}敗',
+  hl_nemesis: '苦手な相手', hl_nemesis_v: '{n}回中{l}回負け', hl_streak: '最長連勝', hl_streak_v: '{n}連勝', hl_streak_s: '{d}・現在{c}連勝',
+  hl_none: 'もう少し試合をするとハイライト（パートナー、ライバル）が表示されます。',
+  heat_h: 'プレーした日', heat_sub: '{n}日・13週間', heat_less: '少', heat_more: '多', wd_short: '月,,水,,金,,日',
+  days_h: '試合履歴', day_none_recent: '今日と昨日の試合はありません。', older_h: '他の日（タップで開く）', more_days: 'さらに前の日（{n}）',
+  hist_empty: 'まだ試合がありません。サークルがあなた（サークル内の名前と連携済み）の試合を記録すると、ここに表示されます。', hist_err: '試合履歴を読み込めませんでした。',
+  ib_h: '受信箱', ib_all: 'すべて', ib_bills: 'コート代', ib_msgs: 'メッセージ', ib_tour: '大会', ib_notify: 'スマホ通知の設定',
+  me_h: '自分', doc_guide: '📖 使い方', fb_link: '💬 ご意見・不具合の報告', fb_subject: 'BadminPass：ご意見・不具合の報告', fb_body: 'ここに不具合の内容やご意見を書いてください（スクリーンショットがあれば添付してください）：', fb_info: '対応を早めるための情報（送りたくない部分は削除してかまいません）', fb_page: 'ページ', fb_ver: 'アプリのバージョン', fb_dev: '端末', fb_lang: '言語', fb_net: '通信', fb_on: 'オンライン', fb_off: 'オフライン', lv_brand: 'BADMINPASS・レベルカード', lv_noelo: 'カードにEloはまだありません（サークルが条件未達）', lv_line: '{n}試合・勝率{p}%', lv_peak: '・6か月最高 {e}',
+  lv_on: '公開中・リンクを知っている人は閲覧可', lv_off: 'カードは非公開', lv_manage: 'カードの管理', lv_enable: 'レベルカードを公開', lv_view: 'カードを見る', lv_share: '共有',
+  lv_counted: '{clubs} がカードに集計中', lv_notcounted: 'サークルはまだカードに集計されません：理由を見る',
+  set_h: '設定', tile_card: 'レベルカード', tile_photo: 'プロフィール写真', tile_notify: '通知', tile_clubs: 'サークル・参加申請', tile_extra: '追加試合',
+  tile_self: 'アプリ外の試合を記録', tile_tier: '自己申告レベル', v_photo_on: '写真あり', v_photo_off: '写真なし', v_notify: '端末ごとにオン',
+  v_clubs: '{n}サークル', v_extra: '試合を作成＋QRコード', v_self_p: '確認待ち {n}件', v_self: 'アプリを使わない場所の試合', v_tier_none: '未設定'
+});
+Object.assign(T.vi, {
+  cp_h: 'Thẻ đang hiện', cp_none_elo: 'Chưa có Elo', cp_elo: 'Elo {e} · {t}', cp_played: '{n} trận · thắng {w} ({p}%)', cp_nomatch: 'Chưa có trận nào được tính vào thẻ.',
+  cp_clubs: 'Theo từng CLB', cp_ok: '✅ đang tính vào thẻ', cp_wait: '⏳ chưa tính vào thẻ',
+  cp_club_line: 'Elo nội bộ {e} · {n} trận · thắng {w}', cp_club_noelo: 'Chưa có Elo nội bộ · {n} trận · thắng {w}',
+  cp_need_owner: 'chủ CLB chưa nhận CLB', cp_need_players: 'mới {n}/{k} VĐV có trận', cp_need_days: 'mới {n}/{k} ngày có trận',
+  cp_why: 'Thẻ chỉ tính CLB có chủ CLB, ít nhất {k1} VĐV và {k2} ngày có trận (chống CLB ảo). Elo nội bộ cập nhật ngay sau mỗi trận CLB ghi xong.',
+  cp_history: '📜 Xem lịch sử trận', cp_err: 'Chưa tải được phần xem trước thẻ.', cp_nolink: 'Tài khoản chưa nối với VĐV nào trong CLB: nhờ chủ CLB nối (mục 🏸 CLB của tôi) để thẻ có trận và Elo.',
+  cp_will: 'Khi bật, thẻ sẽ hiện'
+});
+Object.assign(T.en, {
+  cp_h: 'Your card shows', cp_none_elo: 'No Elo yet', cp_elo: 'Elo {e} · {t}', cp_played: '{n} matches · {w} won ({p}%)', cp_nomatch: 'No matches count toward your card yet.',
+  cp_clubs: 'By club', cp_ok: '✅ counts toward your card', cp_wait: '⏳ not counted yet',
+  cp_club_line: 'Club Elo {e} · {n} matches · {w} won', cp_club_noelo: 'No club Elo yet · {n} matches · {w} won',
+  cp_need_owner: 'the club has no owner yet', cp_need_players: 'only {n}/{k} players have matches', cp_need_days: 'matches on only {n}/{k} days',
+  cp_why: 'Your card only counts clubs with an owner, at least {k1} players and matches on {k2} days (to stop fake clubs). Club Elo updates right after each match the club records.',
+  cp_history: '📜 See match history', cp_err: 'Could not load the card preview.', cp_nolink: 'Your account is not linked to a club player yet: ask the club owner to link you (🏸 My clubs) so your card gets matches and Elo.',
+  cp_will: 'When turned on, your card will show'
+});
+Object.assign(T.ja, {
+  cp_h: 'カードに表示中', cp_none_elo: 'Eloなし', cp_elo: 'Elo {e}・{t}', cp_played: '{n}試合・{w}勝（{p}%）', cp_nomatch: 'カードに集計される試合はまだありません。',
+  cp_clubs: 'サークル別', cp_ok: '✅ カードに集計中', cp_wait: '⏳ まだ集計されません',
+  cp_club_line: 'サークル内Elo {e}・{n}試合・{w}勝', cp_club_noelo: 'サークル内Eloなし・{n}試合・{w}勝',
+  cp_need_owner: 'サークルの管理者が未登録', cp_need_players: '試合のある選手 {n}/{k}人', cp_need_days: '試合のある日 {n}/{k}日',
+  cp_why: 'カードに集計されるのは、管理者がいて、{k1}人以上・{k2}日以上の試合があるサークルだけです（架空サークル対策）。サークル内Eloは試合が記録されるたびにすぐ更新されます。',
+  cp_history: '📜 試合履歴を見る', cp_err: 'カードのプレビューを読み込めませんでした。', cp_nolink: 'アカウントがサークルの選手とまだ連携されていません。管理者に連携を頼むと（🏸 マイサークル）、カードに試合とEloが入ります。',
+  cp_will: 'オンにすると、カードに表示される内容'
+});
+Object.assign(T.vi, {
+  card_h: '🪪 Thẻ trình độ', card_intro: 'Bật thẻ để đưa link hoặc mã QR cho CLB khác khi đi giao lưu. Họ xem được trình độ (từ Elo), số trận, tỉ lệ thắng và các trận gần đây của bạn, không cần cài app. Thẻ không hiện tên CLB, tên thật hay tên người khác. Tắt lúc nào cũng được.',
+  card_name: 'Tên hiện trên thẻ (biệt danh cũng được)', card_enable: 'Bật thẻ trình độ', card_on: 'Thẻ đang bật. Ai có link hoặc quét mã này đều xem được thẻ.',
+  card_copy: '📋 Sao chép', card_send: '📤 Gửi', card_view: '👁 Xem thẻ', card_img_hint: 'Muốn ảnh để đăng Facebook, Zalo: bấm "👁 Xem thẻ" rồi "📷 Lưu ảnh thẻ". Gửi link ở trên thì Zalo, Facebook tự hiện ảnh, tên và trình độ.', card_save_name: 'Lưu tên', card_rotate: '🔄 Đổi link',
+  card_rotate_note: 'Đổi link khi link cũ đã lộ: link cũ sẽ không mở được nữa.', card_off: 'Tắt thẻ', card_off_confirm: 'Bấm lần nữa để tắt thẻ',
+  card_copied: 'Đã sao chép link.', card_saved: 'Đã lưu.', card_rotated: 'Đã đổi link. Link cũ không còn mở được.', card_turned_off: 'Đã tắt thẻ. Link cũ không còn mở được.',
+  err_NAME_REQUIRED_card: 'Nhập tên muốn hiện trên thẻ.'
+});
+Object.assign(T.en, {
+  card_h: '🪪 Level card', card_intro: 'Turn on your card to give other clubs a link or QR code when you visit. They can see your level (from Elo), matches, win rate and recent matches, with no app needed. The card never shows club names, your real name or other people\'s names. You can turn it off any time.',
+  card_name: 'Name on the card (a nickname is fine)', card_enable: 'Turn on level card', card_on: 'Your card is on. Anyone with the link or this QR code can view it.',
+  card_copy: '📋 Copy', card_send: '📤 Send', card_view: '👁 View', card_img_hint: 'Want a picture for Facebook or Zalo? Tap "👁 View", then "📷 Save card image". The link above shows an image, your name and level when sent through Zalo or Facebook.', card_save_name: 'Save name', card_rotate: '🔄 New link',
+  card_rotate_note: 'Make a new link if the old one got around: the old link stops working.', card_off: 'Turn off card', card_off_confirm: 'Tap again to turn off',
+  card_copied: 'Link copied.', card_saved: 'Saved.', card_rotated: 'New link made. The old link no longer works.', card_turned_off: 'Card turned off. The old link no longer works.',
+  err_NAME_REQUIRED_card: 'Enter the name to show on your card.'
+});
+Object.assign(T.ja, {
+  card_h: '🪪 レベルカード', card_intro: '他のサークルに参加するとき、リンクやQRコードでカードを見せられます。レベル（Elo から）、試合数、勝率、最近の試合がアプリなしで見られます。サークル名・本名・他の人の名前は表示されません。いつでも非公開にできます。',
+  card_name: 'カードに表示する名前（ニックネーム可）', card_enable: 'レベルカードを公開', card_on: 'カードは公開中です。リンクを知っている人、このQRコードを読み取った人は誰でも見られます。',
+  card_copy: '📋 コピー', card_send: '📤 送る', card_view: '👁 表示', card_img_hint: 'SNS 用の画像は「👁 表示」→「📷 カード画像を保存」。上のリンクを LINE や Facebook で送ると、画像・名前・レベルが表示されます。', card_save_name: '名前を保存', card_rotate: '🔄 リンクを変更',
+  card_rotate_note: 'リンクが広まりすぎたときは変更してください。古いリンクは開けなくなります。', card_off: '非公開にする', card_off_confirm: 'もう一度押すと非公開になります',
+  card_copied: 'リンクをコピーしました。', card_saved: '保存しました。', card_rotated: 'リンクを変更しました。古いリンクは開けません。', card_turned_off: '非公開にしました。古いリンクは開けません。',
+  err_NAME_REQUIRED_card: 'カードに表示する名前を入力してください。'
+});
+Object.assign(T.vi, {
+  self_h: '✍️ Ghi trận ở nơi không dùng app', self_intro: 'Đánh ở CLB hay sân không dùng BadminPass? Ghi trận ở đây (trong 7 ngày) rồi đưa đối thủ quét mã QR để xác nhận. Đây chỉ là lịch sử thi đấu: hiện riêng trên thẻ trình độ, không tính điểm, không ảnh hưởng Elo hay trình độ.',
+  self_date: 'Ngày đánh', self_place: 'Nơi đánh (không bắt buộc)', self_me: 'Tên bạn', self_partner: 'Đồng đội (để trống nếu đánh đơn)',
+  self_opp1: 'Đối thủ', self_opp2: 'Đối thủ thứ hai (để trống nếu đánh đơn)', self_pf: 'Điểm của bạn', self_pa: 'Điểm đối thủ',
+  self_save: 'Lưu và tạo mã xác nhận', self_saved: 'Đã lưu. Đưa đối thủ quét mã này để xác nhận.', self_list: 'Trận đã ghi',
+  self_qr: 'Mã QR', self_del: 'Xoá', self_del_confirm: 'Bấm lần nữa để xoá', self_copy: '📋 Sao chép link', self_send: '📤 Gửi link',
+  st_pending: 'Chờ xác nhận', st_confirmed: 'Đã xác nhận', st_disputed: 'Bị báo sai', st_expired: 'Hết hạn',
+  err_BAD_DATE: 'Chỉ ghi được trận trong 7 ngày gần đây.', err_NAMES_REQUIRED: 'Nhập tên bạn và ít nhất một đối thủ.',
+  err_SIDES_MISMATCH: 'Đánh đơn: để trống đồng đội và đối thủ thứ hai. Đánh đôi: điền cả hai.', err_BAD_SCORE: 'Nhập điểm hai bên (0–99, không hoà).',
+  err_TOO_MANY: 'Mỗi ngày ghi tối đa 10 trận.', err_CANNOT_DELETE: 'Chỉ xoá được trận chưa ai trả lời.'
+});
+Object.assign(T.en, {
+  self_h: '✍️ Record a match played without the app', self_intro: 'Played at a club or court that does not use BadminPass? Record the match here (within 7 days) and let your opponent scan the QR code to confirm it. This is match history only: it shows separately on your level card, earns no points and never affects your Elo or level.',
+  self_date: 'Date played', self_place: 'Venue (optional)', self_me: 'Your name', self_partner: 'Partner (leave blank for singles)',
+  self_opp1: 'Opponent', self_opp2: 'Second opponent (leave blank for singles)', self_pf: 'Your score', self_pa: 'Opponent score',
+  self_save: 'Save and make confirmation code', self_saved: 'Saved. Let your opponent scan this code to confirm.', self_list: 'Recorded matches',
+  self_qr: 'QR code', self_del: 'Delete', self_del_confirm: 'Tap again to delete', self_copy: '📋 Copy link', self_send: '📤 Send link',
+  st_pending: 'Waiting', st_confirmed: 'Confirmed', st_disputed: 'Reported wrong', st_expired: 'Expired',
+  err_BAD_DATE: 'You can only record matches from the last 7 days.', err_NAMES_REQUIRED: 'Enter your name and at least one opponent.',
+  err_SIDES_MISMATCH: 'Singles: leave partner and second opponent blank. Doubles: fill in both.', err_BAD_SCORE: 'Enter both scores (0–99, no draws).',
+  err_TOO_MANY: 'You can record at most 10 matches a day.', err_CANNOT_DELETE: 'Only matches nobody has answered can be deleted.'
+});
+Object.assign(T.ja, {
+  self_h: '✍️ アプリのない場所での試合を記録', self_intro: 'BadminPass を使っていないサークルやコートでプレーしましたか？ ここで試合を記録し（7日以内）、対戦相手にQRコードを読み取って確認してもらいましょう。これは試合履歴の記録のみです。レベルカードに別枠で表示され、ポイントはなく、Elo やレベルには影響しません。',
+  self_date: '試合日', self_place: '場所（任意）', self_me: 'あなたの名前', self_partner: 'ペア（シングルスは空欄）',
+  self_opp1: '対戦相手', self_opp2: '2人目の対戦相手（シングルスは空欄）', self_pf: '自分の得点', self_pa: '相手の得点',
+  self_save: '保存して確認コードを作る', self_saved: '保存しました。対戦相手にこのコードを読み取ってもらってください。', self_list: '記録した試合',
+  self_qr: 'QRコード', self_del: '削除', self_del_confirm: 'もう一度押すと削除', self_copy: '📋 リンクをコピー', self_send: '📤 リンクを送る',
+  st_pending: '確認待ち', st_confirmed: '確認済み', st_disputed: '誤りと報告', st_expired: '期限切れ',
+  err_BAD_DATE: '記録できるのは直近7日以内の試合です。', err_NAMES_REQUIRED: '自分の名前と、少なくとも1人の対戦相手を入力してください。',
+  err_SIDES_MISMATCH: 'シングルスはペアと2人目の相手を空欄に、ダブルスは両方入力してください。', err_BAD_SCORE: '両方の得点を入力してください（0〜99、引き分けなし）。',
+  err_TOO_MANY: '1日に記録できるのは10試合までです。', err_CANNOT_DELETE: 'まだ誰も回答していない試合だけ削除できます。'
+});
+
+let lang = pickLang();
+function pickLang() {
+  const q = (location.search.match(/[?&]lang=(ja|vi|en)/) || [])[1];
+  if (q) return q;
+  try { const s = localStorage.getItem('cl_ui_lang'); if (s === 'ja' || s === 'vi' || s === 'en') return s; } catch (e) {}
+  const n = (navigator.language || 'vi').toLowerCase();
+  return n.indexOf('ja') === 0 ? 'ja' : (n.indexOf('en') === 0 ? 'en' : 'vi');
+}
+Object.assign(T.vi, {
+  find_short: '🔎 Tìm CLB', sec_notify: '🔔 Thông báo', sec_photo: '🖼️ Ảnh đại diện', sum_photo_on: 'Đã có ảnh', sec_clubs: '🏟️ CLB của tôi', sec_bills: '💳 Tiền sân', sec_tour: '🏆 Giải đấu', sum_tinv: '{n} lời mời', sum_due: '{n} chưa nộp', sum_bills_ok: 'đã nộp đủ', sum_bills_wait: 'chờ CLB xác nhận', bills_load_err: 'Không tải được phần Tiền sân (thiếu tệp trên trang app hoặc mạng yếu).', retry_btn: 'Thử lại', scan_btn: '📷 Quét mã QR', scan_note: 'Quét mã vào buổi, mã giải đấu hoặc mã nối tài khoản của CLB.', sec_msgs: '💬 Tin nhắn & thông báo', sec_card: '🪪 Thẻ trình độ', sec_extra: '🏸 Trận đánh thêm', sec_self: '✍️ Ghi trận ngoài CLB', sec_tier: '🎚️ Trình độ tự đánh giá', sec_acct: '⚙️ Tài khoản',
+  sum_no_club: 'chưa vào CLB', sum_wait: '{n} chờ duyệt', sum_unread: '{n} chưa đọc', sum_on: 'đang bật', sum_off: 'đang tắt', sum_pending: '{n} chờ xác nhận', sum_items: '{n} trận', sum_none: 'chưa chọn',
+  join_how_h: 'Cách vào CLB', join_how: ['Đã có tên trong CLB (chủ CLB đã thêm bạn): nhờ chủ CLB mở tab 👥 VĐV, bấm 🔗 cạnh tên bạn rồi quét mã. Nối ngay, giữ nguyên lịch sử trận và Elo.', 'CLB khác: bấm "Tìm CLB" rồi "Xin vào CLB", hoặc nhập mã CLB bên dưới. Chủ CLB duyệt.'],
+  lk_h: '🔗 Nối với VĐV trong CLB', lk_q: 'Bạn là {player} ở CLB {club}?', lk_p: 'Nối tài khoản này với VĐV {player}: lịch sử trận và Elo của {player} ở {club} sẽ hiện trong tài khoản của bạn.', lk_yes: '✅ Đúng, tôi là {player}', lk_no: 'Không phải tôi', lk_done: 'Đã nối với {player} ở {club}. Lịch sử trận đã về tài khoản của bạn.', lk_moved: ' Tên cũ của bạn trong CLB đã được bỏ nối.', lk_already: 'Tài khoản này đã nối với {player} ở {club}.', lk_skip: 'Đã bỏ qua. Nhờ chủ CLB đưa đúng mã của bạn.', lk_bad: 'Mã nối không đúng hoặc đã hết hạn (7 ngày). Nhờ chủ CLB bấm 🔗 cạnh tên bạn để tạo mã mới.', lk_used: 'Mã này đã được dùng. Nhờ chủ CLB tạo mã mới nếu cần.', lk_signin: 'Tạo tài khoản (hoặc đăng nhập) để nối với VĐV {player} ở CLB {club}, giữ nguyên lịch sử trận.',
+  err_PLAYER_TAKEN: 'VĐV này đã nối với một tài khoản khác. Nhờ chủ CLB gỡ nối trước.', err_LINK_USED: 'Mã này đã được dùng.', err_LINK_INVALID: 'Mã nối không đúng hoặc đã hết hạn.', err_BAD_PLAYER: 'VĐV này không còn trong CLB.', err_NO_STAFF: 'CLB chưa có chủ để nhận tin nhắn.', err_EMPTY: 'Hãy viết nội dung.', err_TOO_MANY: 'Bạn đã gửi quá nhiều trong hôm nay.',
+  msg_none: 'Vào CLB để nhắn tin cho CLB và xem thông báo.', msg_notices: '📢 Thông báo', msg_no_notice: 'Chưa có thông báo.', msg_thread: '💬 Nhắn riêng cho CLB', msg_empty: 'Chưa có tin nhắn. Hỏi lịch đánh, báo nghỉ, xin vào CLB… chủ CLB sẽ trả lời ở đây.', msg_ph: 'Viết tin nhắn cho {club}…', msg_send: 'Gửi', msg_club: 'CLB', msg_me: 'Bạn', msg_sent: 'Đã gửi.', msg_no_staff: 'CLB chưa có chủ nhận tin nhắn.', msg_wait: 'đang chờ duyệt'
+});
+Object.assign(T.en, {
+  find_short: '🔎 Find clubs', sec_notify: '🔔 Notifications', sec_photo: '🖼️ Profile photo', sum_photo_on: 'Photo set', sec_clubs: '🏟️ My clubs', sec_bills: '💳 Court fees', sec_tour: '🏆 Tournaments', sum_tinv: '{n} invitations', sum_due: '{n} unpaid', sum_bills_ok: 'all paid', sum_bills_wait: 'waiting for club', bills_load_err: 'Could not load Court fees (a file is missing on the app site, or the network is weak).', retry_btn: 'Try again', scan_btn: '📷 Scan QR code', scan_note: 'Scan a session code, tournament code or a club link code.', sec_msgs: '💬 Messages & notices', sec_card: '🪪 Level card', sec_extra: '🏸 Extra matches', sec_self: '✍️ Matches outside clubs', sec_tier: '🎚️ Self-rated level', sec_acct: '⚙️ Account',
+  sum_no_club: 'no club yet', sum_wait: '{n} pending', sum_unread: '{n} unread', sum_on: 'on', sum_off: 'off', sum_pending: '{n} awaiting', sum_items: '{n} matches', sum_none: 'not set',
+  join_how_h: 'How to join a club', join_how: ['Already on the club roster (the owner added you): ask the owner to open the 👥 Players tab, tap 🔗 next to your name and scan the code. Linked at once, keeping your match history and Elo.', 'Another club: tap "Find clubs" then "Ask to join", or enter the club ID below. The owner approves.'],
+  lk_h: '🔗 Link to a club player', lk_q: 'Are you {player} at {club}?', lk_p: 'Link this account to player {player}: their match history and Elo at {club} will show in your account.', lk_yes: '✅ Yes, I am {player}', lk_no: 'Not me', lk_done: 'Linked to {player} at {club}. Your match history is now in your account.', lk_moved: ' Your previous name in the club was unlinked.', lk_already: 'This account is already linked to {player} at {club}.', lk_skip: 'Skipped. Ask the club owner for your own code.', lk_bad: 'This link code is wrong or expired (7 days). Ask the owner to tap 🔗 next to your name for a new one.', lk_used: 'This code was already used. Ask the owner for a new one if needed.', lk_signin: 'Create an account (or sign in) to link to player {player} at {club}, keeping your match history.',
+  err_PLAYER_TAKEN: 'This player is linked to another account. Ask the club owner to unlink it first.', err_LINK_USED: 'This code was already used.', err_LINK_INVALID: 'This link code is wrong or expired.', err_BAD_PLAYER: 'This player is no longer in the club.', err_NO_STAFF: 'This club has no owner yet to receive messages.', err_EMPTY: 'Write something first.', err_TOO_MANY: 'You sent too many today.',
+  msg_none: 'Join a club to message it and see its notices.', msg_notices: '📢 Notices', msg_no_notice: 'No notices yet.', msg_thread: '💬 Private message to the club', msg_empty: 'No messages yet. Ask about schedules, say you will miss a session, ask to join… the owner replies here.', msg_ph: 'Write to {club}…', msg_send: 'Send', msg_club: 'Club', msg_me: 'You', msg_sent: 'Sent.', msg_no_staff: 'This club has no owner yet to receive messages.', msg_wait: 'pending approval'
+});
+Object.assign(T.ja, {
+  find_short: '🔎 サークルを探す', sec_notify: '🔔 通知', sec_photo: '🖼️ プロフィール写真', sum_photo_on: '設定済み', sec_clubs: '🏟️ 所属クラブ', sec_bills: '💳 参加費', sec_tour: '🏆 大会・リーグ', sum_tinv: '招待 {n}件', sum_due: '未払い {n}件', sum_bills_ok: '支払い済み', sum_bills_wait: 'クラブ確認待ち', bills_load_err: '参加費を読み込めませんでした（アプリのファイル不足、または通信が不安定です）。', retry_btn: '再試行', scan_btn: '📷 QRコードを読み取る', scan_note: '練習の参加コード、大会コード、クラブの連携コードを読み取れます。', sec_msgs: '💬 メッセージ・お知らせ', sec_card: '🪪 レベルカード', sec_extra: '🏸 自主試合', sec_self: '✍️ クラブ外の試合', sec_tier: '🎚️ 自己申告レベル', sec_acct: '⚙️ アカウント',
+  sum_no_club: '未所属', sum_wait: '承認待ち {n}', sum_unread: '未読 {n}', sum_on: '公開中', sum_off: '非公開', sum_pending: '確認待ち {n}', sum_items: '{n} 試合', sum_none: '未設定',
+  join_how_h: 'クラブに入る方法', join_how: ['名簿にすでに名前がある（管理者が登録済み）：管理者に 👥 タブで名前の横の 🔗 を押してもらい、コードを読み取ります。すぐ連携され、試合履歴と Elo を引き継ぎます。', 'ほかのクラブ：「サークルを探す」→「参加をリクエスト」、または下にクラブIDを入力。管理者が承認します。'],
+  lk_h: '🔗 クラブの選手と連携', lk_q: '{club} の {player}さんですか？', lk_p: 'このアカウントを選手 {player} と連携します。{club} での試合履歴と Elo がアカウントに表示されます。', lk_yes: '✅ はい、{player}です', lk_no: '違います', lk_done: '{club} の {player} と連携しました。試合履歴がアカウントに移りました。', lk_moved: ' クラブ内の以前の名前との連携は解除しました。', lk_already: 'このアカウントは {club} の {player} と連携済みです。', lk_skip: 'スキップしました。管理者に正しいコードを出してもらってください。', lk_bad: '連携コードが正しくないか期限切れです（7日間）。管理者に名前の横の 🔗 で新しいコードを出してもらってください。', lk_used: 'このコードは使用済みです。必要なら新しいコードを出してもらってください。', lk_signin: 'アカウントを作成（またはログイン）して {club} の {player} と連携し、試合履歴を引き継ぎましょう。',
+  err_PLAYER_TAKEN: 'この選手は別のアカウントと連携済みです。管理者に解除してもらってください。', err_LINK_USED: 'このコードは使用済みです。', err_LINK_INVALID: '連携コードが正しくないか期限切れです。', err_BAD_PLAYER: 'この選手はもうクラブにいません。', err_NO_STAFF: 'このクラブにはまだメッセージを受け取る管理者がいません。', err_EMPTY: '内容を入力してください。', err_TOO_MANY: '本日の送信数の上限です。',
+  msg_none: 'クラブに参加すると、メッセージやお知らせが使えます。', msg_notices: '📢 お知らせ', msg_no_notice: 'お知らせはまだありません。', msg_thread: '💬 クラブへの個別メッセージ', msg_empty: 'メッセージはまだありません。日程の質問、欠席連絡、参加希望など、管理者がここで返信します。', msg_ph: '{club} へのメッセージ…', msg_send: '送信', msg_club: 'クラブ', msg_me: 'あなた', msg_sent: '送信しました。', msg_no_staff: 'このクラブにはまだメッセージを受け取る管理者がいません。', msg_wait: '承認待ち'
+});
+const t = (k, vars) => {
+  let s = (T[lang] && T[lang][k]) || T.vi[k] || k;
+  if (Array.isArray(s)) return s;
+  if (vars) for (const v of Object.keys(vars)) s = s.split('{' + v + '}').join(vars[v]);
+  return s;
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- trạng thái ---------- */
+const st = { billsN: 0, billsDue: 0, billsWait: 0, tinvN: 0,
+  view: 'loading',          // loading | loadfail | signin | verify | consent | account | deleting
+  tab: /[?&]tab=up(?:&|$)/.test(location.search) ? 'up' : 'in',   // in | up (link "Tạo tài khoản VĐV" mở sẵn tab Đăng ký)
+  showPw: false,
+  msg: '', msgKind: 'err',
+  account: null, consentUpdate: false,
+  resendAt: 0, busy: false, delAsk: false,
+  tsToken: '', email: '', pw: '',
+  profile: null, leaveAsk: '', joinMsg: '', joinOk: false,
+  card: null, cardMsg: '', cardOk: false, cardOffAsk: false, cardBusy: false,
+  goParam: (location.search.match(/[?&](?:sec|go)=([a-z]+)/) || [])[1] || '',
+  atab: (() => { try { const v = localStorage.getItem('bp_acct_tab'); return ['home', 'matches', 'inbox', 'me'].includes(v) ? v : 'home'; } catch (e) { return 'home'; } })(),
+  sub: '', ibox: 'all', hf: 'all', hp: '3T', hc: 0, dayOpen: {}, dayCache: {}, dayLoading: {}, dayLim: 10,
+  allOpen: (() => { try { return localStorage.getItem('bp_acct_all') === '1'; } catch (e) { return false; } })(),   // dành cho kiểm thử: mở hết các mục
+  lk: (location.search.match(/[?&]lk=([A-Za-z0-9_-]{20,40})(?:&|$)/) || [])[1] || '', lkInfo: null, lkMsg: '', lkOk: false, lkBusy: false,
+  msgs: null, msgMsg: '', msgOk: false, msgBusy: '',
+  self: null, selfMsg: '', selfOk: false, selfBusy: false, selfShow: '', selfDelAsk: '', selfDraft: null,
+  next: (location.search.match(/[?&]next=(club|join|checkin|giai|btc)/) || [])[1] || '',
+  gt: (location.search.match(/[?&]gt=([A-Za-z0-9_-]{20,40})(?:&|$)/) || [])[1] || '',
+  ck: (location.search.match(/[?&]ck=([A-Za-z0-9_-]{20,40})(?:&|$)/) || [])[1] || '',
+  code: decodeURIComponent((location.search.match(/[?&]code=([^&]+)/) || [])[1] || ''),
+  joinPid: (location.search.match(/[?&]joinpid=([A-Za-z0-9_-]{8,40})(?:&|$)/) || [])[1] || '',
+  joinClub: (() => { try { return normalizeClubId(decodeURIComponent((location.search.match(/[?&]jclub=([^&]+)/) || [])[1] || '')).slice(0, 60); } catch (e) { return ''; } })(),
+  joinPidName: (() => { try { return decodeURIComponent((location.search.match(/[?&]jname=([^&]+)/) || [])[1] || '').slice(0, 60); } catch (e) { return ''; } })()
+};
+window.__acct = st;           // để kiểm thử đọc trạng thái
+let FB = null, auth = null, user = null;
+
+function setMsg(text, kind) { st.msg = text || ''; st.msgKind = kind || 'err'; }
+
+// Giống app: mã CLB giữ chữ Nhật/Trung/Hàn, bỏ dấu tiếng Việt
+function normalizeClubId(v) {
+  return String(v || '').normalize('NFKC').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC')
+    .replace(/[^a-z0-9\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/** Quay về app sau khi đăng nhập (mở từ app để nhận CLB, vào CLB, nhận lời mời). */
+function goBackToApp() {
+  if (!st.next) return false;
+  const url = st.next === 'giai' ? (st.gt ? './giai.html#' + st.gt : './account.html') : st.next === 'btc' ? './giai-btc.html'
+    : st.next === 'checkin' ? (st.ck ? './checkin.html#' + st.ck : './account.html')
+    : st.next === 'join' && st.code ? './?join=' + encodeURIComponent(st.code) : './?acct=1';
+  st.next = '';
+  setMsg(t('back_app'), 'ok'); render();
+  location.replace(url);
+  return true;
+}
+
+function setLang(lg, remember) {
+  lang = lg;
+  document.documentElement.lang = lg;
+  document.title = t('doc_title');
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === lg ? 'true' : 'false'));
+  if (remember) { try { localStorage.setItem('cl_ui_lang', lg); } catch (e) {} }
+  if (auth) auth.languageCode = lg;
+  $('back').textContent = t('back');
+  $('back').href = './?lang=' + lg;
+  $('h1').textContent = '🏸 ' + t('title');
+  render();
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set, true)));
+
+/* ---------- giao diện ---------- */
+const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+// Câu có {link} / {terms} → chèn link tới Chính sách quyền riêng tư / Điều khoản sử dụng đúng ngôn ngữ
+function linkIn(key) {
+  const a = '<a href="privacy.html?lang=' + lang + '" target="_blank" rel="noopener">' + esc(t('privacy_link')) + '</a>';
+  const b = '<a href="terms.html?lang=' + lang + '" target="_blank" rel="noopener">' + esc(t('terms_link')) + '</a>';
+  return esc(t(key, { link: '\u0000', terms: '\u0001' })).replace('\u0000', a).replace('\u0001', b);
+}
+
+/** Màn hình đăng nhập: nói rõ đây là tài khoản VĐV và có gì (không hiện khi chủ CLB / BTC mở để đăng nhập). */
+function playerIntroHtml() {
+  if (st.next === 'club' || st.next === 'btc') return '';
+  if (st.lk) {
+    if (!st.lkInfo) { setTimeout(loadLinkPeek, 0); }
+    else if (!st.lkInfo.bad && !st.lkInfo.used) return '<div class="card pl-intro lk-card" id="pl-intro"><h2>' + esc(t('lk_h')) + '</h2><p id="lk-signin">' + esc(t('lk_signin', { player: st.lkInfo.playerName || '?', club: st.lkInfo.clubName || '?' })) + '</p></div>';
+  }
+  const club = st.joinPidName || st.joinClub;
+  return '<div class="card pl-intro" id="pl-intro"><h2>' + esc(t('pl_h')) + '</h2><ul>' + (T[lang].pl_b || T.vi.pl_b).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+    ((st.joinPid || st.joinClub) && club ? '<p class="mut" id="pl-join-after" style="margin:8px 0 0">' + esc(t('pl_join_after', { club })) + '</p>' : '') + '</div>';
+}
+function msgHtml() { return '<div class="msg ' + (st.msgKind === 'ok' ? 'ok' : 'err') + '" id="msg" role="status">' + esc(st.msg) + '</div>'; }
+
+function render() {
+  const v = $('view');
+  if (!v) return;
+  keepSelfDraft();             // giữ những gì đang gõ dở ở phần Ghi trận khi trang vẽ lại
+  keepMsgDrafts();
+  let h = '';
+  if (st.view === 'loading') {
+    h = '<div class="card"><span class="spin"></span>' + esc(t('loading')) + '</div>';
+  } else if (st.view === 'loadfail') {
+    h = '<div class="card"><p>' + esc(t('load_fail')) + '</p><button class="big" id="retry">' + esc(t('retry')) + '</button></div>';
+  } else if (st.view === 'error') {
+    h = '<div class="card" id="error">' + msgHtml() + '<button class="big" id="retry">' + esc(t('retry')) + '</button>' +
+      (user ? '<button class="link" id="signout" type="button">' + esc(t('signout')) + '</button>' : '') + '</div>';
+  } else if (st.view === 'signin') {
+    const up = st.tab === 'up';
+    h = playerIntroHtml() + '<div class="card" id="signin"><h2>' + esc(t('signin_h')) + '</h2>' + msgHtml() +
+      '<button class="big gbtn" id="google-btn"' + (st.busy ? ' disabled' : '') + '>' + GOOGLE_G + '<span>' + esc(t('google')) + '</span></button>' +
+      '<div class="or">' + esc(t('or')) + '</div>' +
+      '<div class="tabs" role="tablist"><button role="tab" id="tab-in" aria-selected="' + !up + '">' + esc(t('tab_in')) + '</button>' +
+      '<button role="tab" id="tab-up" aria-selected="' + up + '">' + esc(t('tab_up')) + '</button></div>' +
+      '<form id="email-form" novalidate>' +
+      '<label class="f" for="email-in">' + esc(t('email')) + '</label>' +
+      '<input type="email" id="email-in" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="' + esc(t('ph_email')) + '" value="' + esc(st.email) + '">' +
+      '<label class="f" for="pw-in">' + esc(t('password')) + (up ? ' <span class="mut">(' + esc(t('pw_hint')) + ')</span>' : '') + '</label>' +
+      '<div class="pw"><input type="' + (st.showPw ? 'text' : 'password') + '" id="pw-in" autocomplete="' + (up ? 'new-password' : 'current-password') + '"' + (up ? ' placeholder="' + esc(t('pw_hint')) + '"' : '') + ' value="' + esc(st.pw) + '">' +
+      '<button type="button" id="pw-toggle" aria-pressed="' + st.showPw + '">' + esc(st.showPw ? t('hide') : t('show')) + '</button></div>' +
+      '<button class="big" type="submit" id="email-submit"' + (st.busy ? ' disabled' : '') + '>' + esc(up ? t('do_up') : t('do_in')) + '</button>' +
+      '</form>' +
+      (up ? '' : '<button class="link" id="forgot" type="button">' + esc(t('forgot')) + '</button>') +
+      '<p class="mut" id="signin-note">' + linkIn('signin_note') + '</p>' +
+      '</div>';
+  } else if (st.view === 'verify') {
+    const wait = Math.max(0, Math.ceil((st.resendAt - Date.now()) / 1000));
+    h = '<div class="card" id="verify"><h2>' + esc(t('verify_h')) + '</h2>' +
+      '<p>' + esc(t('verify_p', { email: user && user.email || '' })) + '</p>' + msgHtml() +
+      '<button class="big" id="verify-done"' + (st.busy ? ' disabled' : '') + '>' + esc(t('verify_done')) + '</button>' +
+      '<button class="big sec" id="verify-resend"' + (wait || st.busy ? ' disabled' : '') + '>' + esc(wait ? t('verify_wait', { s: wait }) : t('verify_resend')) + '</button>' +
+      '<button class="link" id="signout" type="button">' + esc(t('signout')) + '</button></div>';
+  } else if (st.view === 'consent') {
+    const upd = st.consentUpdate;
+    const agreeText = linkIn('agree');
+    h = '<div class="card" id="consent"><h2>' + esc(upd ? t('consent_upd_h') : t('consent_h')) + '</h2>' +
+      '<p>' + esc(upd ? t('consent_upd_p') : t('consent_p', { email: user && user.email || '' })) + '</p>' +
+      (upd ? '' : '<label class="chk"><input type="checkbox" id="age16"><span>' + esc(t('age16')) + '<br><span class="mut">' + esc(t('age16_note')) + '</span></span></label>') +
+      '<label class="chk"><input type="checkbox" id="agree"><span>' + agreeText + '</span></label>' +
+      (TURNSTILE_SITE_KEY && !upd ? '<div id="ts"></div>' : '') + msgHtml() +
+      '<button class="big" id="create-btn" disabled>' + esc(upd ? t('agree_btn') : t('create')) + '</button>' +
+      '<button class="link" id="signout" type="button">' + esc(t('signout')) + '</button>' +
+      (upd ? '' : '<br><button class="link mut" id="decline" type="button">' + esc(t('decline')) + '</button>') + '</div>';
+  } else if (st.view === 'account') {
+    const a = st.account || {};
+    const method = a.provider === 'password' ? t('m_password') : (a.provider === 'google.com' ? t('m_google') : (a.provider || ''));
+    const created = a.createdAt ? new Date(a.createdAt).toLocaleDateString(lang === 'vi' ? 'vi-VN' : (lang === 'ja' ? 'ja-JP' : 'en-GB')) : '';
+    h = '<div class="card" id="account"><h2>' + esc(t('acc_h')) + '</h2>' + msgHtml() +
+      '<dl><dt>' + esc(t('acc_email')) + '</dt><dd id="acc-email">' + esc(user && user.email || '') + '</dd>' +
+      '<dt>' + esc(t('acc_method')) + '</dt><dd id="acc-method">' + esc(method) + '</dd>' +
+      '<dt>' + esc(t('acc_created')) + '</dt><dd id="acc-created">' + esc(created) + '</dd></dl>' +
+      '<p class="mut">' + esc(t('acc_store')) + '</p>' +
+      '<button class="big sec" id="signout">' + esc(t('signout')) + '</button></div>' +
+      '<div class="card">' + (st.delAsk
+        ? '<h2>' + esc(t('del_h')) + '</h2><p>' + esc(t('del_p')) + '</p><div class="row2"><button class="big sec" id="del-cancel">' + esc(t('cancel')) +
+          '</button><button class="big dg" id="del-yes"' + (st.busy ? ' disabled' : '') + '>' + esc(t('del_yes')) + '</button></div>'
+        : '<button class="big dg-out" id="delete-btn" style="margin-top:0">' + esc(t('del')) + '</button>') + '</div>';
+    h = accountHtml(h);
+  }
+  // Giữ con trỏ và vị trí gõ khi trang vẽ lại (tải nền xong: thẻ, tin nhắn…)
+  const ae = document.activeElement, aid = ae && ae.id && v.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) ? ae.id : '';
+  let asel = null;
+  try { if (aid && typeof ae.selectionStart === 'number') asel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {}
+  document.body.classList.toggle('has-nav', st.view === 'account');
+  v.innerHTML = h;
+  bind();
+  if (st.view === 'account') afterAccountRender();
+  const back = aid && $(aid);
+  if (back && document.activeElement !== back) {
+    try { back.focus({ preventScroll: true }); if (asel) back.setSelectionRange(asel[0], asel[1]); } catch (e) {}
+  }
+}
+
+/* ---------- Hồ sơ VĐV: CLB, Elo, trận, xin vào CLB ---------- */
+function fmtDay(v) {
+  const d = typeof v === 'number' ? new Date(v) : new Date(String(v) + 'T00:00:00');
+  if (isNaN(d)) return String(v || '');
+  return d.toLocaleDateString(lang === 'vi' ? 'vi-VN' : (lang === 'ja' ? 'ja-JP' : 'en-GB'));
+}
+function profileHtml() {
+  const p = st.profile;
+  let h = '<div class="card" id="clubs"><h2>' + esc(t('my_clubs')) + '</h2>';
+  if (!p) h += '<span class="spin"></span>' + esc(t('loading'));
+  else {
+    if (!p.clubs.length) h += '<p class="mut">' + esc(t('no_clubs')) + '</p>';
+    p.clubs.forEach(c => {
+      h += '<div class="club"><b>' + esc(c.clubName) + '</b> <span class="mut">· ' + esc(c.name) + '</span>' +
+        '<p style="margin:4px 0">' + esc(c.elo !== null ? t('elo_at', { e: c.elo, d: fmtDay(c.eloAt) }) : t('elo_none')) + '<br>' +
+        esc(t('played_won', { n: c.played, w: c.won })) + '</p>';
+      if (c.matches.length) {
+        h += '<p class="mut" style="margin:6px 0 2px">' + esc(t('recent')) + '</p><ul class="mlist">' + c.matches.map(m =>
+          '<li><b class="' + (m.won ? 'w' : 'l') + '">' + esc(m.won ? t('win') : t('lose')) + '</b> ' + esc((m.ptsFor ?? '') + '–' + (m.ptsAgainst ?? '')) +
+          ' <span class="mut">' + esc(fmtDay(m.date)) + '</span><br><small>' +
+          esc([m.partners.length ? t('with', { names: m.partners.join(', ') }) : '', t('vs', { names: m.opponents.join(', ') })].filter(Boolean).join(' · ')) +
+          '</small></li>').join('') + '</ul>';
+      }
+      h += '<button class="link mut" data-leave="' + esc(c.clubId) + '">' + esc(st.leaveAsk === c.clubId ? t('leave_confirm') : t('leave')) + '</button></div>';
+    });
+    p.requests.forEach(r => {
+      h += '<p class="mut" style="margin:6px 0">' + esc(r.clubName) + ': ' + esc(r.status === 'rejected' ? t('req_rejected') : t('req_pending')) + '</p>';
+    });
+  }
+  return h + '</div>';
+}
+function joinHtml() {
+  const hasClub = st.profile && st.profile.clubs.length;
+  if (hasClub && !st.joinOpen && !st.joinPid && !st.joinClub && !st.joinMsg) {
+    return '<div class="card" id="join"><div class="acts3"><button type="button" class="mini" id="join-more">➕ ' + esc(t('join_h')) + '</button><a class="mini" href="clubs.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">' + esc(t('find_short')) + '</a></div></div>';
+  }
+  return '<div class="card keep-h" id="join"><h2>' + esc(t('join_h')) + '</h2>' +
+    (st.joinMsg ? '<div class="msg ' + (st.joinOk ? 'ok' : 'err') + '" id="join-msg">' + esc(st.joinMsg) + '</div>' : '') +
+    '<p class="mut" style="margin:0"><b>' + esc(t('join_how_h')) + '</b></p><ol class="how" id="join-how">' + (T[lang].join_how || T.vi.join_how).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    '<p style="margin:8px 0"><a href="clubs.html">' + esc(t('find_clubs')) + '</a></p>' +
+    '<form id="join-form" novalidate><label class="f" for="join-club">' + esc(t('join_club')) + '</label>' +
+    (st.joinPid || st.joinClub ? '<input type="text" id="join-club" readonly value="' + esc(st.joinPidName || st.joinClub || '…') + '">'
+      : '<input type="text" id="join-club" autocomplete="off" autocapitalize="off">') +
+    '<label class="f" for="join-name">' + esc(t('join_name')) + '</label><input type="text" id="join-name" maxlength="60">' +
+    '<button class="big" type="submit" id="join-btn">' + esc(t('join_btn')) + '</button></form></div>';
+}
+
+/* =====================================================================
+ * Bố cục tài khoản mới: 4 tab ở đáy (Tổng quan · Trận đấu · Hộp thư · Tôi), trang con cho từng cài đặt.
+ * st.atab: tab đang mở; st.sub: trang con (card, photo, notify, clubs, extra, self, tier) hoặc ''.
+ * st.allOpen (chỉ dùng khi kiểm thử): vẽ mọi tab và mọi trang con trên một trang.
+ * ===================================================================== */
+const TABS = ['home', 'matches', 'inbox', 'me'];
+const SUBS = ['card', 'photo', 'notify', 'clubs', 'extra', 'self', 'tier'];
+const SUB_TAB = { card: 'me', photo: 'me', notify: 'me', clubs: 'me', tier: 'me', extra: 'matches', self: 'matches' };
+const IC = {
+  home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/><path d="M12 15v4"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  hour: '<path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/>'
+};
+function ic(name, size, cls) {
+  return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[name] + '</svg>';
+}
+const pad2 = n => String(n).padStart(2, '0');
+function dm(d) { const p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : String(d || ''); }
+function tierOfElo(e) { return typeof e !== 'number' ? null : (e < 950 ? 'weak' : e < 1050 ? 'avg' : e < 1150 ? 'good' : 'pro'); }
+function initialOf(n) { const s = String(n || '').trim(); return s ? s.charAt(0).toUpperCase() : '?'; }
+function myName() {
+  return (st.card && st.card.displayName) || (st.profile && st.profile.clubs[0] && st.profile.clubs[0].name) || (user && user.displayName) || (user && user.email ? user.email.split('@')[0] : '');
+}
+function avatarHtml(size, cls) {
+  const u = st.avatar && /^https:\/\/api\.badminpass\.com\/a\/[A-Za-z0-9_-]{24}\.(webp|jpg)$/.test(st.avatar) ? st.avatar : '';
+  return '<span class="av ' + (cls || '') + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.42) + 'px">' +
+    (u ? '<img src="' + esc(u) + '" alt="" width="' + size + '" height="' + size + '">' : esc(initialOf(myName()))) + '</span>';
+}
+
+/** Chuyển tới một mục: tab, trang con, hoặc ô lọc hộp thư (dùng cho ?go=, thông báo, nút trong trang). */
+function goKey(k) {
+  k = String(k || '');
+  if (k === 'bills' || k === 'bill' || k === 'msgs' || k === 'tour') { st.atab = 'inbox'; st.sub = ''; st.ibox = k === 'bill' ? 'bills' : k; }
+  else if (SUBS.includes(k)) { st.atab = SUB_TAB[k]; st.sub = k; }
+  else if (k === 'acct') { st.atab = 'me'; st.sub = ''; }
+  else if (k === 'history' || k === 'stats' || k === 'matches') { st.atab = 'matches'; st.sub = ''; }
+  else if (TABS.includes(k)) { st.atab = k; st.sub = ''; }
+  else return false;
+  try { localStorage.setItem('bp_acct_tab', st.atab); } catch (e) {}
+  return true;
+}
+window.__acctGo = k => { keepSelfDraft(); keepMsgDrafts(); goKey(k); render(); try { window.scrollTo(0, 0); } catch (e) {} };
+
+function inboxCounts() {
+  const unread = st.msgs ? st.msgs.reduce((n, c) => n + (c.unread || 0), 0) : 0;
+  return { unread, bills: st.billsDue || 0, tour: st.tinvN || 0, total: unread + (st.billsDue || 0) + (st.tinvN || 0) };
+}
+function navHtml() {
+  const c = inboxCounts();
+  const selfP = st.self ? st.self.items.filter(x => selfStatus(x) === 'pending').length : 0;
+  const item = (k, icon, label, badge) => '<button type="button" class="nb' + (st.atab === k && !st.allOpen ? ' on' : '') + '" data-tab="' + k + '" id="nav-' + k + '"' +
+    (st.atab === k ? ' aria-current="page"' : '') + '>' + ic(icon, 22) + '<span>' + esc(label) + '</span>' + (badge ? '<b class="badge">' + badge + '</b>' : '') + '</button>';
+  return '<nav class="navb" aria-label="' + esc(t('nav_label')) + '"><div class="navi">' +
+    item('home', 'home', t('nav_home'), 0) + item('matches', 'chart', t('nav_matches'), selfP) + item('inbox', 'inbox', t('nav_inbox'), c.total) + item('me', 'user', t('nav_me'), 0) +
+    '</div></nav>';
+}
+
+/* ---------- Tổng quan ---------- */
+function mainClub() { const h = st.hist; return h && h.clubs && h.clubs.length ? h.clubs[0] : null; }
+function monthDelta(cl) {
+  if (!cl || cl.elo == null || !cl.series || !cl.series.length) return null;
+  const m0 = localDay(0).slice(0, 8) + '01', ser = cl.series.filter(x => !cl.since || x.d >= cl.since);
+  // Mốc: Elo cuối ngày đánh gần nhất trước tháng này; chưa có thì ngày đánh đầu tiên của tháng (cần ≥ 2 ngày).
+  // Không so qua mốc CLB đổi cách tính Elo (hai cách tính không cùng thước đo).
+  const before = ser.filter(x => x.d < m0), inM = ser.filter(x => x.d >= m0);
+  const base = before.length ? before[before.length - 1].e : (inM.length >= 2 ? inM[0].e : null);
+  return base == null ? null : cl.elo - base;
+}
+function sparkSvg(series, w, h, color) {
+  if (!series || series.length < 2) return '';
+  const vals = series.map(x => x.e), lo = Math.min(...vals), hi = Math.max(...vals), sp = Math.max(8, hi - lo);
+  const pts = series.map((x, i) => Math.round(2 + i * (w - 4) / (series.length - 1)) + ',' + Math.round(4 + (hi - x.e) * (h - 8) / sp)).join(' ');
+  return '<svg class="spark" width="100%" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts +
+    '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+}
+function homeHtml() {
+  const h = st.hist, cl = mainClub(), sm = h ? h.summary : null;
+  const p = st.profile, clubs = p ? p.clubs : [];
+  const elo = cl ? cl.elo : null, tier = tierOfElo(elo), md = monthDelta(cl);
+  let x = '<section class="tabp" id="tab-home">';
+  x += '<div class="hero" id="hero"><div class="hero-top">' + avatarHtml(60, 'hero-av') +
+    '<div class="hero-id"><div class="hero-name" id="hero-name">' + esc(myName() || '…') + '</div><div class="hero-sub">' +
+    esc([clubs.length ? clubs[0].clubName : '', sm && sm.first ? t('h_since', { d: sm.first.slice(5, 7) + '/' + sm.first.slice(0, 4) }) : ''].filter(Boolean).join(' · ')) + '</div></div>' +
+    (tier ? '<span class="tierp">' + esc(tierName(tier)) + '</span>' : '') + '</div>';
+  x += '<div class="hero-elo"><div><div class="lbl">' + esc(t('h_elo')) + '</div><div class="big-n" id="hero-elo">' + (elo != null ? elo : '–') + '</div></div><div class="hero-r">' +
+    (md != null ? '<span class="delta">' + esc(md > 0 ? t('h_up', { n: md }) : md < 0 ? t('h_down', { n: -md }) : t('h_same')) + '</span>' : '') +
+    (cl && cl.rank ? '<span class="lbl2">' + esc(t('h_rank', { r: cl.rank, n: cl.of })) + '</span>' : (elo == null ? '<span class="lbl2">' + esc(t('h_noelo')) + '</span>' : '')) + '</div></div>';
+  if (cl && cl.series && cl.series.length > 1) x += sparkSvg(cl.series.slice(-60), 354, 50, '#7fe0a8');
+  x += '</div>';
+  const won = sm ? sm.won : 0, played = sm ? sm.played : 0;
+  x += '<div class="tiles3"><div class="tile"><b id="t-played">' + (sm ? played : '–') + '</b><span>' + esc(t('t_played')) + '</span></div>' +
+    '<div class="tile"><b id="t-win">' + (played ? Math.round(100 * won / played) + '%' : '–') + '</b><span>' + esc(t('t_win')) + '</span></div>' +
+    '<div class="tile warm"><b id="t-streak">' + (sm ? sm.streak : '–') + ic('flame', 18) + '</b><span>' + esc(t('t_streak')) + '</span></div></div>';
+  // Cần làm
+  const c = inboxCounts();
+  const reqs = p ? p.requests.filter(r => r.status !== 'rejected').length : 0;
+  const selfP = st.self ? st.self.items.filter(it => selfStatus(it) === 'pending').length : 0;
+  const todo = [];
+  const row = (id, icon, tone, title, sub, go, btn, primary) => '<div class="todo" id="' + id + '"><span class="ibox ' + tone + '">' + ic(icon, 22) + '</span><div class="tx"><b>' + esc(title) + '</b>' +
+    (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div><button type="button" class="' + (primary ? 'btn-p' : 'btn-l') + '" data-go="' + go + '">' + esc(btn) + '</button></div>';
+  if (st.billsDue || st.billsWait) todo.push(row('todo-bills', 'card', 'warm', t('todo_bills'), billSum(), 'bills', st.billsDue ? t('btn_pay') : t('btn_view'), !!st.billsDue));
+  if (c.unread) todo.push(row('todo-msgs', 'msg', 'blue', t('todo_msgs', { n: c.unread }), '', 'msgs', t('btn_view')));
+  if (c.tour) todo.push(row('todo-tour', 'trophy', 'purple', t('todo_tour', { n: c.tour }), '', 'tour', t('btn_answer')));
+  if (selfP) todo.push(row('todo-self', 'pen', 'warm', t('todo_self', { n: selfP }), '', 'self', t('btn_view')));
+  if (reqs) todo.push(row('todo-req', 'hour', 'gray', t('todo_req'), p.requests.filter(r => r.status !== 'rejected').map(r => r.clubName).join(', '), 'clubs', t('btn_view')));
+  x += '<h2 class="h2">' + esc(t('todo_h')) + '</h2>' + (todo.length ? '<div class="stack">' + todo.join('') + '</div>' : '<p class="mut empty" id="todo-none">' + esc(t('todo_none')) + '</p>');
+  // Trận gần nhất
+  const last = h && h.recent && h.recent[0];
+  if (last) {
+    x += '<div class="h2row"><h2 class="h2">' + esc(t('last_h')) + '</h2><button type="button" class="lnk" data-go="matches">' + esc(t('hist_link')) + '</button></div>' +
+      '<div class="lastm" id="last-match"><span class="res ' + (last.w ? 'w' : 'l') + ' big">' + esc(last.w ? t('win_u') : t('lose_u')) + '</span><div class="tx"><b class="score">' + esc(scoreTxt(last)) + '</b><span>' + esc(whoTxt(last)) + '</span></div>' +
+      '<span class="mut when">' + esc(dayLabel(last.d)) + '</span></div>';
+  }
+  // CLB của tôi. Chưa có CLB: hiện luôn phần xin vào CLB (việc chính của tài khoản mới)
+  if (!clubs.length && !st.allOpen) return x + '<h2 class="h2">' + esc(t('myclubs_h')) + '</h2>' + profileHtml() + joinHtml() +
+    '<div class="quick"><button type="button" class="mini" id="scan-btn" title="' + esc(t('scan_note')) + '">' + esc(t('scan_btn')) + '</button></div><div id="bp-install"></div></section>';
+  x += '<h2 class="h2">' + esc(t('myclubs_h')) + '</h2><div class="grid2" id="home-clubs">';
+  clubs.forEach(cb => {
+    const hc = h && h.clubs ? h.clubs.find(z => z.name === cb.clubName) : null;
+    x += '<button type="button" class="clubc" data-go="clubs"><b>' + esc(cb.clubName) + '</b><span>' +
+      esc(cb.elo != null ? t('club_elo', { e: cb.elo }) + (hc && hc.rank ? ' · ' + t('club_rank', { r: hc.rank, n: hc.of }) : '') : t('club_noelo')) + '</span><span class="mut">' + esc(t('played_won', { n: cb.played, w: cb.won })) + '</span></button>';
+  });
+  x += '<button type="button" class="clubc add" id="home-join" data-go="clubs" data-join="1">' + ic('plus', 22) + '<span>' + esc(clubs.length ? t('club_more') : t('club_first')) + '</span></button></div>';
+  x += '<div class="quick"><button type="button" class="mini" id="scan-btn" title="' + esc(t('scan_note')) + '">' + esc(t('scan_btn')) + '</button></div><div id="bp-install"></div>';
+  return x + '</section>';
+}
+
+/* ---------- Trận đấu (lịch sử) ---------- */
+const HK = { club: 'club', visit: 'club', tour: 'tour', extra: 'extra', self: 'self' };
+function kindOk(k) { const f = st.hf || 'all'; return f === 'all' || HK[k] === f; }
+function dayLabel(d) {
+  if (d === localDay(0)) return t('today');
+  if (d === localDay(1)) return t('yest');
+  const dt = new Date(d + 'T12:00:00');
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString(lang === 'vi' ? 'vi-VN' : (lang === 'ja' ? 'ja-JP' : 'en-GB'), { weekday: 'long', day: '2-digit', month: '2-digit', year: dt.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+}
+function scoreTxt(m) { return m.games && m.games.length ? m.games.map(g => g[0] + '–' + g[1]).join(' · ') : ((m.pf ?? '') + '–' + (m.pa ?? '')); }
+function whoTxt(m) {
+  const nm = a => a.map(n => n || t('guest')).join(', ');
+  return [m.with.length ? t('with', { names: nm(m.with) }) : '', m.vs.length ? t('vs', { names: nm(m.vs) }) : ''].filter(Boolean).join(' · ');
+}
+function matchRowHtml(m) {
+  return '<div class="mrow"><span class="res ' + (m.w ? 'w' : 'l') + '" aria-label="' + esc(m.w ? t('win') : t('lose')) + '">' + esc(m.w ? t('win1') : t('lose1')) + '</span>' +
+    '<span class="score">' + esc(scoreTxt(m)) + '</span><span class="who">' + esc(whoTxt(m)) +
+    (m.k !== 'club' ? ' <i class="ktag k-' + m.k + '">' + esc(t('hk_' + m.k)) + '</i>' : '') + '</span></div>';
+}
+function eloChartHtml(cl) {
+  const per = st.hp || '3T', back = { '1T': 31, '3T': 92, '6T': 183 }[per] || 92;
+  const from = localDay(back);
+  const s = (cl.series || []).filter(x => x.d >= from);
+  let x = '<div class="pcard" id="elo-chart"><div class="ch-head"><div><span class="lbl3">' + esc(t('chart_h', { club: cl.name })) + '</span>' +
+    '<div class="big-m">' + (cl.elo != null ? cl.elo + (cl.pm ? '<small class="pm"> ±' + cl.pm + '</small>' : '') : '–') + '</div>' + (cl.peak != null ? '<span class="mut">' + esc(t('chart_peak', { e: cl.peak, d: dm(cl.peakDay) })) + '</span>' : '') + '</div>' +
+    '<div class="pers">' + ['1T', '3T', '6T'].map(p => '<button type="button" data-hp="' + p + '" aria-pressed="' + (per === p) + '">' + esc(t('per_' + p)) + '</button>').join('') + '</div></div>';
+  if ((st.hist.clubs || []).length > 1) x += '<div class="pers clubsw">' + st.hist.clubs.map((c, i) => '<button type="button" data-hc="' + i + '" aria-pressed="' + ((st.hc || 0) === i) + '">' + esc(c.name) + '</button>').join('') + '</div>';
+  if (s.length < 2) return x + '<p class="mut" style="margin:8px 0 0">' + esc(t('chart_few')) + '</p></div>';
+  const vals = s.map(p => p.e), lo0 = Math.min(...vals), hi0 = Math.max(...vals);
+  const lo = Math.floor((lo0 - 5) / 10) * 10, hi = Math.ceil((hi0 + 5) / 10) * 10, W = 326, X0 = 40, PW = 280, Y0 = 14, PH = 112;
+  const y = e => Math.round(Y0 + (hi - e) * PH / Math.max(10, hi - lo));
+  const pts = s.map((p, i) => [Math.round(X0 + i * PW / (s.length - 1)), y(p.e)]);
+  const line = pts.map(p => p.join(',')).join(' ');
+  const grid = [hi, Math.round((hi + lo) / 2), lo].map(v => '<line x1="' + X0 + '" y1="' + y(v) + '" x2="' + W + '" y2="' + y(v) + '" class="gl"/><text x="0" y="' + (y(v) + 4) + '" class="gt">' + v + '</text>').join('');
+  const lbl = [s[0], s[Math.floor((s.length - 1) / 2)], s[s.length - 1]];
+  const last = pts[pts.length - 1];
+  // Vạch mốc CLB chuyển sang cách tính Elo mới (bước nhảy ở đây là do đổi cách tính, không phải phong độ)
+  const vi = cl.since ? s.findIndex(p => p.d >= cl.since) : -1;
+  const v2 = vi > 0 ? '<line x1="' + pts[vi][0] + '" y1="' + Y0 + '" x2="' + pts[vi][0] + '" y2="' + (Y0 + PH) + '" class="v2l"/><text x="' + Math.min(pts[vi][0] + 3, W - 60) + '" y="' + (Y0 + 9) + '" class="gt">' + esc(t('chart_v2')) + '</text>' : '';
+  x += '<svg class="chart" viewBox="0 0 ' + W + ' 150" role="img" aria-label="' + esc(t('chart_aria')) + '">' + grid + v2 +
+    '<polygon points="' + line + ' ' + (X0 + PW) + ',' + (Y0 + PH) + ' ' + X0 + ',' + (Y0 + PH) + '" class="area"/>' +
+    '<polyline points="' + line + '" class="ln"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="5" class="dot"/>' +
+    '<text x="' + X0 + '" y="146" class="gt">' + esc(dm(lbl[0].d)) + '</text><text x="' + (X0 + PW / 2 - 14) + '" y="146" class="gt">' + esc(dm(lbl[1].d)) + '</text><text x="' + (X0 + PW - 28) + '" y="146" class="gt">' + esc(dm(lbl[2].d)) + '</text></svg>';
+  if (vi > 0) x += '<p class="mut" style="margin:6px 0 0;font-size:12.5px">' + esc(t('chart_v2_note', { d: dm(cl.since) })) + '</p>';
+  return x + '</div>';
+}
+function heatHtml(days) {
+  const map = new Map(days.map(d => [d.d, d.n]));
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  const dow = (now.getDay() + 6) % 7;            // Thứ Hai = 0
+  const start = new Date(now); start.setDate(now.getDate() - dow - 12 * 7);
+  let cells = '', played = 0;
+  for (let i = 0; i < 91; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    const n = d > now ? -1 : (map.get(key) || 0);
+    if (n > 0) played++;
+    const lv = n < 0 ? 'f' : n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3;
+    cells += '<span class="hc q' + lv + '" title="' + esc(dm(key) + (n > 0 ? ': ' + t('day_n', { n }) : '')) + '"></span>';
+  }
+  const wd = t('wd_short').split(',');
+  return '<div class="pcard" id="heat"><div class="h2row"><h2 class="h2" style="margin:0">' + esc(t('heat_h')) + '</h2><span class="mut">' + esc(t('heat_sub', { n: played })) + '</span></div>' +
+    '<div class="heat"><div class="hwd">' + wd.map(w => '<span>' + esc(w) + '</span>').join('') + '</div><div class="hgrid">' + cells + '</div></div>' +
+    '<div class="hleg">' + esc(t('heat_less')) + '<span class="hc q0"></span><span class="hc q1"></span><span class="hc q2"></span><span class="hc q3"></span>' + esc(t('heat_more')) + '</div></div>';
+}
+function hlHtml(h) {
+  const L = h.highlights || {}, s = h.summary || {};
+  const tile = (cls, label, name, sub) => '<div class="hl"><span class="lbl3 ' + cls + '">' + esc(label) + '</span><b>' + esc(name) + '</b><span class="mut">' + esc(sub) + '</span></div>';
+  const tiles = [];
+  if (L.partner) tiles.push(tile('c-g', t('hl_partner'), L.partner.name, t('hl_partner_v', { n: L.partner.n, w: L.partner.w })));
+  if (L.rival) tiles.push(tile('c-b', t('hl_rival'), L.rival.name, t('hl_rival_v', { n: L.rival.n, w: L.rival.w, l: L.rival.n - L.rival.w })));
+  if (L.nemesis) tiles.push(tile('c-o', t('hl_nemesis'), L.nemesis.name, t('hl_nemesis_v', { n: L.nemesis.n, l: L.nemesis.l })));
+  if (s.best) tiles.push(tile('c-p', t('hl_streak'), t('hl_streak_v', { n: s.best }), t('hl_streak_s', { d: dm(s.bestDay), c: s.streak })));
+  return '<h2 class="h2">' + esc(t('hl_h')) + '</h2>' + (tiles.length ? '<div class="grid2" id="highlights">' + tiles.join('') + '</div>' : '<p class="mut empty">' + esc(t('hl_none')) + '</p>');
+}
+function dayCardHtml(d, open) {
+  const ms = open ? dayMatches(d.d) : null;
+  const ed = d.ed ? '<span class="ed ' + (d.ed > 0 ? 'up' : 'dn') + '">' + esc(d.ed > 0 ? t('elo_up', { n: d.ed }) : t('elo_dn', { n: -d.ed })) + '</span>' : '';
+  const tags = d.k.filter(k => k !== 'club').map(k => '<i class="ktag k-' + k + '">' + esc(t('hk_' + k)) + '</i>').join('');
+  let x = '<div class="dayc' + (open ? ' open' : '') + '" data-day="' + esc(d.d) + '"><button type="button" class="dayh" data-dayt="' + esc(d.d) + '" aria-expanded="' + open + '">' +
+    '<span class="dt"><b>' + esc(dayLabel(d.d)) + '</b>' + tags + ed + '</span><span class="ds">' + esc([d.lb, t('day_sub', { n: d.n, w: d.w })].filter(Boolean).join(' · ')) + '</span>' +
+    (open ? '' : ic('chev', 18, 'chv')) + '</button>';
+  if (open) x += ms ? ms.filter(m => kindOk(m.k)).map(matchRowHtml).join('') : '<div class="mrow"><span class="spin"></span>' + esc(t('loading')) + '</div>';
+  return x + '</div>';
+}
+function dayMatches(d) {
+  const h = st.hist;
+  if (st.dayCache[d]) return st.dayCache[d];
+  if (h && h.recent && d >= (h.recentFrom || '')) return h.recent.filter(m => m.d === d);
+  if (!st.dayLoading[d]) loadDay(d);
+  return null;
+}
+async function loadDay(d) {
+  st.dayLoading[d] = true;
+  const r = await callWithToken('/api/player/history', { day: d });
+  st.dayLoading[d] = false;
+  st.dayCache[d] = (r.status === 200 && r.json.ok) ? (r.json.matches || []) : [];
+  if (st.view === 'account') render();
+}
+function matchesHtml() {
+  const h = st.hist;
+  let x = '<section class="tabp" id="tab-matches"><div class="h1row"><h2 class="h1x">' + esc(t('m_h')) + '</h2><div class="acts">' +
+    '<button type="button" class="btn-l small" data-go="self">' + ic('pen', 18) + esc(t('m_self')) + '</button>' +
+    ((st.profile && st.profile.clubs.length) || (st.extra && st.extra.items.length) ? '<button type="button" class="btn-l small" data-go="extra">' + ic('plus', 18) + esc(t('m_extra')) + '</button>' : '') + '</div></div>';
+  if (!h) return x + (st.histErr ? '<p class="mut">' + esc(t('hist_err')) + '</p>' : '<div class="pcard"><span class="spin"></span>' + esc(t('loading')) + '</div>') + '</section>';
+  const kinds = new Set(); h.days.forEach(d => d.k.forEach(k => kinds.add(HK[k])));
+  const fl = [['all', t('hf_all')], ['club', t('hk_club')], ['tour', t('hk_tour')], ['extra', t('hk_extra')], ['self', t('hk_self')]].filter(([k]) => k === 'all' || k === 'club' || kinds.has(k));
+  if (!fl.some(([k]) => k === (st.hf || 'all'))) st.hf = 'all';
+  x += '<div class="seg" role="tablist" id="hfilter">' + fl.map(([k, l]) => '<button type="button" role="tab" data-hf="' + k + '" aria-selected="' + ((st.hf || 'all') === k) + '">' + esc(l) + '</button>').join('') + '</div>';
+  const days = h.days.filter(d => d.k.some(kindOk));
+  if (!h.days.length) return x + '<div class="pcard"><p class="mut" id="hist-empty" style="margin:0">' + esc(t('hist_empty')) + '</p></div></section>';
+  // Tháng này
+  const mk = localDay(0).slice(0, 7), md = days.filter(d => d.d.slice(0, 7) === mk);
+  const mn = md.reduce((s, d) => s + d.n, 0), mw = md.reduce((s, d) => s + d.w, 0), cl = mainClub(), mdl = monthDelta(cl);
+  x += '<div class="msum" id="month-sum"><b>' + esc(t('month_h', { m: Number(mk.slice(5)) })) + '</b><span>' + esc(t('day_sub', { n: mn, w: mw })) + '</span>' +
+    (mdl != null && (st.hf || 'all') !== 'self' ? '<span class="ed ' + (mdl >= 0 ? 'up' : 'dn') + '">' + esc(mdl >= 0 ? t('elo_up', { n: mdl }) : t('elo_dn', { n: -mdl })) + '</span>' : '') + '</div>';
+  const ci = Math.min(st.hc || 0, (h.clubs || []).length - 1);
+  if (ci >= 0 && h.clubs[ci]) x += eloChartHtml(h.clubs[ci]);
+  x += hlHtml(h) + heatHtml(h.days) + pstYearHtml();
+  // Lịch sử: hôm nay + hôm qua mở sẵn, ngày khác gập (bấm để xem)
+  const t0 = localDay(0), t1 = localDay(1);
+  const recent = days.filter(d => d.d === t0 || d.d === t1), older = days.filter(d => d.d !== t0 && d.d !== t1 && d.d < t0);
+  x += '<h2 class="h2">' + esc(t('days_h')) + '</h2><div class="stack" id="days-recent">' +
+    (recent.length ? recent.map(d => dayCardHtml(d, true)).join('') : '<p class="mut empty" id="days-none">' + esc(t('day_none_recent')) + '</p>') + '</div>';
+  if (older.length) {
+    const lim = st.dayLim || 10;
+    x += '<p class="mut" style="margin:14px 0 6px">' + esc(t('older_h')) + '</p><div class="stack" id="days-older">' +
+      older.slice(0, lim).map(d => dayCardHtml(d, !!st.dayOpen[d.d])).join('') + '</div>' +
+      (older.length > lim ? '<button type="button" class="btn-l center" id="days-more">' + esc(t('more_days', { n: older.length - lim })) + '</button>' : '');
+  }
+  return x + '</section>';
+}
+async function loadHist(force) {
+  if (st.histBusy) return;
+  if (!force && st.histAt && Date.now() - st.histAt < 60000) return;
+  st.histBusy = true;
+  const r = await callWithToken('/api/player/history', {});
+  st.histBusy = false; st.histAt = Date.now();
+  if (r.status === 200 && r.json.ok) {
+    st.hist = r.json; st.histErr = false; st.dayCache = {};   // recentFrom: chi tiết trận gửi kèm từ ngày này
+  } else st.histErr = !st.hist;
+  if (st.view === 'account') render();
+}
+
+/* ---------- Hộp thư ---------- */
+function inboxHtml() {
+  const c = inboxCounts(), f = st.allOpen ? 'all' : (st.ibox || 'all');
+  const p = st.profile, clubs = p ? p.clubs : [];
+  const hasBills = clubs.length || st.billsN, hasTour = clubs.length || st.tinvN;
+  let x = '<section class="tabp" id="tab-inbox"><h2 class="h1x">' + esc(t('ib_h')) + '</h2>';
+  const tabs = [['all', t('ib_all'), c.total], ['bills', t('ib_bills'), c.bills], ['msgs', t('ib_msgs'), c.unread], ['tour', t('ib_tour'), c.tour]].filter(([k]) => k === 'all' || k === 'msgs' || (k === 'bills' ? hasBills : hasTour));
+  x += '<div class="seg" role="tablist" id="ibfilter">' + tabs.map(([k, l, n]) => '<button type="button" role="tab" data-ib="' + k + '" aria-selected="' + (f === k) + '">' + esc(l) + (n ? ' <b class="cnt">' + n + '</b>' : '') + '</button>').join('') + '</div>';
+  const grp = (id, title, sum, hot, body) => '<div class="ibg" id="' + id + '"><div class="ibh" id="' + id + '-h"><b class="t">' + esc(title) + '</b>' + (sum ? '<span class="sum' + (hot ? ' hot' : '') + '">' + esc(sum) + '</span>' : '<span class="sum"></span>') + '</div>' + body + '</div>';
+  if (hasBills && (f === 'all' || f === 'bills')) x += grp('ib-bills', t('ib_bills'), billSum(), st.billsDue > 0, '<div id="bp-bills"></div>');
+  if (f === 'all' || f === 'msgs') x += grp('ib-msgs', t('ib_msgs'), c.unread ? t('sum_unread', { n: c.unread }) : '', c.unread > 0, msgsHtml());
+  if (hasTour && (f === 'all' || f === 'tour')) x += grp('ib-tour', t('ib_tour'), c.tour ? t('sum_tinv', { n: c.tour }) : '', c.tour > 0, '<div id="bp-tinv"></div><div id="bp-league"></div>');
+  x += '<button type="button" class="rowlink" data-go="notify">' + ic('bell', 20) + '<span>' + esc(t('ib_notify')) + '</span>' + ic('chev', 18) + '</button>';
+  return x + '</section>';
+}
+/** Cập nhật số trên tiêu đề nhóm và thanh điều hướng mà không vẽ lại cả trang. */
+function refreshCounts() {
+  const c = inboxCounts();
+  const setSum = (id, txt, hot) => { const s = document.querySelector('#' + id + '-h .sum'); if (s) { s.textContent = txt; s.classList.toggle('hot', !!hot); } };
+  setSum('ib-bills', billSum(), st.billsDue > 0);
+  setSum('ib-tour', c.tour ? t('sum_tinv', { n: c.tour }) : '', c.tour > 0);
+  const nb = $('nav-inbox');
+  if (nb) { let b = nb.querySelector('.badge'); if (!c.total && b) b.remove(); else if (c.total) { if (!b) { b = document.createElement('b'); b.className = 'badge'; nb.appendChild(b); } b.textContent = c.total; } }
+}
+
+/* ---------- Tôi ---------- */
+function lvCardHtml() {
+  const P = st.cardPrev && st.cardPrev.card, on = st.card && st.card.enabled;
+  const qr = on ? '<div class="lv-qr" id="lv-qr"></div>' : '';
+  let x = '<div class="lvcard" id="lv-card"><div class="lv-ring"></div><div class="lv-main"><span class="lv-brand">' + esc(t('lv_brand')) + '</span>' +
+    '<div class="lv-id">' + avatarHtml(44, 'lv-av') + '<b>' + esc((st.card && st.card.displayName) || myName() || '…') + '</b></div>';
+  if (!P) x += '<span class="lv-sub"><span class="spin"></span></span>';
+  else if (P.elo != null) x += '<div class="lv-elo"><b>' + P.elo + '</b>' + (P.pm ? '<small class="pm">±' + P.pm + '</small>' : '') + '<span class="tierp">' + esc(tierName(P.tier)) + '</span></div><span class="lv-sub">' +
+    esc(t('lv_line', { n: P.played, p: P.played ? Math.round(100 * P.won / P.played) : 0 }) + (P.peak6m ? t('lv_peak', { e: P.peak6m.elo }) : '') + (P.reliability ? ' · ' + t('conf_' + P.reliability) : '')) + '</span>';
+  else x += '<span class="lv-sub">' + esc(t('lv_noelo')) + '</span>';
+  x += '<span class="lv-state">' + esc(on ? t('lv_on') : t('lv_off')) + '</span></div>' + qr + '</div>';
+  x += '<div class="grid3">' + (on
+    ? '<button type="button" class="tbtn" id="lv-share">' + ic('share', 20) + esc(t('lv_share')) + '</button><a class="tbtn" id="lv-view" href="' + esc(cardUrl()) + '" target="_blank" rel="noopener">' + ic('eye', 20) + esc(t('lv_view')) + '</a>'
+    : '<button type="button" class="tbtn wide" data-go="card">' + ic('card', 20) + esc(t('lv_enable')) + '</button>') +
+    '<button type="button" class="tbtn" data-go="card">' + ic('gear', 20) + esc(t('lv_manage')) + '</button></div>';
+  x += pstStripHtml();
+  if (P && P.clubList && P.clubList.length) {
+    const ok = P.clubList.filter(k => k.counted).map(k => k.name);
+    x += '<button type="button" class="note ' + (ok.length ? 'ok' : 'wait') + '" data-go="card" id="lv-count">' + ic(ok.length ? 'check' : 'hour', 18) +
+      '<span>' + esc(ok.length ? t('lv_counted', { clubs: ok.join(', ') }) : t('lv_notcounted')) + '</span>' + ic('chev', 16) + '</button>';
+  }
+  return x;
+}
+function meHtml(acctCard) {
+  const p = st.profile, clubs = p ? p.clubs : [];
+  const selfP = st.self ? st.self.items.filter(x => selfStatus(x) === 'pending').length : 0;
+  const tiles = [
+    ['photo', 'camera', 'g', t('tile_photo'), st.avatar ? t('v_photo_on') : t('v_photo_off')],
+    ['notify', 'bell', 'b', t('tile_notify'), t('v_notify')],
+    ['clubs', 'users', 'g', t('tile_clubs'), clubs.length ? t('v_clubs', { n: clubs.length }) : t('sum_no_club')],
+    ['tier', 'star', 'p', t('tile_tier'), st.prefs && st.prefs.selfTier ? tierName(st.prefs.selfTier) : t('v_tier_none')],
+    ['self', 'pen', 'o', t('tile_self'), selfP ? t('v_self_p', { n: selfP }) : t('v_self')],
+    ['extra', 'plus', 'o', t('tile_extra'), t('v_extra')]
+  ];
+  return '<section class="tabp" id="tab-me"><h2 class="h1x">' + esc(t('me_h')) + '</h2>' + lvCardHtml() +
+    '<h2 class="h2">' + esc(t('set_h')) + '</h2><div class="grid2" id="me-tiles">' +
+    tiles.map(([k, i, c, title, v]) => '<button type="button" class="stile" data-go="' + k + '" id="tile-' + k + '"><span class="ibox ' + c + '">' + ic(i, 20) + '</span><b>' + esc(title) + '</b><span class="mut">' + esc(v) + '</span></button>').join('') +
+    '</div><div class="acctw" id="me-acct">' + acctCard + '</div>' + docLinks() + '</section>';
+}
+
+/* Hướng dẫn, chính sách, điều khoản, góp ý (mở thư gửi người vận hành, tự kèm phiên bản app; không kèm email hay mã tài khoản) */
+const FEEDBACK_EMAIL = 'touanfamu@gmail.com';
+let APP_VER = '';
+try {
+  if (window.caches && caches.keys) caches.keys().then(keys => {
+    let best = -1;
+    keys.forEach(k => { const m = /^clb-caulong-v2-(\d+)$/.exec(k); if (m && Number(m[1]) > best) { best = Number(m[1]); APP_VER = 'v2-' + m[1]; } });
+  }).catch(() => {});
+} catch (e) {}
+function feedbackHref() {
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const info = [
+    t('fb_page') + ': ' + (st.sub ? st.atab + '/' + st.sub : st.atab || st.view || ''),
+    t('fb_ver') + ': ' + (APP_VER || '?'),
+    t('fb_lang') + ': ' + lang + (tz ? ' · ' + tz : ''),
+    t('fb_net') + ': ' + (navigator.onLine === false ? t('fb_off') : t('fb_on')),
+    t('fb_dev') + ': ' + String(navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 200)
+  ];
+  const body = t('fb_body') + '\n\n\n\n— ' + t('fb_info') + ' —\n' + info.join('\n');
+  return 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent(t('fb_subject')) + '&body=' + encodeURIComponent(body);
+}
+function docLinks() {
+  const q = '?lang=' + lang;
+  return '<p class="doclinks" id="me-docs"><a href="guide.html' + q + '">' + esc(t('doc_guide')) + '</a><span class="mut"> · </span>' +
+    '<a href="privacy.html' + q + '">' + esc(t('privacy_link')) + '</a><span class="mut"> · </span>' +
+    '<a href="terms.html' + q + '">' + esc(t('terms_link')) + '</a><br>' +
+    '<a class="fb-link" id="me-feedback" href="' + esc(feedbackHref()) + '">' + esc(t('fb_link')) + '</a></p>';
+}
+
+/* ---------- Trang con ---------- */
+function subTitle(k) { return t('tile_' + k); }
+function subBody(k) {
+  if (k === 'card') return cardHtml() + cardPrevHtml();
+  if (k === 'photo') return '<div id="bp-avatar"></div>';
+  if (k === 'notify') return '<div id="bp-push"></div>';
+  if (k === 'clubs') return profileHtml() + joinHtml();
+  if (k === 'extra') return extraHtml();
+  if (k === 'self') return selfHtml();
+  if (k === 'tier') return selfTierHtml();
+  return '';
+}
+function subHtml(k) {
+  const back = SUB_TAB[k] || 'me';
+  return '<section class="subp" id="sub-' + k + '"><div class="subhead"><button type="button" class="backb" id="sub-back" data-tab="' + back + '">' + ic('back', 20) +
+    '<span>' + esc(t('nav_' + back)) + '</span></button><h2 class="h1x">' + esc(subTitle(k)) + '</h2></div>' + subBody(k) + '</section>';
+}
+
+function accountHtml(acctCard) {
+  if ((st.joinPid || st.joinClub) && !st.joinScrolled) { st.atab = 'me'; st.sub = 'clubs'; }
+  let h = linkCardHtml();
+  if (st.allOpen) {
+    // Kiểm thử: mọi phần trên một trang
+    h += homeHtml() + matchesHtml() + inboxHtml() + meHtml(acctCard) + SUBS.map(k => '<section class="subp" id="sub-' + k + '"><h2 class="h1x">' + esc(subTitle(k)) + '</h2>' + subBody(k) + '</section>').join('');
+    return h + navHtml();
+  }
+  if (st.sub) h += subHtml(st.sub);
+  else if (st.atab === 'matches') h += matchesHtml();
+  else if (st.atab === 'inbox') h += inboxHtml();
+  else if (st.atab === 'me') h += meHtml(acctCard);
+  else h += homeHtml();
+  return h + navHtml();
+}
+
+/* ---------- Nối tài khoản với VĐV có sẵn trong CLB (mã QR riêng do máy CLB tạo) ---------- */
+async function loadLinkPeek() {
+  if (!st.lk || st.lkInfo || st.lkLoading) return;
+  st.lkLoading = true;
+  const r = await api('/api/public/link', { token: st.lk });
+  st.lkLoading = false;
+  st.lkInfo = (r.status === 200 && r.json.ok) ? r.json : { bad: true };
+  render();
+}
+function linkCardHtml() {
+  if (!st.lk && !st.lkMsg) return '';
+  let h = '<div class="card lk-card" id="lk-card"><h2>' + esc(t('lk_h')) + '</h2>';
+  if (st.lkMsg) return h + '<div class="msg ' + (st.lkOk ? 'ok' : 'err') + '" id="lk-msg">' + esc(st.lkMsg) + '</div></div>';
+  const i = st.lkInfo;
+  if (!i) return h + '<span class="spin"></span>' + esc(t('loading')) + '</div>';
+  if (i.bad) return h + '<div class="msg err" id="lk-msg">' + esc(t('lk_bad')) + '</div></div>';
+  const v = { player: i.playerName || '?', club: i.clubName || '?' };
+  if (i.used) return h + '<div class="msg err" id="lk-msg">' + esc(t('lk_used')) + '</div></div>';
+  return h + '<p style="font-size:17px;font-weight:800;margin:4px 0" id="lk-q">' + esc(t('lk_q', v)) + '</p><p class="mut">' + esc(t('lk_p', v)) + '</p>' +
+    '<button class="big" id="lk-yes"' + (st.lkBusy ? ' disabled' : '') + '>' + esc(t('lk_yes', v)) + '</button>' +
+    '<button class="link mut" id="lk-no" type="button">' + esc(t('lk_no')) + '</button></div>';
+}
+function dropLkParam() {
+  try { const u = new URL(location.href); u.searchParams.delete('lk'); history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash); } catch (e) {}
+}
+async function acceptLink() {
+  if (st.lkBusy) return;
+  st.lkBusy = true; render();
+  const r = await callWithToken('/api/player/link', { token: st.lk });
+  st.lkBusy = false;
+  const i = st.lkInfo || {}, v = { player: (r.json && r.json.playerName) || i.playerName || '?', club: (r.json && r.json.clubName) || i.clubName || '?' };
+  if (r.status === 200 && r.json.ok) {
+    st.lkOk = true; st.lkMsg = r.json.already ? t('lk_already', v) : t('lk_done', v) + (r.json.moved ? t('lk_moved') : '');
+    st.lk = ''; dropLkParam(); goKey('home');
+    await loadProfile();
+    loadMsgs();
+  } else {
+    st.lkOk = false; st.lkMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : (r.status === 0 ? t('err_network') : srvErr(r));
+    st.lk = ''; dropLkParam();
+  }
+  render();
+}
+
+/* ---------- Tin nhắn riêng với CLB, thông báo CLB ---------- */
+async function loadMsgs() {
+  const r = await callWithToken('/api/player/msg', { action: 'list' });
+  if (r.status === 200 && r.json.ok) st.msgs = r.json.clubs || [];
+  else if (!st.msgs) st.msgs = [];
+  if (st.view === 'account') { keepSelfDraft(); keepMsgDrafts(); render(); markMsgsRead(); }
+}
+function fmtTime(ms) {
+  try { return new Date(ms).toLocaleString(lang === 'vi' ? 'vi-VN' : (lang === 'ja' ? 'ja-JP' : 'en-GB'), { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+}
+function keepMsgDrafts() {
+  st.msgDrafts = st.msgDrafts || {};
+  document.querySelectorAll('textarea[data-msgin]').forEach(el => { st.msgDrafts[el.dataset.msgin] = el.value; });
+}
+function msgsHtml() {
+  const list = st.msgs;
+  if (!list) return '<div class="card" id="msgs"><span class="spin"></span>' + esc(t('loading')) + '</div>';
+  let h = '<div class="card" id="msgs">';
+  if (st.msgMsg) h += '<div class="msg ' + (st.msgOk ? 'ok' : 'err') + '" id="msg-msg">' + esc(st.msgMsg) + '</div>';
+  if (!list.length) return h + '<p class="mut">' + esc(t('msg_none')) + '</p></div>';
+  const d = st.msgDrafts || {};
+  list.forEach(c => {
+    h += '<div class="mclub" data-mclub="' + esc(c.clubId) + '"><b>🏟️ ' + esc(c.clubName) + '</b>' + (c.member ? '' : ' <small class="mut">· ' + esc(t('msg_wait')) + '</small>') + (c.unread ? '<span class="unr">' + c.unread + '</span>' : '');
+    if (c.member) {
+      h += '<p class="mut" style="margin:8px 0 2px;font-weight:700">' + esc(t('msg_notices')) + '</p>' +
+        (c.notices.length ? c.notices.map(n => '<div class="nt">' + esc(n.body) + '<small>' + esc(fmtTime(n.at)) + '</small></div>').join('') : '<p class="mut" style="margin:2px 0">' + esc(t('msg_no_notice')) + '</p>');
+    }
+    h += '<p class="mut" style="margin:10px 0 2px;font-weight:700">' + esc(t('msg_thread')) + '</p>' +
+      (c.messages.length ? '<div class="bubs">' + c.messages.map(m => '<div class="bub' + (m.fromClub ? '' : ' me') + '">' + esc(m.body) + '<small>' + esc((m.fromClub ? t('msg_club') : t('msg_me')) + ' · ' + fmtTime(m.at)) + '</small></div>').join('') + '</div>'
+        : '<p class="mut" style="margin:2px 0">' + esc(t('msg_empty')) + '</p>');
+    if (c.canMessage) {
+      h += '<textarea class="msg-in" id="msg-in-' + esc(c.clubId) + '" data-msgin="' + esc(c.clubId) + '" maxlength="1000" placeholder="' + esc(t('msg_ph', { club: c.clubName })) + '">' + esc(d[c.clubId] || '') + '</textarea>' +
+        '<div class="acts3" style="margin-top:6px"><button type="button" class="mini" data-msgsend="' + esc(c.clubId) + '"' + (st.msgBusy === c.clubId ? ' disabled' : '') + '>' + esc(t('msg_send')) + '</button></div>';
+    } else h += '<p class="mut">' + esc(t('msg_no_staff')) + '</p>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+async function sendMsg(cid) {
+  keepSelfDraft(); keepMsgDrafts();
+  const text = (st.msgDrafts || {})[cid] || '';
+  st.msgMsg = '';
+  if (!text.trim()) { st.msgOk = false; st.msgMsg = t('err_EMPTY'); render(); return; }
+  st.msgBusy = cid; render();
+  const r = await callWithToken('/api/player/msg', { action: 'send', clubId: cid, text });
+  st.msgBusy = '';
+  if (r.status === 200 && r.json.ok) { st.msgDrafts[cid] = ''; st.msgOk = true; st.msgMsg = t('msg_sent'); await loadMsgs(); return; }
+  st.msgOk = false; st.msgMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : (r.status === 0 ? t('err_network') : srvErr(r));
+  render();
+}
+function markMsgsRead() {
+  if (!(st.allOpen || (st.view === 'account' && st.atab === 'inbox' && !st.sub && ['all', 'msgs'].includes(st.ibox || 'all'))) || !st.msgs) return;
+  let changed = false;
+  st.msgs.forEach(c => { if (c.unread) { changed = true; c.unread = 0; callWithToken('/api/player/msg', { action: 'read', clubId: c.clubId }); } });
+  // Vẽ lại tiêu đề mục (bỏ báo đỏ) nhưng để số chưa đọc của từng CLB hiện thêm một lần trong mục
+  if (changed) setTimeout(() => { keepSelfDraft(); keepMsgDrafts(); render(); }, 0);
+}
+
+/* ---------- Thẻ trình độ: link + mã QR công khai do VĐV tự bật/tắt ---------- */
+function cardUrl() {
+  const base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://app.badminpass.com/';
+  // Link ngắn /c/…: gửi qua Zalo/Facebook hiện ảnh xem trước, tên và trình độ (Worker trang app xử lý)
+  const root = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + '/' : 'https://app.badminpass.com/';
+  return st.card && st.card.token ? root + 'c/' + st.card.token : '';
+}
+function cardHtml() {
+  const c = st.card;
+  let h = '<div class="card" id="level-card"><h2>' + esc(t('card_h')) + '</h2>';
+  if (!c) return h + '<span class="spin"></span>' + esc(t('loading')) + '</div>';
+  if (st.cardMsg) h += '<div class="msg ' + (st.cardOk ? 'ok' : 'err') + '" id="card-msg">' + esc(st.cardMsg) + '</div>';
+  if (!c.enabled) {
+    const guess = (st.profile && st.profile.clubs[0] && st.profile.clubs[0].name) || '';
+    return h + '<p class="mut">' + esc(t('card_intro')) + '</p>' +
+      '<label class="f" for="card-name">' + esc(t('card_name')) + '</label><input type="text" id="card-name" maxlength="30" value="' + esc(guess) + '">' +
+      '<button class="big" id="card-enable"' + (st.cardBusy ? ' disabled' : '') + '>' + esc(t('card_enable')) + '</button></div>';
+  }
+  return h + '<p class="mut">' + esc(t('card_on')) + '</p>' +
+    '<div id="card-qr" style="display:flex;justify-content:center;background:#fff;border-radius:12px;padding:8px;margin:8px 0;min-height:236px"></div>' +
+    '<p class="mut" id="card-url" style="word-break:break-all;font-size:13px;margin:4px 0">' + esc(cardUrl()) + '</p>' +
+    '<div class="acts3"><button class="mini" id="card-copy">' + esc(t('card_copy')) + '</button><button class="mini" id="card-send">' + esc(t('card_send')) + '</button>' +
+    '<a class="mini" id="card-view" href="' + esc(cardUrl()) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">' + esc(t('card_view')) + '</a></div>' +
+    '<p class="mut" id="card-img-hint" style="margin:8px 0 0;font-size:13.5px">' + esc(t('card_img_hint')) + '</p>' +
+    '<label class="f" for="card-name">' + esc(t('card_name')) + '</label><div class="row2"><input type="text" id="card-name" maxlength="30" value="' + esc(c.displayName || '') + '">' +
+    '<button class="mini" id="card-save" style="white-space:nowrap">' + esc(t('card_save_name')) + '</button></div>' +
+    '<div class="acts3" style="margin-top:12px"><button class="mini" id="card-rotate" type="button">' + esc(t('card_rotate')) + '</button>' +
+    '<button class="mini dg" id="card-off">' + esc(st.cardOffAsk ? t('card_off_confirm') : t('card_off')) + '</button></div><p class="mut" style="margin:6px 0 0;font-size:13px">' + esc(t('card_rotate_note')) + '</p></div>';
+}
+/* Xem trước thẻ: thẻ đang hiện gì (Elo, trận, trận gần đây) + từng CLB có được tính không, thiếu điều kiện gì. */
+function cardPrevHtml() {
+  const P = st.cardPrev;
+  let h = '<div class="card keep-h" id="card-prev"><h2>' + esc(st.card && !st.card.enabled ? t('cp_will') : t('cp_h')) + '</h2>';
+  if (!P) return h + (st.cardPrevErr ? '<p class="mut">' + esc(t('cp_err')) + '</p>' : '<span class="spin"></span>' + esc(t('loading'))) + '</div>';
+  const c = P.card || {}, clubs = c.clubList || [];
+  h += '<p style="margin:4px 0;font-weight:700" id="cp-elo">' + esc(c.elo != null ? t('cp_elo', { e: c.elo + (c.pm ? ' ±' + c.pm : ''), t: tierName(c.tier) }) + (c.reliability ? ' · ' + t('conf_' + c.reliability) : '') : t('cp_none_elo')) + '</p>';
+  if (c.played) {
+    h += '<p style="margin:2px 0" id="cp-played">' + esc(t('cp_played', { n: c.played, w: c.won, p: Math.round(100 * c.won / c.played) })) + '</p>';
+    h += '<ul class="mlist">' + (c.recent || []).slice(0, 3).map(m => '<li><b class="' + (m.won ? 'w' : 'l') + '">' + esc(m.won ? t('win') : t('lose')) + '</b> ' +
+      esc((m.ptsFor ?? '') + '–' + (m.ptsAgainst ?? '')) + ' <span class="mut">' + esc(fmtDay(m.date)) + '</span></li>').join('') + '</ul>';
+  } else h += '<p class="mut" style="margin:2px 0" id="cp-played">' + esc(t('cp_nomatch')) + '</p>';
+  if (!clubs.length) h += '<p class="mut" id="cp-nolink">' + esc(t('cp_nolink')) + '</p>';
+  else {
+    h += '<p class="mut" style="margin:10px 0 2px">' + esc(t('cp_clubs')) + '</p>';
+    clubs.forEach(k => {
+      const miss = [];
+      if (!k.counted) {
+        if (!k.owner) miss.push(t('cp_need_owner'));
+        if (k.players < k.need.players) miss.push(t('cp_need_players', { n: k.players, k: k.need.players }));
+        if (k.days < k.need.days) miss.push(t('cp_need_days', { n: k.days, k: k.need.days }));
+      }
+      h += '<div class="club cp-club"><b>' + esc(k.name) + '</b> <span class="' + (k.counted ? '' : 'mut') + '">' + esc(k.counted ? t('cp_ok') : t('cp_wait')) + '</span>' +
+        (miss.length ? '<br><small class="mut">' + esc(miss.join(' · ')) + '</small>' : '') +
+        '<br><small>' + esc(k.elo != null ? t('cp_club_line', { e: k.elo, n: k.played, w: k.won }) : t('cp_club_noelo', { n: k.played, w: k.won })) + '</small></div>';
+    });
+    if (clubs.some(k => !k.counted)) h += '<p class="mut" style="margin:8px 0 0;font-size:13px">' + esc(t('cp_why', { k1: clubs[0].need.players, k2: clubs[0].need.days })) + '</p>';
+  }
+  return h + '<button class="mini" type="button" id="cp-history" style="margin-top:10px">' + esc(t('cp_history')) + '</button></div>';
+}
+/* ---------- Trận, giờ thi đấu, tiền sân theo tháng (chỉ VĐV xem) ---------- */
+function fmtCur(n, cur) {
+  const v = Number(n) || 0;
+  if (cur === 'JPY') return '¥' + Math.round(v).toLocaleString('ja-JP');
+  if (cur === 'USD') return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const d = String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'vi' ? '.' : ',');
+  const sg = v < 0 ? '-' : '';
+  return lang === 'en' ? sg + d + ' VND' : (lang === 'ja' ? sg + d + 'ドン' : sg + d + 'đ');
+}
+function fmtDur(min) {
+  const m = Math.max(0, Math.round(Number(min) || 0)), h = Math.floor(m / 60), r = m % 60;
+  if (!h) return t('pst_dur_m', { m: r });
+  return r ? t('pst_dur_hm', { h, m: r }) : t('pst_dur_h', { h });
+}
+function moneyText(list) {
+  return (list || []).filter(x => x.amount > 0).map(x => {
+    const due = Math.max(0, Math.round((x.amount - x.paid) * 100) / 100);
+    return t('pst_money', { a: fmtCur(x.amount, x.cur) }) + ' · ' + (due > 0 ? t('pst_due', { d: fmtCur(due, x.cur) }) : t('pst_paid', { p: fmtCur(x.paid, x.cur) }));
+  }).join(' · ');
+}
+const hasDue = list => (list || []).some(x => x.amount - x.paid > 0.004);
+async function loadPstats() {
+  if (st.pstBusy) return;
+  st.pstBusy = true;
+  const r = await callWithToken('/api/player/stats', { year: new Date().getFullYear() });
+  st.pstBusy = false; st.pstAt = Date.now();
+  if (r.status === 200 && r.json.ok) st.pst = r.json;
+  if (st.view === 'account' && ($('lv-card') || $('tab-matches'))) render();
+}
+/** Dải "Tháng này" dưới thẻ trình độ: trận · giờ thi đấu · tiền sân (đã trả / còn). */
+function pstStripHtml() {
+  const P = st.pst;
+  if (!P) return '';
+  const mk = localDay(0).slice(0, 7), m = P.months.find(x => x.m === mk);
+  if (!m || (!m.matches && !(m.money || []).length)) return '';
+  const money = moneyText(m.money);
+  return '<div class="pst" id="pst-month"><b>' + esc(t('pst_h', { m: Number(mk.slice(5)) })) + '</b>' +
+    '<div class="pst-l">' + esc(t('pst_play', { n: m.matches, d: fmtDur(m.minutes) })) + '</div>' +
+    (money ? '<div class="pst-l' + (hasDue(m.money) ? ' pst-due' : '') + '">' + esc(money) + '</div>' : '') + '</div>';
+}
+/** Cả năm theo tháng (tab Trận đấu). */
+function pstYearHtml() {
+  const P = st.pst;
+  if (!P) return '';
+  const mon = t('pst_mon'), months = P.months.filter(x => x.matches || (x.money || []).length).reverse();
+  let x = '<div class="pst pst-y" id="pst-year"><b>' + esc(t('pst_year_h', { y: P.year })) + '</b>';
+  if (!months.length) return x + '<p class="mut" style="margin:6px 0 0">' + esc(t('pst_none')) + '</p></div>';
+  x += '<div class="pst-tot">' + esc(t('pst_year_sum', { n: P.total.matches, d: fmtDur(P.total.minutes) })) + '</div>';
+  for (const tm of P.total.money || []) x += '<div class="pst-l">' + esc(t('pst_year_money', { a: fmtCur(tm.amount, tm.cur), p: fmtCur(tm.paid, tm.cur) })) + '</div>';
+  x += months.map(m => '<div class="pst-row"><span>' + esc(mon[Number(m.m.slice(5)) - 1]) + ' · ' + esc(t('pst_play', { n: m.matches, d: fmtDur(m.minutes) })) + '</span><span>' +
+    esc(moneyText(m.money) || t('pst_no_money')) + '</span></div>').join('');
+  return x + '<p class="mut" style="margin:8px 0 0;font-size:12.5px;line-height:1.45">' + esc(t('pst_note')) + '</p></div>';
+}
+async function loadCardPrev() {
+  if (st.cardPrevBusy) return;
+  st.cardPrevBusy = true;
+  const r = await callWithToken('/api/player/card', { action: 'preview' });
+  st.cardPrevBusy = false; st.cardPrevAt = Date.now();
+  if (r.status === 200 && r.json.ok) { st.cardPrev = { card: r.json.card || {} }; st.cardPrevErr = false; }
+  else st.cardPrevErr = true;
+  if (st.view === 'account' && ($('card-prev') || $('lv-card'))) render();
+}
+function drawCardQr() {
+  const el = $('card-qr');
+  if (!el || !st.card || !st.card.enabled) return;
+  const url = cardUrl();
+  const draw = () => { if (window.BPQR && $('card-qr')) $('card-qr').innerHTML = window.BPQR.svg(url, { size: 220, label: t('card_h') }); };
+  if (window.BPQR) { draw(); return; }
+  if (!document.getElementById('qr-js')) {
+    const sc = document.createElement('script'); sc.id = 'qr-js'; sc.src = 'qr.js'; sc.onload = draw; document.head.appendChild(sc);
+  } else document.getElementById('qr-js').addEventListener('load', draw);
+}
+async function loadCard() {
+  const r = await callWithToken('/api/player/card', { action: 'get' });
+  st.card = (r.status === 200 && r.json.ok) ? { enabled: !!r.json.enabled, token: r.json.token || '', displayName: r.json.displayName || '' } : { enabled: false };
+  if (st.view === 'account') render();
+}
+async function cardAction(action) {
+  const nameEl = $('card-name');
+  const body = { action };
+  if (action === 'enable') body.displayName = nameEl ? nameEl.value.trim() : '';
+  if ((action === 'enable') && !body.displayName) { st.cardMsg = t('err_NAME_REQUIRED_card'); st.cardOk = false; render(); return; }
+  st.cardBusy = true; st.cardMsg = ''; render();
+  const r = await callWithToken('/api/player/card', body);
+  st.cardBusy = false;
+  if (r.status === 200 && r.json.ok) {
+    const was = st.card && st.card.enabled;
+    st.card = { enabled: !!r.json.enabled, token: r.json.token || '', displayName: r.json.displayName || '' };
+    st.cardOk = true;
+    st.cardMsg = action === 'disable' ? t('card_turned_off') : (action === 'rotate' ? t('card_rotated') : (was ? t('card_saved') : ''));
+  } else {
+    st.cardOk = false;
+    st.cardMsg = r.json && r.json.code === 'NAME_REQUIRED' ? t('err_NAME_REQUIRED_card') : (r.status === 0 ? t('err_network') : srvErr(r));
+  }
+  render();
+}
+function copyCardLink() {
+  const url = cardUrl();
+  const done = () => { st.cardMsg = t('card_copied'); st.cardOk = true; render(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => { window.prompt('', url); });
+  else window.prompt('', url);
+}
+function sendCardLink() {
+  const url = cardUrl();
+  if (navigator.share) navigator.share({ title: 'BadminPass', text: t('card_h'), url }).catch(() => {});
+  else copyCardLink();
+}
+
+/* ---------- Trận tự ghi: đánh ở nơi không dùng app, đối thủ quét mã QR để xác nhận ---------- */
+function localDay(offset) {
+  const d = new Date(Date.now() - (offset || 0) * 86400000);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function confirmUrl(code) {
+  const base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://app.badminpass.com/';
+  return base + 'confirm.html#' + code;
+}
+function rememberSelfCode(code) {
+  try {
+    const a = JSON.parse(localStorage.getItem('bp_self_codes') || '[]') || [];
+    a.unshift(code);
+    localStorage.setItem('bp_self_codes', JSON.stringify(a.slice(0, 50)));
+  } catch (e) {}
+}
+function selfStatus(it) {
+  if (it.status === 'pending' && it.expired) return 'expired';
+  return it.status;
+}
+function selfHtml() {
+  const d = st.selfDraft || {};
+  const myName = d.me != null ? d.me : ((st.card && st.card.displayName) || (st.profile && st.profile.clubs[0] && st.profile.clubs[0].name) || '');
+  const inp = (id, label, val, extra) => '<label class="f" for="' + id + '">' + esc(t(label)) + '</label><input ' + (extra || 'type="text" maxlength="40"') + ' id="' + id + '" value="' + esc(val || '') + '">';
+  let h = '<div class="card" id="self-rec"><h2>' + esc(t('self_h')) + '</h2><p class="mut">' + esc(t('self_intro')) + '</p>';
+  if (st.selfMsg) h += '<div class="msg ' + (st.selfOk ? 'ok' : 'err') + '" id="self-msg">' + esc(st.selfMsg) + '</div>';
+  const show = st.self && st.self.items.find(x => x.id === st.selfShow);
+  if (show) {
+    h += '<div id="self-qr" style="display:flex;justify-content:center;background:#fff;border-radius:12px;padding:8px;margin:8px 0;min-height:236px"></div>' +
+      '<p class="mut" id="self-url" style="word-break:break-all;font-size:13px;margin:4px 0">' + esc(confirmUrl(show.code)) + '</p>' +
+      '<div class="row2"><button class="big sec" id="self-copy">' + esc(t('self_copy')) + '</button><button class="big" id="self-send">' + esc(t('self_send')) + '</button></div>';
+  }
+  h += '<form id="self-form" novalidate>' +
+    inp('self-date', 'self_date', d.date || localDay(0), 'type="date" min="' + localDay(7) + '" max="' + localDay(0) + '"') +
+    inp('self-place', 'self_place', d.place) + inp('self-me', 'self_me', myName) + inp('self-partner', 'self_partner', d.partner) +
+    inp('self-opp1', 'self_opp1', d.opp1) + inp('self-opp2', 'self_opp2', d.opp2) +
+    '<div class="row2"><div style="flex:1">' + inp('self-pf', 'self_pf', d.pf, 'type="number" inputmode="numeric" min="0" max="99"') + '</div>' +
+    '<div style="flex:1">' + inp('self-pa', 'self_pa', d.pa, 'type="number" inputmode="numeric" min="0" max="99"') + '</div></div>' +
+    '<button class="big" type="submit" id="self-save"' + (st.selfBusy ? ' disabled' : '') + '>' + esc(t('self_save')) + '</button></form>';
+  if (st.self && st.self.items.length) {
+    h += '<h2 style="margin-top:18px">' + esc(t('self_list')) + '</h2><ul class="mlist" id="self-list">' + st.self.items.map(it => {
+      const stt = selfStatus(it);
+      const teams = [it.me, it.partner].filter(Boolean).join(' & ') + ' – ' + [it.opp1, it.opp2].filter(Boolean).join(' & ');
+      return '<li data-id="' + esc(it.id) + '"><b class="' + (it.won ? 'w' : 'l') + '">' + esc(it.won ? t('win') : t('lose')) + '</b> ' + it.ptsFor + '–' + it.ptsAgainst +
+        ' <span class="mut">' + esc(fmtDay(it.date)) + (it.place ? ' · ' + esc(it.place) : '') + '</span> · <b class="st-' + stt + '">' + esc(t('st_' + stt)) + '</b><br><small>' + esc(teams) + '</small>' +
+        (stt === 'pending' ? '<br><button class="link" type="button" data-selfqr="' + esc(it.id) + '">' + esc(t('self_qr')) + '</button> · <button class="link mut" type="button" data-selfdel="' + esc(it.id) + '">' + esc(st.selfDelAsk === it.id ? t('self_del_confirm') : t('self_del')) + '</button>' : '') +
+        '</li>';
+    }).join('') + '</ul>';
+  }
+  return h + '</div>';
+}
+function keepSelfDraft() {
+  const v = id => ($(id) ? $(id).value : '');
+  if (!$('self-form')) return;
+  st.selfDraft = { date: v('self-date'), place: v('self-place'), me: v('self-me'), partner: v('self-partner'), opp1: v('self-opp1'), opp2: v('self-opp2'), pf: v('self-pf'), pa: v('self-pa') };
+}
+async function loadSelf() {
+  const r = await callWithToken('/api/player/self', { action: 'list' });
+  st.self = { items: (r.status === 200 && r.json.ok && r.json.items) || [] };
+  if (st.view === 'account') { keepSelfDraft(); render(); }
+}
+async function createSelf() {
+  keepSelfDraft();
+  const d = st.selfDraft;
+  const match = { date: d.date, place: d.place.trim(), me: d.me.trim(), partner: d.partner.trim(), opp1: d.opp1.trim(), opp2: d.opp2.trim(), ptsFor: d.pf === '' ? NaN : Number(d.pf), ptsAgainst: d.pa === '' ? NaN : Number(d.pa) };
+  st.selfMsg = ''; st.selfOk = false;
+  if (!match.me || !match.opp1) st.selfMsg = t('err_NAMES_REQUIRED');
+  else if (!!match.partner !== !!match.opp2) st.selfMsg = t('err_SIDES_MISMATCH');
+  else if (!Number.isInteger(match.ptsFor) || !Number.isInteger(match.ptsAgainst) || match.ptsFor === match.ptsAgainst) st.selfMsg = t('err_BAD_SCORE');
+  if (st.selfMsg) { render(); return; }
+  st.selfBusy = true; render();
+  const r = await callWithToken('/api/player/self', { action: 'create', match });
+  st.selfBusy = false;
+  if (r.status === 200 && r.json.ok) {
+    rememberSelfCode(r.json.item.code);
+    st.self = st.self || { items: [] };
+    st.self.items.unshift(r.json.item);
+    st.selfShow = r.json.item.id; st.selfOk = true; st.selfMsg = t('self_saved');
+    ['self-partner', 'self-opp1', 'self-opp2', 'self-pf', 'self-pa'].forEach(id => { if ($(id)) $(id).value = ''; });
+    st.selfDraft = { date: d.date, place: d.place, me: d.me, partner: '', opp1: '', opp2: '', pf: '', pa: '' };
+  } else {
+    st.selfMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : (r.status === 0 ? t('err_network') : srvErr(r));
+  }
+  render();
+}
+async function deleteSelf(id) {
+  keepSelfDraft();
+  if (st.selfDelAsk !== id) { st.selfDelAsk = id; render(); return; }
+  st.selfDelAsk = '';
+  const r = await callWithToken('/api/player/self', { action: 'delete', id });
+  if (r.status === 200 && r.json.ok) {
+    st.self.items = st.self.items.filter(x => x.id !== id);
+    if (st.selfShow === id) st.selfShow = '';
+    st.selfMsg = '';
+  } else { st.selfOk = false; st.selfMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : srvErr(r); }
+  render();
+}
+/* ---------- Trình độ tự đánh giá (VĐV tự do) ---------- */
+const TIER_KEYS = ['weak', 'avg', 'good', 'pro'];
+function tierName(k) { return ({ vi: { weak: 'Yếu', avg: 'Trung bình', good: 'Khá', pro: 'Giỏi' }, en: { weak: 'Beginner', avg: 'Average', good: 'Good', pro: 'Pro' }, ja: { weak: '初級', avg: '中級', good: '中上級', pro: '上級' } }[lang] || {})[k] || k; }
+function selfTierHtml() {
+  const cur = st.prefs ? st.prefs.selfTier : null;
+  return '<div class="card" id="self-tier"><h2>' + esc(t('st_h')) + '</h2><p class="mut">' + esc(t('st_intro')) + '</p>' +
+    '<select id="st-sel" aria-label="' + esc(t('st_h')) + '"><option value="">' + esc(t('st_none')) + '</option>' +
+    TIER_KEYS.map(k => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(tierName(k)) + '</option>').join('') + '</select>' +
+    (st.stMsg ? '<p class="mut" id="st-msg">' + esc(st.stMsg) + '</p>' : '') + '</div>';
+}
+async function loadPrefs() {
+  const r = await callWithToken('/api/player/prefs', { action: 'get' });
+  st.prefs = { selfTier: (r.status === 200 && r.json.ok) ? r.json.selfTier : null };
+  if (st.view === 'account') { keepSelfDraft(); render(); }
+}
+async function savePrefs(v) {
+  const r = await callWithToken('/api/player/prefs', { action: 'save', selfTier: v || null });
+  if (r.status === 200 && r.json.ok) { st.prefs = { selfTier: r.json.selfTier }; st.stMsg = t('st_saved'); keepSelfDraft(); render(); }
+}
+/* ---------- Trận đánh thêm ngoài giờ CLB ---------- */
+function checkinUrl(token) {
+  const base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://app.badminpass.com/';
+  return base + 'checkin.html#' + token;
+}
+function extraHtml() {
+  const clubs = (st.profile && st.profile.clubs) || [];
+  const items = (st.extra && st.extra.items) || [];
+  if (!clubs.length && !items.length) return '';
+  let h = '<div class="card" id="extra"><h2>' + esc(t('ex_h')) + '</h2><p class="mut">' + esc(t('ex_intro')) + '</p>';
+  if (st.exMsg) h += '<div class="msg ' + (st.exOk ? 'ok' : 'err') + '" id="ex-msg">' + esc(st.exMsg) + '</div>';
+  if (clubs.length) {
+    h += '<label class="f" for="ex-club">' + esc(t('ex_club')) + '</label><select id="ex-club">' + clubs.map(c => '<option value="' + esc(c.clubId) + '">' + esc(c.clubName) + '</option>').join('') + '</select>' +
+      '<label class="f" for="ex-size">' + esc(t('ex_size')) + '</label><select id="ex-size"><option value="4">' + esc(t('ex_doubles')) + '</option><option value="2">' + esc(t('ex_singles')) + '</option></select>' +
+      '<button class="big" id="ex-create" type="button">' + esc(t('ex_create')) + '</button>';
+  }
+  const show = items.find(x => x.id === st.exShow && x.token);
+  if (show) {
+    h += '<div id="ex-qr" style="display:flex;justify-content:center;background:#fff;border-radius:12px;padding:8px;margin:10px 0 4px;min-height:236px"></div>' +
+      '<p class="mut" style="font-size:13px;margin:4px 0">' + esc(t('ex_qr_hint')) + '</p><p class="mut" id="ex-url" style="word-break:break-all;font-size:13px;margin:4px 0">' + esc(checkinUrl(show.token)) + '</p>';
+  }
+  if (items.length) h += '<p style="margin:12px 0 4px"><button class="sec" id="ex-refresh" type="button">' + esc(t('ex_refresh')) + '</button></p>';
+  items.forEach(x => {
+    h += '<div class="ex-item" data-ex="' + esc(x.id) + '" style="border-top:1px solid var(--bd);padding:10px 0">' +
+      '<b>' + esc(x.a.join(' + ') || '…') + ' ' + esc(t('ex_vs')) + ' ' + esc(x.b.join(' + ') || '…') + '</b>' +
+      (x.sa !== null ? ' <span>· ' + esc(String(x.sa)) + '–' + esc(String(x.sb)) + '</span>' : '') +
+      '<br><small class="mut">' + esc(x.club) + ' · ' + esc(x.day) + ' · ' + esc(t('ex_st_' + x.status)) + '</small>';
+    const btns = [];
+    if (x.token && x.status === 'open') btns.push('<button class="sec" type="button" data-exqr="' + esc(x.id) + '">' + esc(t('ex_show_qr')) + '</button>');
+    if (x.canScore) {
+      h += '<div class="row2" style="margin-top:6px"><input type="number" min="0" max="99" inputmode="numeric" id="ex-sa-' + esc(x.id) + '" aria-label="A" value="' + (x.sa !== null ? esc(String(x.sa)) : '') + '">' +
+        '<input type="number" min="0" max="99" inputmode="numeric" id="ex-sb-' + esc(x.id) + '" aria-label="B" value="' + (x.sb !== null ? esc(String(x.sb)) : '') + '"></div>';
+      btns.push('<button type="button" data-exscore="' + esc(x.id) + '">' + esc(t('ex_save_score')) + '</button>');
+    }
+    if (x.canConfirm) {
+      btns.push('<button type="button" data-exconfirm="' + esc(x.id) + '">' + esc(t('ex_confirm')) + '</button>');
+      btns.push('<button class="sec" type="button" data-exdispute="' + esc(x.id) + '">' + esc(t('ex_dispute')) + '</button>');
+    }
+    if (x.creator && ['open', 'scored', 'disputed'].includes(x.status)) btns.push('<button class="sec" type="button" data-excancel="' + esc(x.id) + '">' + esc(t('ex_cancel')) + '</button>');
+    if (btns.length) h += '<div class="row2" style="margin-top:6px;flex-wrap:wrap">' + btns.join('') + '</div>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+async function loadExtra() {
+  const r = await callWithToken('/api/player/extra', { action: 'list' });
+  st.extra = { items: (r.status === 200 && r.json.ok && r.json.items) || [] };
+  if (st.view === 'account') { keepSelfDraft(); render(); }
+}
+async function extraAction(action, extra) {
+  st.exMsg = ''; st.exOk = false;
+  const r = await callWithToken('/api/player/extra', Object.assign({ action }, extra || {}));
+  if (!(r.status === 200 && r.json.ok)) { st.exMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : (r.status === 0 ? t('err_network') : srvErr(r)); keepSelfDraft(); render(); return null; }
+  return r.json;
+}
+async function createExtra() {
+  const d = new Date(Date.now() - 4 * 3600000).toLocaleDateString('en-CA');
+  const j = await extraAction('create', { clubId: $('ex-club').value, size: Number($('ex-size').value), day: d });
+  if (!j) return;
+  st.exShow = j.id;
+  await loadExtra();
+}
+function drawQrInto(elId, url, label) {
+  const draw = () => { const el = $(elId); if (window.BPQR && el) el.innerHTML = window.BPQR.svg(url, { size: 220, label }); };
+  if (!$(elId)) return;
+  if (window.BPQR) { draw(); return; }
+  let sc = document.getElementById('qr-js');
+  if (!sc) { sc = document.createElement('script'); sc.id = 'qr-js'; sc.src = 'qr.js'; document.head.appendChild(sc); }
+  sc.addEventListener('load', draw);
+}
+function shareUrlOrCopy(url, title, msgKey, setMsg2) {
+  if (navigator.share) { navigator.share({ title: 'BadminPass', text: title, url }).catch(() => {}); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(setMsg2, () => window.prompt('', url));
+  else window.prompt('', url);
+}
+async function loadProfile() {
+  const r = await callWithToken('/api/player/me');
+  if (r.status === 200 && r.json.ok) { st.profile = { clubs: r.json.clubs || [], requests: r.json.requests || [] }; st.avatar = r.json.avatar || null; st.staff = !!r.json.staff; }
+  else st.profile = { clubs: [], requests: [] };
+  if (st.view === 'account') render();
+  if (!st.card) loadCard();
+  if (!st.self) loadSelf();
+  if (!st.extra) loadExtra();
+  if (!st.prefs) loadPrefs();
+  if (!st.msgs) loadMsgs();
+  if (!st.billsLoaded) loadBillCount();
+  if (!st.tinvLoaded) loadTinvCount();
+  if (st.lk && !st.lkInfo) loadLinkPeek();
+  loadHist(true);
+}
+
+/* ---------- Tiền sân: CLB gửi tiền buổi, VĐV quét VietQR / báo "Tôi đã chuyển" ----------
+ * Thư viện (qr.js, vietqr.js, bills-player.js) chỉ tải khi mở mục Tiền sân. Số khoản chưa nộp lấy nhẹ từ máy chủ. */
+const libsLoading = {};
+function loadScriptOnce(src) {
+  if (!libsLoading[src]) libsLoading[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.async = true;
+    s.onload = () => res(); s.onerror = () => { delete libsLoading[src]; rej(new Error('load ' + src)); };
+    document.head.appendChild(s);
+  });
+  return libsLoading[src];
+}
+function setBillCount(items) {
+  st.billsLoaded = true;
+  st.billsN = items.length;
+  st.billsDue = items.filter(x => x && x.status === 'due').length;
+  st.billsWait = items.filter(x => x && x.status === 'reported').length;
+}
+// Tóm tắt trên tiêu đề mục: còn nợ → "N chưa nộp"; đã báo chuyển → "chờ CLB xác nhận"; hết → "đã nộp đủ"
+function billSum() {
+  if (st.billsDue) return t('sum_due', { n: st.billsDue });
+  if (st.billsWait) return t('sum_bills_wait');
+  return st.billsN ? t('sum_bills_ok') : '';
+}
+async function loadBillCount() {
+  st.billsLoaded = true;
+  const r = await callWithToken('/api/player/bills', { action: 'list' });
+  if (r.status === 200 && r.json && r.json.ok) {
+    const before = [st.billsN, st.billsDue, st.billsWait].join();
+    setBillCount(Array.isArray(r.json.items) ? r.json.items : []);
+    // chỉ vẽ lại khi số liệu đổi (tránh vẽ lại giữa chừng khi VĐV đang thao tác mục khác)
+    if (st.view === 'account' && [st.billsN, st.billsDue, st.billsWait].join() !== before) render();
+  }
+}
+let billsMounting = false;
+async function mountBills() {
+  const el = $('bp-bills');
+  if (!el || billsMounting) return;
+  if (!window.BPBillsPlayer || !window.BPVietQR || !window.BPQR) {
+    el.innerHTML = '<div class="card"><span class="spin"></span>' + esc(t('loading')) + '</div>';
+    billsMounting = true;
+    try { await Promise.all([loadScriptOnce('qr.js'), loadScriptOnce('vietqr.js'), loadScriptOnce('bills-player.js')]); }
+    catch (e) {
+      billsMounting = false;
+      const e2 = $('bp-bills');
+      if (e2) {
+        e2.innerHTML = '<div class="msg err">' + esc(t('bills_load_err')) + '</div><button type="button" class="mini" id="bills-retry">' + esc(t('retry_btn')) + '</button>';
+        const b = $('bills-retry'); if (b) b.addEventListener('click', () => mountBills());
+      }
+      return;
+    }
+    billsMounting = false;
+  }
+  const el2 = $('bp-bills');
+  if (!el2) return;
+  window.BPBillsPlayer.render(el2, {
+    lang, call: (path, body) => callWithToken(path, body), qr: window.BPQR, vietqr: window.BPVietQR,
+    onCount: () => {
+      if (typeof window.BPBillsPlayer.getItems === 'function') setBillCount(window.BPBillsPlayer.getItems());
+      refreshCounts();
+    }
+  });
+}
+/* ---------- Giải đấu: lời mời giải nội bộ CLB (tinvite-ui.js) + giải tháng (league-ui.js), tải khi mở mục ---------- */
+async function loadTinvCount() {
+  st.tinvLoaded = true;
+  const r = await callWithToken('/api/player/tour-invites', { action: 'list' });
+  if (r.status === 200 && r.json && r.json.ok) {
+    st.tinvN = (r.json.invites || []).filter(x => x.status === 'pending' && x.canAnswer !== false).length;
+    if (st.tinvN && st.view === 'account') render();
+  }
+}
+let tourMounting = false;
+async function mountTour() {
+  if (tourMounting || !$('bp-tinv')) return;
+  if (!window.BPTourInvite || !window.BPLeague) {
+    tourMounting = true;
+    try { await Promise.all([loadScriptOnce('tinvite-ui.js'), loadScriptOnce('league-ui.js')]); } catch (e) { tourMounting = false; return; }
+    tourMounting = false;
+  }
+  const a = $('bp-tinv'), b = $('bp-league');
+  if (a) window.BPTourInvite.playerCard(a, { lang, call: (path, body) => callWithToken(path, body),
+    onCount: n => { st.tinvN = Number(n) || 0; refreshCounts(); } });
+  if (b) window.BPLeague.playerCard(b, { lang, call: (path, body) => callWithToken(path, body) });
+}
+/* Thẻ 🔔 Thông báo và 🖼️ Ảnh đại diện: giữ nguyên một khung qua các lần vẽ lại trang (không gọi lại máy chủ mỗi lần vẽ) */
+const keepHosts = {};
+function toastMsg(m) {
+  let el = $('acct-toast');
+  if (!el) { el = document.createElement('div'); el.id = 'acct-toast'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92%;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:200;text-align:center'; document.body.appendChild(el); }
+  el.textContent = String(m || ''); el.style.display = 'block';
+  clearTimeout(toastMsg._t); toastMsg._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+async function keepMount(id, file, mount, globalName) {
+  const ph = $(id);
+  if (!ph) return;
+  const h = keepHosts[id];
+  if (h && h.lang === lang) { if (ph !== h.el) ph.replaceWith(h.el); return; }
+  if (h && h.loading) return;
+  keepHosts[id] = { loading: true };
+  const fail = el => { delete keepHosts[id]; if (el) el.innerHTML = '<p class="mut" style="margin:0">' + esc(t('err_network')) + '</p>'; };
+  try { await loadScriptOnce(file); } catch (e) { fail($(id)); return; }
+  const ph2 = $(id);
+  if (!ph2) { delete keepHosts[id]; return; }
+  // Tệp tải về nhưng không chạy được (bộ nhớ đệm cũ, mạng trả trang lỗi): báo nhẹ, không làm hỏng trang
+  if (globalName && !window[globalName]) { fail(ph2); return; }
+  const el = document.createElement('div'); el.id = id;
+  ph2.replaceWith(el);
+  keepHosts[id] = { el, lang };
+  try { mount(el); } catch (e) { fail(el); }
+}
+function afterAccountRender() {
+  // Mở mục 🪪: tải xem trước thẻ (tải lại nếu đã quá 1 phút: CLB vừa ghi thêm trận)
+  if (($('card-prev') || $('lv-card')) && !st.cardPrevBusy && (!st.cardPrevAt || Date.now() - st.cardPrevAt > 60000)) loadCardPrev();
+  if (($('tab-home') || $('tab-matches')) && !st.histBusy && (!st.histAt || Date.now() - st.histAt > 60000)) loadHist();
+  if (($('lv-card') || $('tab-matches')) && !st.pstBusy && (!st.pstAt || Date.now() - st.pstAt > 60000)) loadPstats();
+  const lq = $('lv-qr');
+  if (lq && st.card && st.card.enabled) {
+    const drawLv = () => { if (window.BPQR && $('lv-qr')) $('lv-qr').innerHTML = window.BPQR.svg(cardUrl(), { size: 96 }); };
+    if (window.BPQR) drawLv(); else loadScriptOnce('qr.js').then(drawLv, () => {});
+  }
+  const ins = $('bp-install');
+  if (ins && window.BPInstall) { try { window.BPInstall.card(ins, { lang }); } catch (e) {} }
+  if ($('bp-bills')) mountBills();
+  if ($('bp-tinv')) mountTour();
+  if ($('bp-push')) keepMount('bp-push', 'push-ui.js', el => window.BPPush.card(el, {
+    lang, isStaff: !!st.staff, api: (path, body) => callWithToken(path, body), toast: toastMsg }), 'BPPush');
+  if ($('bp-avatar')) keepMount('bp-avatar', 'avatar-ui.js', el => window.BPAvatar.card(el, {
+    lang, name: (st.profile && st.profile.clubs[0] && st.profile.clubs[0].name) || (user && user.displayName) || '',
+    api: (path, body) => callWithToken(path, body), toast: toastMsg,
+    onChange: url => { st.avatar = url || null; } }), 'BPAvatar');
+}
+async function openScan() {
+  try { await loadScriptOnce('scan.js'); } catch (e) { setMsg(t('err_network')); render(); return; }
+  window.BPScan.open({ lang, onResult: url => { location.href = url; } });
+}
+async function sendJoin() {
+  const clubId = st.joinPid ? '' : (st.joinClub || normalizeClubId($('join-club').value)), name = $('join-name').value.trim();
+  st.joinMsg = ''; st.joinOk = false;
+  if (!clubId && !st.joinPid) { st.joinMsg = t('err_CLUB_NOT_FOUND'); render(); return; }
+  if (!name) { st.joinMsg = t('err_NAME_REQUIRED'); render(); return; }
+  const r = await callWithToken('/api/player/join-request', st.joinPid ? { pid: st.joinPid, name } : { clubId, name });
+  if (r.status === 200 && r.json.ok) { st.joinPid = ''; st.joinClub = ''; }
+  if (r.status === 200 && r.json.ok) { st.joinMsg = t('join_sent', { club: r.json.clubName }); st.joinOk = true; await loadProfile(); }
+  else { st.joinMsg = (r.json && T.vi['err_' + r.json.code]) ? t('err_' + r.json.code) : (r.status === 0 ? t('err_network') : srvErr(r)); render(); }
+}
+async function leaveClub(cid) {
+  if (st.leaveAsk !== cid) { st.leaveAsk = cid; render(); return; }
+  st.leaveAsk = '';
+  await callWithToken('/api/player/leave', { clubId: cid });
+  await loadProfile();
+}
+
+function bind() {
+  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  on('join-form', 'submit', e => { e.preventDefault(); sendJoin(); });
+  on('scan-btn', 'click', openScan);
+  const nav = fn => { keepSelfDraft(); keepMsgDrafts(); fn(); render(); };
+  const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    nav(() => { st.atab = b.dataset.tab; st.sub = ''; try { localStorage.setItem('bp_acct_tab', st.atab); } catch (e) {} }); top();
+    if (st.atab === 'inbox') markMsgsRead();
+  }));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+    nav(() => { goKey(b.dataset.go); if (b.dataset.join) st.joinOpen = true; }); top();
+    if (st.atab === 'inbox') markMsgsRead();
+  }));
+  document.querySelectorAll('[data-ib]').forEach(b => b.addEventListener('click', () => { nav(() => { st.ibox = b.dataset.ib; }); markMsgsRead(); }));
+  document.querySelectorAll('[data-hf]').forEach(b => b.addEventListener('click', () => nav(() => { st.hf = b.dataset.hf; })));
+  document.querySelectorAll('[data-hp]').forEach(b => b.addEventListener('click', () => nav(() => { st.hp = b.dataset.hp; })));
+  document.querySelectorAll('[data-hc]').forEach(b => b.addEventListener('click', () => nav(() => { st.hc = Number(b.dataset.hc) || 0; })));
+  document.querySelectorAll('[data-dayt]').forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset.dayt;
+    if (d === localDay(0) || d === localDay(1)) return;      // hôm nay, hôm qua luôn mở
+    nav(() => { st.dayOpen[d] = !st.dayOpen[d]; });
+  }));
+  on('days-more', 'click', () => nav(() => { st.dayLim = (st.dayLim || 10) + 15; }));
+  on('lv-share', 'click', sendCardLink);
+  on('cp-history', 'click', () => window.__acctGo('matches'));
+  on('lk-yes', 'click', acceptLink);
+  on('join-more', 'click', () => { keepSelfDraft(); keepMsgDrafts(); st.joinOpen = true; render(); const n = $('join-club'); if (n) n.focus(); });
+  on('lk-no', 'click', () => { st.lk = ''; st.lkOk = false; st.lkMsg = t('lk_skip'); dropLkParam(); render(); });
+  document.querySelectorAll('[data-msgsend]').forEach(b => b.addEventListener('click', () => sendMsg(b.dataset.msgsend)));
+  if ((st.joinPid || st.joinClub) && !st.joinScrolled && $('join-name')) {
+    st.joinScrolled = true;
+    setTimeout(() => { const j = $('join'); if (j && j.scrollIntoView) j.scrollIntoView({ block: 'center' }); const n = $('join-name'); if (n) n.focus(); }, 50);
+  }
+  on('card-enable', 'click', () => cardAction('enable'));
+  on('card-save', 'click', () => cardAction('enable'));
+  on('card-rotate', 'click', () => cardAction('rotate'));
+  on('card-off', 'click', () => { if (!st.cardOffAsk) { st.cardOffAsk = true; render(); return; } st.cardOffAsk = false; cardAction('disable'); });
+  on('card-copy', 'click', copyCardLink);
+  on('card-send', 'click', sendCardLink);
+  drawCardQr();
+  on('self-form', 'submit', e => { e.preventDefault(); createSelf(); });
+  document.querySelectorAll('[data-selfqr]').forEach(b => b.addEventListener('click', () => { keepSelfDraft(); st.selfShow = st.selfShow === b.dataset.selfqr ? '' : b.dataset.selfqr; st.selfMsg = ''; render(); }));
+  document.querySelectorAll('[data-selfdel]').forEach(b => b.addEventListener('click', () => deleteSelf(b.dataset.selfdel)));
+  const shown = st.self && st.self.items.find(x => x.id === st.selfShow);
+  if (shown) {
+    drawQrInto('self-qr', confirmUrl(shown.code), t('self_h'));
+    on('self-copy', 'click', () => { const u = confirmUrl(shown.code); const ok = () => { keepSelfDraft(); st.selfMsg = t('card_copied'); st.selfOk = true; render(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, () => window.prompt('', u)); else window.prompt('', u); });
+    on('self-send', 'click', () => shareUrlOrCopy(confirmUrl(shown.code), t('self_h'), 'card_copied', () => { keepSelfDraft(); st.selfMsg = t('card_copied'); st.selfOk = true; render(); }));
+  }
+  on('st-sel', 'change', e => savePrefs(e.target.value));
+  on('ex-create', 'click', createExtra);
+  on('ex-refresh', 'click', loadExtra);
+  document.querySelectorAll('[data-exqr]').forEach(b => b.addEventListener('click', () => { keepSelfDraft(); st.exShow = st.exShow === b.dataset.exqr ? '' : b.dataset.exqr; render(); }));
+  document.querySelectorAll('[data-exscore]').forEach(b => b.addEventListener('click', async () => {
+    const id = b.dataset.exscore, sa = $('ex-sa-' + id).value, sb = $('ex-sb-' + id).value;
+    if (await extraAction('score', { id, sa: sa === '' ? NaN : Number(sa), sb: sb === '' ? NaN : Number(sb) })) loadExtra();
+  }));
+  document.querySelectorAll('[data-exconfirm]').forEach(b => b.addEventListener('click', async () => { if (await extraAction('confirm', { id: b.dataset.exconfirm })) loadExtra(); }));
+  document.querySelectorAll('[data-exdispute]').forEach(b => b.addEventListener('click', async () => { if (await extraAction('dispute', { id: b.dataset.exdispute })) loadExtra(); }));
+  document.querySelectorAll('[data-excancel]').forEach(b => b.addEventListener('click', async () => { if (await extraAction('cancel', { id: b.dataset.excancel })) { st.exShow = ''; loadExtra(); } }));
+  const exShown = st.extra && st.extra.items.find(x => x.id === st.exShow && x.token);
+  if (exShown) drawQrInto('ex-qr', checkinUrl(exShown.token), t('ex_h'));
+  document.querySelectorAll('[data-leave]').forEach(b => b.addEventListener('click', () => leaveClub(b.dataset.leave)));
+  on('retry', 'click', () => { setMsg(''); auth ? refresh() : start(); });
+  on('google-btn', 'click', googleSignIn);
+  on('tab-in', 'click', () => { keepFields(); st.tab = 'in'; setMsg(''); render(); });
+  on('tab-up', 'click', () => { keepFields(); st.tab = 'up'; setMsg(''); render(); });
+  on('pw-toggle', 'click', () => { keepFields(); st.showPw = !st.showPw; render(); $('pw-in').focus(); });
+  on('email-form', 'submit', e => { e.preventDefault(); emailSubmit(); });
+  on('forgot', 'click', forgot);
+  on('verify-done', 'click', verifyDone);
+  on('verify-resend', 'click', resendVerify);
+  on('signout', 'click', doSignOut);
+  on('decline', 'click', doDecline);
+  on('delete-btn', 'click', () => { st.delAsk = true; setMsg(''); render(); });
+  on('del-cancel', 'click', () => { st.delAsk = false; render(); });
+  on('del-yes', 'click', doDelete);
+  const upd = () => {
+    const b = $('create-btn'); if (!b) return;
+    const ok = (!$('age16') || $('age16').checked) && $('agree').checked && (!TURNSTILE_SITE_KEY || st.consentUpdate || !!st.tsToken) && !st.busy;
+    b.disabled = !ok;
+  };
+  on('age16', 'change', upd); on('agree', 'change', upd);
+  on('create-btn', 'click', createAccount);
+  if ($('ts')) renderTurnstile(upd);
+  upd();
+}
+
+function keepFields() {
+  if ($('email-in')) st.email = $('email-in').value.trim();
+  if ($('pw-in')) st.pw = $('pw-in').value;
+}
+
+/* ---------- Turnstile (chỉ khi đã đặt khoá) ---------- */
+let tsLoading = null;
+function renderTurnstile(onToken) {
+  st.tsToken = '';
+  const el = $('ts');
+  el.innerHTML = '<span class="mut">' + esc(t('ts_wait')) + '</span>';
+  if (!tsLoading) {
+    tsLoading = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+  tsLoading.then(() => {
+    if (!$('ts')) return;
+    $('ts').innerHTML = '';
+    window.turnstile.render('#ts', {
+      sitekey: TURNSTILE_SITE_KEY, language: lang,
+      callback: tok => { st.tsToken = tok; onToken(); },
+      'expired-callback': () => { st.tsToken = ''; onToken(); },
+      'error-callback': () => { st.tsToken = ''; onToken(); }
+    });
+  }).catch(() => { setMsg(t('err_turnstile')); render(); });
+}
+
+/* ---------- lỗi ---------- */
+function fbErr(e) {
+  const code = (e && e.code) || '';
+  const map = {
+    'auth/invalid-email': 'err_email_invalid', 'auth/missing-email': 'err_email_invalid',
+    'auth/invalid-credential': 'err_bad_login', 'auth/wrong-password': 'err_bad_login', 'auth/user-not-found': 'err_bad_login',
+    'auth/invalid-login-credentials': 'err_bad_login', 'auth/missing-password': 'err_bad_login',
+    'auth/email-already-in-use': 'err_email_used', 'auth/weak-password': 'err_weak', 'auth/password-does-not-meet-requirements': 'err_weak',
+    'auth/too-many-requests': 'err_too_many', 'auth/network-request-failed': 'err_network', 'auth/user-disabled': 'err_disabled',
+    'auth/account-exists-with-different-credential': 'err_other_method'
+  };
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') return '';
+  if (map[code]) return t(map[code]);
+  if (/unauthorized-domain|operation-not-allowed|invalid-api-key|configuration-not-found|api-key-not-valid|admin-restricted-operation/.test(code)) return t('err_config', { code: code.replace('auth/', '') });
+  return t('err_generic', { code: (code || (e && e.message) || '?').replace('auth/', '') });
+}
+
+function srvErr(r) {
+  const j = r.json || {};
+  if (j.code === 'TOO_MANY_ATTEMPTS') return t('err_too_many_min', { m: Math.max(1, Math.ceil((j.retryAfter || 60) / 60)) });
+  if (j.code === 'TOO_MANY_ACCOUNTS') return t('err_too_many_accounts');
+  if (j.code === 'TURNSTILE_FAILED') return t('err_turnstile');
+  if (j.code === 'AUTH_UNAVAILABLE') return t('err_unavailable');
+  return t('err_generic', { code: j.code || ('HTTP ' + r.status) });
+}
+
+/* ---------- máy chủ BadminPass ---------- */
+async function api(path, body) {
+  let res;
+  try {
+    res = await fetch(API_BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch (e) {
+    return { status: 0, json: { code: 'NETWORK' } };
+  }
+  let json = {};
+  try { json = await res.json(); } catch (e) {}
+  return { status: res.status, json };
+}
+
+async function callWithToken(path, extra, retried) {
+  if (!user) return { status: 401, json: { code: 'SIGNED_OUT' } };
+  const idToken = await user.getIdToken(!!retried);
+  const r = await api(path, Object.assign({ idToken }, extra || {}));
+  if (!retried && r.json && r.json.code === 'TOKEN_EXPIRED') return callWithToken(path, extra, true);
+  return r;
+}
+
+/* ---------- luồng chính ---------- */
+const isPassword = u => !!(u && u.providerData && u.providerData.some(p => p.providerId === 'password')) && !(u.providerData || []).some(p => p.providerId === 'google.com');
+
+async function refresh() {
+  if (!user) { st.view = 'signin'; st.busy = false; render(); return; }
+  if (isPassword(user) && !user.emailVerified) { st.view = 'verify'; st.busy = false; render(); return; }
+  st.view = 'loading'; render();
+  const r = await callWithToken('/api/account/session', { cv: CONSENT_VERSION });
+  st.busy = false;
+  if (r.status === 200 && r.json.ok) {
+    st.account = r.json.account;
+    if (!r.json.account.consentCurrent) { st.view = 'consent'; st.consentUpdate = true; }
+    else { st.view = 'account'; if (goBackToApp()) return; loadProfile(); }
+  } else if (r.json.code === 'ACCOUNT_NOT_FOUND') {
+    st.view = 'consent'; st.consentUpdate = false;
+  } else if (r.json.code === 'EMAIL_NOT_VERIFIED') {
+    st.view = 'verify';
+  } else {
+    setMsg(r.status === 0 ? t('err_network') : srvErr(r)); st.view = 'error';
+  }
+  render();
+}
+
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+
+async function googleSignIn() {
+  setMsg(''); st.busy = true; render();
+  const provider = new FB.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    // App đã thêm ra màn hình chính (iPhone): cửa sổ bật lên không chạy → chuyển trang
+    if (isStandalone()) { await FB.signInWithRedirect(auth, provider); return; }
+    await FB.signInWithPopup(auth, provider);
+  } catch (e) {
+    if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+      try { await FB.signInWithRedirect(auth, provider); return; } catch (e2) { e = e2; }
+    }
+    st.busy = false; setMsg(fbErr(e)); render();
+  }
+}
+
+async function emailSubmit() {
+  keepFields(); setMsg('');
+  const email = st.email, pw = st.pw;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg(t('err_email_invalid')); render(); return; }
+  if (st.tab === 'up' && pw.length < PW_MIN) { setMsg(t('err_weak')); render(); return; }
+  st.busy = true; render();
+  try {
+    if (st.tab === 'up') {
+      const cred = await FB.createUserWithEmailAndPassword(auth, email, pw);
+      await FB.sendEmailVerification(cred.user, { url: location.origin + '/account.html' });
+      st.resendAt = Date.now() + 60000;
+      tickResend();
+    } else {
+      await FB.signInWithEmailAndPassword(auth, email, pw);
+    }
+    st.pw = '';
+    // onAuthStateChanged sẽ gọi refresh()
+  } catch (e) {
+    st.busy = false; setMsg(fbErr(e)); render();
+  }
+}
+
+async function forgot() {
+  keepFields(); setMsg('');
+  if (!st.email) { setMsg(t('need_email')); render(); $('email-in').focus(); return; }
+  try {
+    await FB.sendPasswordResetEmail(auth, st.email, { url: location.origin + '/account.html' });
+    setMsg(t('reset_sent'), 'ok');
+  } catch (e) {
+    // Không cho biết email có tài khoản hay không
+    setMsg(e && e.code === 'auth/user-not-found' ? t('reset_sent') : fbErr(e), e && e.code === 'auth/user-not-found' ? 'ok' : 'err');
+  }
+  render();
+}
+
+let resendTimer = null;
+function tickResend() {
+  clearInterval(resendTimer);
+  resendTimer = setInterval(() => {
+    if (st.view === 'verify' && $('verify-resend')) render();
+    if (Date.now() >= st.resendAt) clearInterval(resendTimer);
+  }, 1000);
+}
+
+async function verifyDone() {
+  setMsg(''); st.busy = true; render();
+  try {
+    await FB.reload(user);
+    user = auth.currentUser;
+    if (!user.emailVerified) { st.busy = false; setMsg(t('verify_not_yet')); render(); return; }
+    await user.getIdToken(true);     // mã đăng nhập mới mang email_verified = true
+    await refresh();
+  } catch (e) { st.busy = false; setMsg(fbErr(e)); render(); }
+}
+
+async function resendVerify() {
+  setMsg('');
+  try {
+    await FB.sendEmailVerification(user, { url: location.origin + '/account.html' });
+    st.resendAt = Date.now() + 60000; tickResend();
+    setMsg(t('verify_sent'), 'ok');
+  } catch (e) { setMsg(fbErr(e)); }
+  render();
+}
+
+async function createAccount() {
+  const tsToken = st.tsToken;     // lấy trước: vẽ lại màn hình sẽ tạo khung Turnstile mới (mã cũ dùng một lần)
+  setMsg(''); st.busy = true; render();
+  const consent = st.consentUpdate
+    ? { version: CONSENT_VERSION, privacy: true }
+    : { version: CONSENT_VERSION, privacy: true, age16: true };
+  const r = await callWithToken('/api/account/session', { consent, cv: CONSENT_VERSION, turnstile: tsToken || undefined });
+  st.busy = false;
+  if (r.status === 200 && r.json.ok) {
+    st.account = r.json.account; st.view = 'account'; st.consentUpdate = false;
+    if (goBackToApp()) return;
+    loadProfile();
+  }
+  else { setMsg(r.status === 0 ? t('err_network') : srvErr(r)); st.view = 'consent'; }
+  render();
+}
+
+async function doDecline() {
+  setMsg(''); st.busy = true; render();
+  try {
+    await FB.deleteUser(user);
+    st.busy = false; st.tab = 'in'; st.pw = '';
+    setMsg(t('declined'), 'ok'); st.view = 'signin'; render();
+  } catch (e) {
+    st.busy = false;
+    await signOutQuiet();
+    setMsg(e && e.code === 'auth/requires-recent-login' ? t('reauth') : fbErr(e));
+    st.view = 'signin'; render();
+  }
+}
+
+async function signOutQuiet() { try { await FB.signOut(auth); } catch (e) {} }
+
+async function doSignOut() {
+  setMsg(''); st.delAsk = false; st.account = null; st.tab = 'in'; st.pw = '';
+  await signOutQuiet();
+}
+
+async function doDelete() {
+  setMsg(''); st.busy = true; render();
+  const r = await callWithToken('/api/account/delete');
+  if (r.status === 0) { st.busy = false; setMsg(t('err_network')); render(); return; }
+  if (r.json.code === 'REAUTH_REQUIRED') {
+    st.busy = false; st.delAsk = false;
+    await signOutQuiet();
+    setMsg(t('reauth')); st.view = 'signin'; render(); return;
+  }
+  if (!(r.status === 200 && r.json.ok)) { st.busy = false; setMsg(srvErr(r)); render(); return; }
+  try {
+    await FB.deleteUser(user);
+    st.delAsk = false; st.busy = false; st.account = null; st.tab = 'in'; st.pw = '';
+    setMsg(t('deleted'), 'ok'); st.view = 'signin'; render();
+  } catch (e) {
+    st.busy = false; st.delAsk = false;
+    await signOutQuiet();
+    setMsg(e && e.code === 'auth/requires-recent-login' ? t('reauth') : fbErr(e));
+    st.view = 'signin'; render();
+  }
+}
+
+/* ---------- khởi động ---------- */
+// Cài BadminPass ra màn hình chính (biểu tượng riêng cho VĐV) + bộ nhớ đệm để mở nhanh khi mạng yếu
+try { if (window.BPInstall) window.BPInstall.listen(); } catch (e) {}
+if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+async function start() {
+  st.view = 'loading'; render();
+  try {
+    const [appMod, authMod] = await Promise.all([import(FIREBASE_SDK + 'firebase-app.js'), import(FIREBASE_SDK + 'firebase-auth.js')]);
+    FB = Object.assign({}, appMod, authMod);
+  } catch (e) {
+    st.view = 'loadfail'; render(); return;
+  }
+  if (!auth) {
+    const app = FB.initializeApp(FIREBASE_CONFIG);
+    auth = FB.getAuth(app);
+    auth.languageCode = lang;
+    FB.getRedirectResult(auth).catch(e => { const m = fbErr(e); if (m) { setMsg(m); render(); } });
+    FB.onAuthStateChanged(auth, u => {
+      user = u;
+      try { if (u) localStorage.setItem('bp_acct', '1'); else localStorage.removeItem('bp_acct'); } catch (e) {}
+      if (!u) { st.profile = null; st.card = null; st.cardMsg = ""; st.cardOffAsk = false; st.self = null; st.selfMsg = ""; st.selfShow = ""; st.selfDraft = null; st.extra = null; st.exMsg = ""; st.exShow = ""; st.prefs = null; st.stMsg = ""; }
+      if (u) setMsg('');        // khi đăng xuất thì giữ thông báo ("đã xoá", "đăng nhập lại")
+      st.delAsk = false;
+      refresh();
+    });
+  }
+}
+
+if (st.goParam) goKey(st.goParam);
+setLang(lang, false);
+start();
+</script>
+</body>
+</html>
