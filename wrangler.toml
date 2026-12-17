@@ -1,0 +1,36 @@
+name = "badminton-club-sync"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+preview_urls = false
+workers_dev = true         # giữ địa chỉ cũ badminton-club-sync.touanfamu.workers.dev trong thời gian chuyển
+
+[[d1_databases]]
+binding = "DB"
+database_name = "badminton_db"
+database_id = "c3abb963-63d3-4d1d-8c16-f9f52f554a23"
+
+# Ảnh đại diện VĐV: cơ sở dữ liệu D1 RIÊNG (không lẫn với dữ liệu CLB). Tạo 1 lần:
+#   npx wrangler d1 create badminpass-avatars
+# rồi bỏ dấu # ở 4 dòng dưới và dán database_id vừa được in ra. Chưa làm bước này thì tính năng ảnh tự tắt.
+ [[d1_databases]]
+ binding = "AVATARS"
+ database_name = "badminpass-avatars"
+ database_id = "49c3dabc-4f62-4868-9d70-8f51dbf8ca0e"
+
+# Mỗi 5 phút: gửi nốt thông báo đẩy đang chờ, dọn hàng đợi cũ (gói miễn phí cho phép)
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Địa chỉ riêng của máy chủ đồng bộ (địa chỉ workers.dev cũ vẫn chạy song song)
+[[routes]]
+pattern = "api.badminpass.com"
+custom_domain = true
+
+[[durable_objects.bindings]]
+name = "CLUB_HUB"
+class_name = "ClubHub"
+
+[[migrations]]
+tag = "hub-v1"
+new_sqlite_classes = ["ClubHub"]
+
